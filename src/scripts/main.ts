@@ -116,7 +116,7 @@
     const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-td-card]'));
     if (!cards.length) return;
     const input = root.querySelector<HTMLInputElement>('[data-td-input]');
-    const meta = root.querySelector<HTMLElement>('[data-td-meta]');
+    const meta = root.querySelector<HTMLElement>('[data-td-count]');
     const empty = root.querySelector<HTMLElement>('[data-td-empty]');
     const loadWrap = root.querySelector<HTMLElement>('[data-td-loadmore-wrap]');
     const loadBtn = root.querySelector<HTMLButtonElement>('[data-td-loadmore]');
@@ -124,9 +124,10 @@
     const emptyClear = root.querySelector<HTMLButtonElement>('[data-td-empty-clear]');
     const regionBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-td-region-btn]'));
 
-    const showingPrefix = root.getAttribute('data-showing-prefix') || '';
-    const teamsWord = root.getAttribute('data-teams-word') || '';
-    const membersWord = root.getAttribute('data-members-word') || '';
+    // V4 C4：三态整句计数（初始 / 筛选 / 全部展开），与 ui.ts 逐字文案一一对应。
+    const tplInitial = root.getAttribute('data-count-initial') || '';
+    const tplFiltered = root.getAttribute('data-count-filtered') || '';
+    const tplAll = root.getAttribute('data-count-all') || '';
     const INITIAL = 12;
 
     let region = 'all';
@@ -157,10 +158,13 @@
         }
       });
 
-      // Result count reflects the countries/members currently on screen.
+      // V4 C4：计数与按钮、可见卡片同步；全部展开显示整句 "Showing all 36 country teams"。
       if (meta) {
-        meta.textContent = [showingPrefix, shownTeams, teamsWord, '/', shownMembers, membersWord]
-          .filter(Boolean).join(' ');
+        meta.textContent = expanded && !filtering
+          ? (tplAll || `${shownTeams} teams`)
+          : filtering
+            ? tplFiltered
+            : tplInitial;
       }
       if (empty) empty.hidden = matched !== 0;
       if (loadWrap) loadWrap.hidden = filtering || expanded || matched <= INITIAL;
@@ -283,7 +287,12 @@
         `${i18n.labelMessage || 'Message'}:`,
         val('message'),
       ].join('\n');
-      return { recipient, subject, body, mailto: `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
+      // Both outputs derive from the same field data (recipient, subject, body):
+      // the clipboard draft stays human-readable, while the mailto link keeps
+      // its own URL encoding. Never copy the encoded mailto query string.
+      const plain = [`To: ${recipient}`, `Subject: ${subject}`, '', body].join('\n');
+      const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return { recipient, subject, body, plain, mailto };
     }
     function flash(msg: string) {
       if (!copyFeedback) return;
@@ -300,9 +309,11 @@
     }
 
     topicSelect?.addEventListener('change', syncRecipient);
-    copyBtn?.addEventListener('click', () => copyText(buildDraft().mailto.replace(/^mailto:[^?]+\?/, ''), i18n.copiedDraft || ''));
+    copyBtn?.addEventListener('click', () => copyText(buildDraft().plain, i18n.copiedDraft || ''));
 
-    // URL prefill: /contact/?topic=...&area=...&country=...
+    // V4 C7：URL 预填只显示可读标题，area 内部值（exchange 等）经映射转换后写入 Subject。
+    let areaLabels: Record<string, string> = {};
+    try { areaLabels = JSON.parse(form.getAttribute('data-area-labels') || '{}'); } catch (_) { /* noop */ }
     try {
       const params = new URLSearchParams(window.location.search);
       const presetTopic = params.get('topic');
@@ -311,7 +322,8 @@
       }
       const presetArea = params.get('area');
       const presetCountry = params.get('country');
-      const context = [presetArea, presetCountry].filter(Boolean).join(' — ');
+      const readableArea = presetArea ? (areaLabels[presetArea] || presetArea) : '';
+      const context = [readableArea, presetCountry].filter(Boolean).join(' — ');
       if (context && subjectInput && !val('subject')) {
         subjectInput.value = context;
       }
@@ -394,7 +406,9 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduceMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('js-motion');
-    const revealSel = '.section-head, .card, .mission-card, .trust-card, .platform-card, .timeline-step, .person-card, .country-card, .story-card, .partner-tile, .ai-feature, .detail-panel, .faq-item, .bottom-cta .container, .split-feature';
+    // D7: body-copy containers are excluded so text stays visible without animation;
+    // only decorative cards receive the subtle settle-in.
+    const revealSel = '.card, .mission-card, .trust-card, .platform-card, .timeline-step, .person-card, .country-card, .story-card, .partner-tile, .ai-feature';
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

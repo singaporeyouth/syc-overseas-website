@@ -103,6 +103,7 @@ const INITIAL = 12;
   data-td-root
   data-count-initial={L('people.search.showing')}
   data-count-filtered={L('people.search.teams')}
+  data-count-all={L('people.search.showingAll')}
 >
   <div class="td-toolbar">
     <div class="searchbox td-search">
@@ -176,18 +177,12 @@ const INITIAL = 12;
 </div>
 
 <script>
-  // 阶段2A-3：计数文案逐字渲染（初始 / 筛选二态）。
-  // main.ts 仍负责筛选、地区、展开、清除、URL 预填等交互；本脚本只按可见状态切换计数文案，
-  // 从而保留已修好的功能，同时让计数显示为 ui.ts 的逐字整句。
+  // V4 C4：计数文案统一由 main.ts 的 [data-td-root] 处理器维护（三态整句，含"全部展开"态），
+  // 本脚本只保留头像加载失败的姓名缩写回退，避免两套计数逻辑互相覆盖。
   document.querySelectorAll<HTMLElement>('[data-td-root]').forEach((root) => {
     const grid = root.querySelector<HTMLElement>('[data-td-grid]');
-    const count = root.querySelector<HTMLElement>('[data-td-count]');
-    if (!grid || !count) return;
+    if (!grid) return;
     const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-td-card]'));
-    const input = root.querySelector<HTMLInputElement>('[data-td-input]');
-    const regionBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-td-region-btn]'));
-    const tplInitial = root.getAttribute('data-count-initial') || '';
-    const tplFiltered = root.getAttribute('data-count-filtered') || '';
 
     // 头像加载失败 → 姓名缩写回退，绝不显示破图。
     root.querySelectorAll<HTMLImageElement>('img.team-avatar').forEach((img) => {
@@ -199,25 +194,6 @@ const INITIAL = 12;
         img.replaceWith(span);
       });
     });
-
-    const update = () => {
-      const q = (input?.value || '').trim().toLowerCase();
-      const activeBtn = regionBtns.find((b) => b.classList.contains('active'));
-      const region = activeBtn?.getAttribute('data-td-region-btn') || 'all';
-      const filtering = Boolean(q) || region !== 'all';
-      count.textContent = filtering ? tplFiltered : tplInitial;
-    };
-
-    input?.addEventListener('input', update);
-    regionBtns.forEach((b) => b.addEventListener('click', () => window.setTimeout(update, 0)));
-    root.querySelectorAll('[data-td-clear], [data-td-empty-clear], [data-td-loadmore]').forEach((el) =>
-      el.addEventListener('click', () => window.setTimeout(update, 0))
-    );
-    if (typeof MutationObserver !== 'undefined') {
-      const mo = new MutationObserver(update);
-      mo.observe(grid, { attributes: true, attributeFilter: ['hidden'], subtree: true });
-    }
-    update();
 
     // 国家链接进入后：在 main.ts 应用筛选后滚动定位到首个匹配卡片。
     try {
@@ -233,6 +209,9 @@ const INITIAL = 12;
 </script>
 
 <style>
+  /* 防止筛选栏/长文本在窄视口撑出多余横向滚动条；clip 不创建滚动容器，不影响正常布局 */
+  .td-root { max-width: 100%; overflow-x: clip; }
+  .td-toolbar { min-width: 0; max-width: 100%; }
   /* 阶段2A-3：卡片尺寸/间距/字号按 V3 2.3 校准（scope 样式覆盖全局 app.css） */
   .team-grid { gap: 18px; }
   .team-country { padding: 20px; border-radius: 16px; }

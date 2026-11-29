@@ -31,7 +31,7 @@ const steps = [
   <section class="section" aria-labelledby="partnerships-areas-title">
     <div class="container">
       <SectionHeader title={L('partnerships.grid.title')} lead={L('partnerships.grid.lead')} id="partnerships-areas-title" />
-      <div class="card-grid">
+      <div class="card-grid partner-dir-grid">
         {directions.map((d) => (
           <article class="card"><div class="card-body">
             <h3>{d.title}</h3>
@@ -72,3 +72,9 @@ const steps = [
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* D4: four collaboration directions in a balanced 2×2 grid on desktop */
+  .partner-dir-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(max-width:640px){.partner-dir-grid{grid-template-columns:1fr}}
+</style>

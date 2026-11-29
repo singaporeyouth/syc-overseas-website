@@ -4,15 +4,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import { t, pick, type Lang } from '../../i18n/ui';
+import { pageHref } from '../../config/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = (k: string) => t(lang, k);
+const contactHref = pageHref(lang, 'contact');
+const partnershipsHref = pageHref(lang, 'partnerships');
 const platforms = (await getCollection('platforms')).map((p) => p.data);
 
 const areas = [
-  { title: L('impact.area1.title'), body: L('impact.area1.body'), cta: L('impact.area1.cta'), href: '/contact/?topic=partnership&area=exchange' },
-  { title: L('impact.area2.title'), body: L('impact.area2.body'), cta: L('impact.area2.cta'), href: '/contact/?topic=partnership&area=entrepreneurship' },
-  { title: L('impact.area3.title'), body: L('impact.area3.body'), cta: L('impact.area3.cta'), href: '/contact/?topic=partnership&area=community' },
+  { title: L('impact.area1.title'), body: L('impact.area1.body'), cta: L('impact.area1.cta'), href: `${contactHref}?topic=partnership&area=exchange` },
+  { title: L('impact.area2.title'), body: L('impact.area2.body'), cta: L('impact.area2.cta'), href: `${contactHref}?topic=partnership&area=entrepreneurship` },
+  { title: L('impact.area3.title'), body: L('impact.area3.body'), cta: L('impact.area3.cta'), href: `${contactHref}?topic=partnership&area=community` },
 ];
 ---
 
@@ -40,13 +43,14 @@ const areas = [
   <section class="section section--ice" aria-labelledby="impact-platforms-title">
     <div class="container">
       <SectionHeader kicker={L('impact.library.kicker')} title={L('impact.library.title')} lead={L('impact.library.lead')} id="impact-platforms-title" />
-      <div class="card-grid">
+      <div class="card-grid impact-plat-grid">
         {platforms.map((p) => (
           <article class="card"><div class="card-body">
             <h3>{p.name}</h3>
+            <p class="platform-tag">{pick(p, 'tag', lang)}</p>
             <p>{pick(p, 'description', lang)}</p>
-            <a class="link-arrow" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${L('impact.platform.explore')} ${p.name} (external)`}>
-              {L('impact.platform.explore')} <svg class="icon"><use href="#i-arrow"></use></svg>
+            <a class="link-arrow" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${pick(p, 'cta', lang)} ${p.name} (external)`}>
+              {pick(p, 'cta', lang)} <svg class="icon"><use href="#i-arrow"></use></svg>
             </a>
           </div></article>
         ))}
@@ -61,10 +65,16 @@ const areas = [
         <h2 id="impact-connect-title">{L('impact.connect.title')}</h2>
         <p class="lead">{L('impact.connect.body')}</p>
         <div class="actions">
-          <a class="btn btn--primary" href="/contact/">{L('cta.btn')} <svg class="icon"><use href="#i-arrow"></use></svg></a>
-          <a class="btn btn--outline" href="/partnerships/">{L('impact.connect.secondary')} <svg class="icon"><use href="#i-arrow"></use></svg></a>
+          <a class="btn btn--primary" href={contactHref}>{L('cta.btn')} <svg class="icon"><use href="#i-arrow"></use></svg></a>
+          <a class="btn btn--outline" href={partnershipsHref}>{L('impact.connect.secondary')} <svg class="icon"><use href="#i-arrow"></use></svg></a>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* D5: four ecosystem platforms in a balanced 2×2 grid on desktop */
+  .impact-plat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(max-width:640px){.impact-plat-grid{grid-template-columns:1fr}}
+</style>

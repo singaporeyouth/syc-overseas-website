@@ -14,10 +14,9 @@ interface Props {
   lang: Lang;
   members: TeamMember[];
   notice: string;
-  note: string;
   peopleHref: string;
 }
-const { members, notice, note, peopleHref } = Astro.props;
+const { members, notice, peopleHref } = Astro.props;
 
 // Cross-region demo line-up (illustrative preview, not confirmed real teams).
 const featuredCountries = ['Singapore', 'United Kingdom', 'Canada', 'Kenya', 'Australia', 'United Arab Emirates'];
@@ -33,7 +32,6 @@ const groups = featuredCountries
   <div class="team-preview-banner">
     <span class="sample-flag">Preview</span>
     <p class="team-preview-notice">{notice}</p>
-    <p class="team-preview-note">{note}</p>
   </div>
   <div class="team-grid">
     {groups.map((g) => (

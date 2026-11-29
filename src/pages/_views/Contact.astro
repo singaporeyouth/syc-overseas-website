@@ -93,7 +93,9 @@ const partnershipEmail = SITE.partnershipEmail || 'partner@singaporeyouth.com';
 </script>
 
 <style>
-  .contact-intro h1 { margin: 10px 0 14px; }
+  /* D6: compress this page's heading to ~52px desktop; scoped to Contact only */
+  .contact-intro { padding-block: 28px; }
+  .contact-intro h1 { margin: 10px 0 14px; font-size: clamp(2.1rem, 5vw, 3.25rem); line-height: 1.15; }
   .contact-channels { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .contact-form-col { min-width: 0; }
   .contact-channel-name { color: var(--navy); font-size: 1.05rem; }

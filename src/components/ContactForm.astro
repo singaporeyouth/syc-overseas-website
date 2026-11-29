@@ -24,6 +24,20 @@ const i18n = {
   copiedDraft: t(lang, 'contact.form.copiedDraft'),
   copyFail: t(lang, 'contact.form.copyFail'),
 };
+
+// V4 C7: contact prefill maps internal area values to human-readable, localized titles.
+const areaLabels: Record<string, string> = {
+  exchange: t(lang, 'contact.prefill.area.exchange'),
+  entrepreneurship: t(lang, 'contact.prefill.area.entrepreneurship'),
+  community: t(lang, 'contact.prefill.area.community'),
+  academic: t(lang, 'contact.prefill.area.academic'),
+  technology: t(lang, 'contact.prefill.area.technology'),
+  'ai-lab': t(lang, 'contact.prefill.area.ai-lab'),
+  'ai-infrastructure': t(lang, 'contact.prefill.area.ai-infrastructure'),
+  'ai-learning': t(lang, 'contact.prefill.area.ai-learning'),
+  research: t(lang, 'contact.prefill.area.research'),
+  partnership: t(lang, 'contact.prefill.area.partnership'),
+};
 ---
 
 <div class="card" style="padding:clamp(24px,4vw,48px)">
@@ -37,6 +51,7 @@ const i18n = {
         data-contact-email={email}
         data-partnership-email={partnershipEmail}
         data-form-i18n={JSON.stringify(i18n)}
+        data-area-labels={JSON.stringify(areaLabels)}
         data-topic-map={JSON.stringify({
           'general': email,
           'youth-participation': email,

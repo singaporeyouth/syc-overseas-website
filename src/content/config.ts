@@ -165,6 +165,26 @@ const platforms = defineCollection({
     descriptionJa: z.string().optional(),
 
     descriptionKo: z.string().optional(),
+    tag: z.string().optional(),
+    tagZh: z.string().optional(),
+
+    tagFr: z.string().optional(),
+
+    tagRu: z.string().optional(),
+
+    tagJa: z.string().optional(),
+
+    tagKo: z.string().optional(),
+    cta: z.string().optional(),
+    ctaZh: z.string().optional(),
+
+    ctaFr: z.string().optional(),
+
+    ctaRu: z.string().optional(),
+
+    ctaJa: z.string().optional(),
+
+    ctaKo: z.string().optional(),
     icon: z.string().default('spark'),
     verificationStatus: verification,
   }),

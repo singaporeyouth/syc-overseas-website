@@ -9,9 +9,9 @@ const { lang } = Astro.props;
 const L = (k: string) => t(lang, k);
 
 const aiNativePoints = [
-  { body: L('about.knowledge.body'), icon: 'globe' },
-  { body: L('about.connection.body'), icon: 'compass' },
-  { body: L('about.collaboration.body'), icon: 'handshake' },
+  { title: L('about.knowledge.title'), body: L('about.knowledge.body'), icon: 'globe' },
+  { title: L('about.connection.title'), body: L('about.connection.body'), icon: 'compass' },
+  { title: L('about.collaboration.title'), body: L('about.collaboration.body'), icon: 'handshake' },
 ];
 const principles = [L('about.principle1'), L('about.principle2'), L('about.principle3')];
 ---
@@ -36,6 +36,7 @@ const principles = [L('about.principle1'), L('about.principle2'), L('about.princ
         {aiNativePoints.map((p) => (
           <article class="card"><div class="card-body">
             <span class="feature-icon"><svg class="icon"><use href={`#i-${p.icon}`}></use></svg></span>
+            <h3>{p.title}</h3>
             <p>{p.body}</p>
           </div></article>
         ))}

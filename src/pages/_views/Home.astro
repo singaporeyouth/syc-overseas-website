@@ -179,7 +179,7 @@ const visitorRoutes = [
   <section class="section" aria-labelledby="home-team-title">
     <div class="container">
       <SectionHeader kicker={L('home.team.kicker')} title={L('home.team.title')} lead={L('home.team.lead')} id="home-team-title" />
-      <TeamPreview lang={lang} members={teamMembers} notice={L('home.team.demoNotice')} note={L('home.team.demoNote')} peopleHref={peopleHref} />
+      <TeamPreview lang={lang} members={teamMembers} notice={L('home.team.demoNotice')} peopleHref={peopleHref} />
       <div class="section-more">
         <a class="link-arrow" href={peopleHref}>{L('home.team.meetTeams')} <svg class="icon"><use href="#i-arrow"></use></svg></a>
       </div>
@@ -236,8 +236,8 @@ const visitorRoutes = [
 
   .home-scale{padding:26px 0;background:#fff;border-bottom:1px solid var(--line2)}
   .scale-grid{display:flex;gap:56px;flex-wrap:wrap;align-items:center;justify-content:center}
-  .scale-num{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:1.05rem}
-  .scale-num .icon{color:var(--accent2)}
+  .scale-num{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:1.05rem;text-align:left}
+  .scale-num .icon{color:var(--accent2);flex:none}
   .scale-identity{text-align:center;margin:12px 0 0;color:var(--accent-ink);font-weight:700;letter-spacing:.03em}
 
   .vision-head{max-width:760px;margin-bottom:26px}
@@ -257,8 +257,14 @@ const visitorRoutes = [
   .dir-go{position:absolute;right:18px;bottom:18px;color:var(--accent-ink)}
 
   .home-network-grid{display:grid;grid-template-columns:36fr 64fr;gap:36px;align-items:center}
-  .network-map{max-height:380px;overflow:hidden;border:1px solid var(--line2);border-radius:16px;background:#f6fafc}
+  .network-map{border:1px solid var(--line2);border-radius:16px;background:#f6fafc;overflow:hidden}
   .network-copy .link-arrow{margin-top:8px}
+  /* C2: lightweight overview — map + detail fully visible (no crop), compact overlay-style card */
+  .network-map :global(.map-detail){margin:0;border:0;border-top:1px solid var(--line2);border-radius:16px 16px 0 0;box-shadow:none;background:linear-gradient(180deg,rgba(246,250,252,.6),#fff);padding:12px 16px}
+  .network-map :global(.map-detail-media){display:none}
+  .network-map :global(.map-detail-body){gap:4px}
+  .network-map :global(.map-detail-body h3){font-size:1rem}
+  .network-map :global(.map-detail-body p){font-size:.8rem;line-height:1.5;max-width:62ch}
 
   .work-list{list-style:none;margin:24px 0;padding:0;display:grid;gap:14px}
   .work-item{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding:18px 20px;border:1px solid var(--line2);border-radius:14px;background:#fff}
@@ -281,7 +287,6 @@ const visitorRoutes = [
     .ve-item,.ve-item + .ve-item{border-right:0;border-bottom:1px solid var(--line2);padding:18px 0}
     .dir-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .home-network-grid{grid-template-columns:1fr}
-    .network-map{max-height:340px}
     .join-grid{grid-template-columns:1fr}
     .scale-grid{gap:20px 32px}
   }
