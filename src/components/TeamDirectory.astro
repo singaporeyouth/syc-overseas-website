@@ -1,6 +1,7 @@
 ---
 import { t, pick, type Lang } from '../i18n/ui';
 import { pageHref } from '../config/site';
+import CountryTeamCard from './CountryTeamCard.astro';
 import type { Person, Country } from '../content/config';
 
 interface Props {
@@ -12,79 +13,79 @@ const { lang, people, countries } = Astro.props;
 const L = (k: string) => t(lang, k);
 const contactHref = pageHref(lang, 'contact');
 
-// Optional small flag per country (name matches countries.json `name` / people.json `country`).
-const FLAGS: Record<string, string> = {
-  Singapore: '🇸🇬', Japan: '🇯🇵', China: '🇨🇳', 'South Korea': '🇰🇷', India: '🇮🇳',
-  Indonesia: '🇮🇩', Malaysia: '🇲🇾', Thailand: '🇹🇭', Vietnam: '🇻🇳', Philippines: '🇵🇭',
-  'United Kingdom': '🇬🇧', Germany: '🇩🇪', France: '🇫🇷', Italy: '🇮🇹', Spain: '🇪🇸',
-  Netherlands: '🇳🇱', Sweden: '🇸🇪', Switzerland: '🇨🇭', Poland: '🇵🇱',
-  'United States': '🇺🇸', Canada: '🇨🇦', Brazil: '🇧🇷', Mexico: '🇲🇽', Argentina: '🇦🇷',
-  Chile: '🇨🇱', Colombia: '🇨🇴', Kenya: '🇰🇪', Nigeria: '🇳🇬', 'South Africa': '🇿🇦',
-  Egypt: '🇪🇬', Ghana: '🇬🇭', Australia: '🇦🇺', 'New Zealand': '🇳🇿',
-  'United Arab Emirates': '🇦🇪', 'Saudi Arabia': '🇸🇦', Israel: '🇮🇱',
-};
+// V6: build a two-letter ISO code -> accurate flag emoji (regional indicators).
+const flagOf = (iso: string) =>
+  iso && /^[A-Za-z]{2}$/.test(iso)
+    ? String.fromCodePoint(...[...iso.toUpperCase()].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65))
+    : '';
 
 const NAME_FIELDS = ['name', 'nameZh', 'nameFr', 'nameRu', 'nameJa', 'nameKo'];
 const REGION_FIELDS = ['region', 'regionZh', 'regionFr', 'regionRu', 'regionJa', 'regionKo'];
 const ROLE_FIELDS = ['role', 'roleZh', 'roleFr', 'roleRu', 'roleJa', 'roleKo'];
 
-interface Member {
-  name: string;
-  role: string;
-  avatar: string;
-  avatarAlt: string;
-  initials: string;
-}
+// V6 HARD RULE: formal build hides every demo record. Only cleared,
+// non-demo members may appear as names/roles on the public directory.
+const published = people.filter((p) => p.isDemo !== true);
+
+interface Member { name: string; role: string }
 interface Group {
-  countryEn: string;
-  countryName: string;
-  regionEn: string;
-  regionName: string;
+  country: string;        // localized name for display
+  isoCode: string;
+  region: string;         // localized region for display
+  regionKey: string;      // raw region for filtering
   flag: string;
   members: Member[];
   search: string;
   index: number;
 }
 
-const countryByEn = new Map<string, Country>(countries.map((c) => [c.name, c]));
-const groups: Group[] = [];
-const indexByCountry = new Map<string, number>();
-
-for (const p of people) {
-  let idx = indexByCountry.get(p.country);
-  if (idx === undefined) {
-    idx = groups.length;
-    indexByCountry.set(p.country, idx);
-    const c = countryByEn.get(p.country);
-    groups.push({
-      countryEn: p.country,
-      countryName: c ? pick(c, 'name', lang) : p.country,
-      regionEn: c?.region ?? p.region,
-      regionName: c ? pick(c, 'region', lang) : p.region,
-      flag: FLAGS[p.country] ?? '',
-      members: [],
-      search: '',
-      index: idx,
-    });
+// Index cleared members by both countryId and English country name.
+const membersByCountry = new Map<string, Person[]>();
+for (const p of published) {
+  const keys = [p.countryId, p.country].filter(Boolean) as string[];
+  for (const k of keys) {
+    const arr = membersByCountry.get(k) ?? [];
+    arr.push(p);
+    membersByCountry.set(k, arr);
   }
-  const g = groups[idx];
-  const parts: string[] = [p.country, p.name, p.region];
-  const c = countryByEn.get(p.country);
-  if (c) {
-    for (const f of NAME_FIELDS) { const v = (c as Record<string, any>)[f]; if (v) parts.push(v); }
-    for (const f of REGION_FIELDS) { const v = (c as Record<string, any>)[f]; if (v) parts.push(v); }
-  }
-  for (const f of ROLE_FIELDS) { const v = (p as Record<string, any>)[f]; if (v) parts.push(v); }
-  g.search = (g.search ? g.search + ' ' : '') + parts.join(' ');
-  g.members.push({
-    name: p.name,
-    role: pick(p, 'role', lang),
-    // 阶段2A-3：头像取每人独立 SVG 字段（avatar），保留 photo 兼容与姓名缩写回退。
-    avatar: (p as any).avatar || p.photo || '',
-    avatarAlt: (p as any).avatarAlt || p.name,
-    initials: p.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
-  });
 }
+
+// Drive the directory from countries so every network country keeps its entry,
+// then attach only published members. Singapore pins to the top via sortOrder.
+const sortedCountries = [...countries].sort((a, b) => {
+  const sa = a.sortOrder ?? 999, sb = b.sortOrder ?? 999;
+  return sa - sb || a.name.localeCompare(b.name);
+});
+
+const groups: Group[] = sortedCountries.map((c, i) => {
+  const roster = [
+    ...(membersByCountry.get(c.id) ?? []),
+    ...(membersByCountry.get(c.name) ?? []),
+  ];
+  // de-dupe by member id
+  const seen = new Set<string>();
+  const unique = roster.filter((p) => (seen.has(p.id) ? false : (seen.add(p.id), true)));
+  unique.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+
+  const parts: string[] = [c.id, c.isoCode ?? '', c.name];
+  for (const f of NAME_FIELDS) { const v = (c as Record<string, any>)[f]; if (v) parts.push(v); }
+  for (const f of REGION_FIELDS) { const v = (c as Record<string, any>)[f]; if (v) parts.push(v); }
+  for (const p of unique) {
+    for (const f of ROLE_FIELDS) { const v = (p as Record<string, any>)[f]; if (v) parts.push(v); }
+    parts.push(p.name);
+  }
+
+  return {
+    country: pick(c, 'name', lang),
+    isoCode: c.isoCode ?? '',
+    region: pick(c, 'region', lang),
+    regionKey: c.region,
+    flag: flagOf(c.isoCode ?? ''),
+    members: unique.map((p) => ({ name: p.name, role: pick(p, 'role', lang) })),
+    search: parts.join(' ').toLowerCase(),
+    index: i,
+  };
+});
 
 const regions = [
   { value: 'all', label: L('network.filter.all') },
@@ -107,7 +108,7 @@ const INITIAL = 12;
 >
   <div class="td-toolbar">
     <div class="searchbox td-search">
-      <svg class="icon"><use href="#i-search"></use></svg>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
       <input type="search" data-td-input placeholder={L('people.search.placeholder')} aria-label={L('people.search.placeholder')} autocomplete="off" />
     </div>
     <div class="filter-bar td-region-bar" data-td-region-bar role="group" aria-label={L('people.search.placeholder')}>
@@ -118,39 +119,24 @@ const INITIAL = 12;
     <button type="button" class="btn btn--outline td-clear" data-td-clear hidden>{L('people.search.clear')}</button>
   </div>
 
-  <!-- 计数文案逐字：初始 people.search.showing / 筛选 people.search.teams，见组件脚本 -->
   <p class="filter-meta td-meta" data-td-count aria-live="polite">{L('people.search.showing')}</p>
 
   <div class="team-grid" data-td-grid>
     {groups.map((g) => (
-      <article
-        class="team-country td-card"
-        data-td-card
-        data-td-region={g.regionEn}
-        data-td-index={g.index}
-        data-td-members={g.members.length}
-        data-td-search={g.search.toLowerCase()}
-        hidden={g.index >= INITIAL}
-      >
-        <div class="team-country-head td-country-head">
-          {g.flag && <span class="td-flag" aria-hidden="true">{g.flag}</span>}
-          <span class="td-country-name">{g.countryName}</span>
-          <span class="td-region-name">{g.regionName}</span>
-        </div>
-        <ul class="team-member-list">
-          {g.members.map((m) => (
-            <li class="team-member">
-              {m.avatar
-                ? <img class="team-avatar" src={m.avatar} alt={m.avatarAlt} data-initials={m.initials} loading="lazy" />
-                : <span class="team-avatar team-avatar--initials" aria-hidden="true">{m.initials}</span>}
-              <div class="team-meta">
-                <span class="team-name">{m.name}</span>
-                <span class="team-role">{m.role}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </article>
+      <CountryTeamCard
+        country={g.country}
+        isoCode={g.isoCode}
+        region={g.region}
+        flag={g.flag}
+        members={g.members}
+        pendingLabel={L('people.team.pending')}
+        viewLabel={L('people.team.view')}
+        href={`${pageHref(lang, 'network')}?country=${encodeURIComponent(g.isoCode || g.country)}`}
+        regionKey={g.regionKey}
+        search={g.search}
+        index={g.index}
+        initialHidden={g.index >= INITIAL}
+      />
     ))}
   </div>
 
@@ -177,25 +163,12 @@ const INITIAL = 12;
 </div>
 
 <script>
-  // V4 C4：计数文案统一由 main.ts 的 [data-td-root] 处理器维护（三态整句，含"全部展开"态），
-  // 本脚本只保留头像加载失败的姓名缩写回退，避免两套计数逻辑互相覆盖。
+  // V6: no avatars remain — main.ts owns search/filter/count/load-more via
+  // [data-td-root]. This script only handles deep-link scroll positioning.
   document.querySelectorAll<HTMLElement>('[data-td-root]').forEach((root) => {
     const grid = root.querySelector<HTMLElement>('[data-td-grid]');
     if (!grid) return;
     const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-td-card]'));
-
-    // 头像加载失败 → 姓名缩写回退，绝不显示破图。
-    root.querySelectorAll<HTMLImageElement>('img.team-avatar').forEach((img) => {
-      img.addEventListener('error', () => {
-        const span = document.createElement('span');
-        span.className = 'team-avatar team-avatar--initials';
-        span.setAttribute('aria-hidden', 'true');
-        span.textContent = img.getAttribute('data-initials') || '';
-        img.replaceWith(span);
-      });
-    });
-
-    // 国家链接进入后：在 main.ts 应用筛选后滚动定位到首个匹配卡片。
     try {
       const preset = new URLSearchParams(window.location.search).get('country');
       if (preset) {
@@ -209,19 +182,9 @@ const INITIAL = 12;
 </script>
 
 <style>
-  /* 防止筛选栏/长文本在窄视口撑出多余横向滚动条；clip 不创建滚动容器，不影响正常布局 */
   .td-root { max-width: 100%; overflow-x: clip; }
   .td-toolbar { min-width: 0; max-width: 100%; }
-  /* 阶段2A-3：卡片尺寸/间距/字号按 V3 2.3 校准（scope 样式覆盖全局 app.css） */
   .team-grid { gap: 18px; }
-  .team-country { padding: 20px; border-radius: 16px; }
-  .td-country-head .td-country-name { font-size: 19px; white-space: normal; overflow: visible; text-overflow: clip; }
-  .team-avatar { width: 40px; height: 40px; }
-  .team-name { font-size: 16px; }
-  .team-role { font-size: 14px; line-height: 1.45; white-space: normal; }
-  .team-meta { min-width: 0; }
-  .team-member { align-items: flex-start; }
-  /* 搜索占满可用宽度；地区标签可换行 */
   .td-toolbar .searchbox { flex: 1 1 320px; margin-left: 0; }
   .td-toolbar .filter-bar { flex: 0 1 auto; flex-wrap: wrap; }
   .td-meta { margin-top: 8px; margin-bottom: 2px; }

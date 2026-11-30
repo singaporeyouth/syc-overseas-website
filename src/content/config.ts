@@ -24,6 +24,12 @@ const countries = defineCollection({
     nameJa: z.string().optional(),
 
     nameKo: z.string().optional(),
+    // V6: country identity & publication state for the no-portrait directory.
+    isoCode: z.string().optional(),
+    networkStatus: z.string().optional(),
+    teamStatus: z.string().optional(),
+    sortOrder: z.number().optional(),
+    publishStatus: z.string().optional(),
     region: z.enum(['Asia', 'Europe', 'Americas', 'Africa', 'Oceania', 'Middle East', 'Global']),
     regionZh: z.string().optional(),
 
@@ -68,12 +74,20 @@ const people = defineCollection({
 
     roleKo: z.string().optional(),
     country: z.string(),
+    // V6: no-portrait directory linkage & publication state.
+    countryId: z.string().optional(),
+    isoCode: z.string().optional(),
+    networkStatus: z.string().optional(),
+    teamStatus: z.string().optional(),
+    sortOrder: z.number().optional(),
     region: z.string(),
     photo: z.string(),
     memberId: z.string().optional(),
     avatar: z.string().optional(),
     avatarAlt: z.string().optional(),
     profileStatus: z.string().optional(),
+    publishStatus: z.string().optional(),
+    namePublic: z.boolean().optional(),
     isDemo: z.boolean().optional(),
     verificationStatus: verification,
   }),

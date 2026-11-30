@@ -66,38 +66,12 @@ const paths = [
       </div>
 
       <div class="ai-hero-visual">
-        <div class="ai-map" role="group" aria-label={L('ai.os.kicker')}>
-          <svg class="ai-map-lines" viewBox="0 0 480 480" aria-hidden="true">
-            <g fill="none" stroke="#24A6B5" stroke-width="1.6" opacity=".7">
-              <line x1="240" y1="240" x2="240" y2="58" />
-              <line x1="240" y1="240" x2="398" y2="146" />
-              <line x1="240" y1="240" x2="398" y2="334" />
-              <line x1="240" y1="240" x2="240" y2="422" />
-              <line x1="240" y1="240" x2="82" y2="334" />
-              <line x1="240" y1="240" x2="82" y2="146" />
-            </g>
-            <circle cx="240" cy="240" r="196" fill="none" stroke="#1769C2" stroke-width="1" stroke-dasharray="4 10" opacity=".35" />
-          </svg>
-          <div class="ai-map-core">
-            <svg viewBox="0 0 120 80" aria-hidden="true">
-              <g fill="#1769C2"><circle cx="38" cy="24" r="9" /><circle cx="82" cy="24" r="9" /><circle cx="60" cy="20" r="10" /></g>
-              <g fill="#12324D">
-                <path d="M22 62 q16 -16 32 0Z" /><path d="M66 62 q16 -16 32 0Z" /><path d="M42 66 q18 -18 36 0Z" />
-              </g>
-              <path d="M60 6 l2.6 5.8 5.8 2.6 -5.8 2.6 -2.6 5.8 -2.6 -5.8 -5.8 -2.6 5.8 -2.6Z" fill="#24A6B5" />
-            </svg>
-            <span>{L('ai.principle1.title')}</span>
-          </div>
-          {directions.map((d, i) => (
-            <a class={`ai-node n${i + 1}`} href={`#${d.anchor}`} aria-label={d.title}>
-              <span class="ai-node-no">{d.no}</span>
-              <span class="ai-node-label">{d.short}</span>
-            </a>
-          ))}
-        </div>
-        <ol class="ai-map-list">
+        <figure class="ai-hero-photo">
+          <img src="/assets/hero-ai-youth.jpg" alt={L('ai.hero.title')} loading="eager" />
+        </figure>
+        <ol class="ai-dir-nav" aria-label={L('cta.exploreSixDirections')}>
           {directions.map((d) => (
-            <li><a href={`#${d.anchor}`}><span class="ai-node-no">{d.no}</span> {d.title}</a></li>
+            <li><a href={`#${d.anchor}`}><span class="ai-dir-no">{d.no}</span><span class="ai-dir-title">{d.title}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
           ))}
         </ol>
       </div>
@@ -134,7 +108,10 @@ const paths = [
           <article class="card ai-dir-card" id={d.anchor}>
             <div class="card-body">
               <div class="ai-dir-head"><span class="ai-dir-no">{d.no}</span><h3>{d.title}</h3></div>
-              <p class="ai-dir-mission">{d.mission}</p>
+              <details class="ai-dir-more">
+                <summary>{L('common.learnMore')} <svg class="icon"><use href="#i-arrow"></use></svg></summary>
+                <p class="ai-dir-mission">{d.mission}</p>
+              </details>
               <div class="ai-dir-block">
                 <span class="ai-dir-label">{L('ai.direction.formsLabel')}</span>
                 <p>{d.forms}</p>
@@ -204,37 +181,22 @@ const paths = [
 </BaseLayout>
 
 <style>
-  /* 1. Hero + static relationship map */
-  .ai-hero{position:relative;background:linear-gradient(120deg,#fbfdff 0%,#eef6fb 58%,#e9f2fa 100%);border-bottom:1px solid var(--line2)}
-  .ai-hero-grid{display:grid;grid-template-columns:54fr 46fr;gap:32px;align-items:center;min-height:590px;padding-block:52px}
+  /* 1. Hero + editorial youth photography */
+  .ai-hero{position:relative;background:#F4F7FB;border-bottom:1px solid var(--line2)}
+  .ai-hero-grid{display:grid;grid-template-columns:54fr 46fr;gap:36px;align-items:center;min-height:560px;padding-block:52px}
   .ai-hero-copy h1{font-size:clamp(2.1rem,4.4vw,4rem);line-height:1.1;max-width:14em;margin-bottom:18px}
   .ai-hero-copy .lead{max-width:40em}
-  .ai-hero-visual{display:grid;place-items:center;min-height:460px}
-  .ai-map{position:relative;width:100%;max-width:480px;aspect-ratio:1/1}
-  .ai-map-lines{position:absolute;inset:0;width:100%;height:100%}
-  .ai-map-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:128px;height:128px;border-radius:50%;
-    background:#F5F8FB;border:2px solid #24A6B5;box-shadow:0 10px 28px rgba(18,50,77,.16);display:flex;flex-direction:column;
-    align-items:center;justify-content:center;text-align:center;padding:8px}
-  .ai-map-core svg{width:74px;height:50px}
-  .ai-map-core span{font-size:.7rem;font-weight:800;color:var(--navy);line-height:1.15}
-  .ai-node{position:absolute;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;
-    width:156px;min-height:62px;padding:8px 10px;text-align:center;text-decoration:none;color:var(--ink);
-    background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 6px 16px rgba(16,43,76,.08);
-    transition:transform .18s,border-color .18s,box-shadow .18s}
-  .ai-node:hover,.ai-node:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 12px 26px rgba(16,43,76,.16);outline:none}
-  .ai-node-no{font:800 11px/1 var(--font);color:var(--accent2);letter-spacing:.1em}
-  .ai-node-label{font-size:.84rem;font-weight:800;line-height:1.3;color:var(--navy)}
-  .ai-node.n1{top:2%;left:50%;transform:translateX(-50%)}
-  .ai-node.n2{top:19%;right:0}
-  .ai-node.n3{bottom:19%;right:0}
-  .ai-node.n4{bottom:2%;left:50%;transform:translateX(-50%)}
-  .ai-node.n5{bottom:19%;left:0}
-  .ai-node.n6{top:19%;left:0}
-  .ai-node.n1:hover,.ai-node.n1:focus-visible,.ai-node.n4:hover,.ai-node.n4:focus-visible{transform:translateX(-50%) translateY(-2px)}
-  .ai-map-list{display:none;list-style:none;margin:0;padding:0;counter-reset:n}
-  .ai-map-list li{margin-bottom:10px}
-  .ai-map-list a{display:flex;align-items:center;gap:12px;padding:14px 16px;text-decoration:none;color:var(--ink);
-    background:#fff;border:1px solid var(--line2);border-radius:12px;font-weight:700}
+  .ai-hero-visual{min-width:0}
+  .ai-hero-photo{margin:0;overflow:hidden;border-radius:14px;box-shadow:0 16px 40px rgba(18,50,77,.14)}
+  .ai-hero-photo img{display:block;width:100%;height:340px;object-fit:cover;object-position:center}
+  .ai-dir-nav{list-style:none;margin:16px 0 0;padding:0}
+  .ai-dir-nav li{border-top:1px solid var(--line2)}
+  .ai-dir-nav li:last-child{border-bottom:1px solid var(--line2)}
+  .ai-dir-nav a{display:flex;align-items:center;gap:12px;padding:10px 4px;text-decoration:none;color:var(--navy);font-weight:600;font-size:.92rem}
+  .ai-dir-nav a:hover,.ai-dir-nav a:focus-visible{color:var(--accent);text-decoration:none}
+  .ai-dir-nav .ai-dir-no{font:800 11px/1 var(--font);color:var(--accent);letter-spacing:.1em;min-width:22px}
+  .ai-dir-nav .ai-dir-title{flex:1}
+  .ai-dir-nav .icon{width:14px;height:14px;flex:none}
 
   /* 2. Framework */
   .ai-framework{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
@@ -252,7 +214,12 @@ const paths = [
   .ai-dir-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
   .ai-dir-no{font:800 13px/1 var(--font);color:var(--accent2);letter-spacing:.1em}
   .ai-dir-head h3{margin:0}
-  .ai-dir-mission{color:#243746;margin:0 0 18px}
+  .ai-dir-more{margin:0 0 18px}
+  .ai-dir-more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:800;color:var(--accent-ink)}
+  .ai-dir-more summary::-webkit-details-marker{display:none}
+  .ai-dir-more summary .icon{transition:transform .18s}
+  .ai-dir-more[open] summary .icon{transform:rotate(90deg)}
+  .ai-dir-mission{color:#243746;margin:12px 0 0}
   .ai-dir-block{margin:0 0 14px;padding-left:12px;border-left:3px solid rgba(36,166,181,.4)}
   .ai-dir-label{display:block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);margin-bottom:4px}
   .ai-dir-block p{margin:0;color:#55677e;font-size:.94rem}
@@ -283,8 +250,7 @@ const paths = [
     .ai-hero-grid{grid-template-columns:1fr;min-height:0;padding-block:38px 24px;gap:24px}
     .ai-hero-copy h1{font-size:clamp(2.1rem,7vw,2.6rem);max-width:none}
     .ai-hero-visual{min-height:0}
-    .ai-map{display:none}
-    .ai-map-list{display:block}
+    .ai-hero-photo img{height:240px}
     .ai-framework{grid-template-columns:1fr}
     .ai-dir-grid{grid-template-columns:1fr}
     .ai-path-grid{grid-template-columns:1fr}

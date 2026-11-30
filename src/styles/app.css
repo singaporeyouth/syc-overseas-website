@@ -203,17 +203,17 @@
 
 /* ---- 1. foundation tokens (override global.css dark-typed tokens) ---- */
 :root{
-  /* PDF brand system: deep navy / grey-white / restrained cyan accent */
-  --bg:#F4F7FA; --bg2:#E9EFF6; --bg3:#E1EAF2;
+  /* Brand system: deep navy / warm off-white / restrained cyan accent */
+  --bg:#FBF9F5; --bg2:#F5F1E9; --bg3:#EDE7DB;
   --surface:rgba(255,255,255,.78); --surface-2:rgba(255,255,255,.94);
   --glass:rgba(255,255,255,.78); --line2:rgba(16,43,76,.10); --line3:rgba(16,43,76,.17);
   --accent:#26B4CF; --accent2:#1D5B86; --accent-ink:#0E7490;
   --navy:#102B4C; --deep:#071A2E; --ink:#102B4C; --text:#14253A; --muted:#58697B;
   --teal:#26B4CF; --teal2:#1D5B86; --cyan:#26B4CF;
   --border:rgba(16,43,76,.11); --line:rgba(16,43,76,.08);
-  --max:1360px; /* body shell: within 1280–1360px brief */
-  --shadow:0 6px 18px rgba(16,43,76,.055),0 1px 4px rgba(16,43,76,.035); /* D7: lighter card shadow */
-  --glow:0 0 0 1px rgba(38,180,207,.2),0 18px 46px rgba(16,43,76,.10)
+  --max:1240px; /* body shell: within 1200–1280px brief */
+  --shadow:0 6px 18px rgba(16,43,76,.045),0 1px 4px rgba(16,43,76,.03); /* lighter card shadow */
+  --glow:0 0 0 1px rgba(38,180,207,.18),0 12px 32px rgba(16,43,76,.06)
 }
 html{color-scheme:light}
 body{
@@ -223,12 +223,14 @@ body{
 body:before{
   content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(980px 620px at 88% -8%,rgba(29,91,134,.10),transparent 62%),
-    radial-gradient(860px 560px at 4% 6%,rgba(38,180,207,.10),transparent 58%),
-    radial-gradient(700px 500px at 96% 92%,rgba(38,180,207,.06),transparent 60%)
+    radial-gradient(980px 620px at 88% -8%,rgba(29,91,134,.05),transparent 62%),
+    radial-gradient(860px 560px at 4% 6%,rgba(38,180,207,.05),transparent 58%),
+    radial-gradient(700px 500px at 96% 92%,rgba(38,180,207,.03),transparent 60%)
 }
 ::selection{background:rgba(38,180,207,.22);color:#071A2E}
-.section{padding:88px 0}
+.section{padding:96px 0}
+@media(max-width:870px){.section{padding:52px 0}}
+@media(max-width:600px){.section{padding:44px 0}}
 .section--compact{padding:56px 0}
 .section--ice{background:linear-gradient(180deg,#eef4fa,#f8fbfe 72%)}
 .section--white{background:#fff}
@@ -238,10 +240,10 @@ a:hover{color:var(--accent)}
 
 /* ---- 2. type system ---- */
 h1,h2,h3{color:var(--navy);letter-spacing:-.042em}
-h1{font-weight:800;font-size:clamp(3rem,6.2vw,6.1rem);line-height:1.05}
-h2{font-weight:800;font-size:clamp(2rem,3.3vw,3.25rem);line-height:1.1}
+h1{font-weight:800;font-size:clamp(3.75rem,5.4vw,4.5rem);line-height:1.05}
+h2{font-weight:800;font-size:clamp(2.125rem,3.2vw,2.75rem);line-height:1.1}
 h3{font-size:1.4rem;font-weight:750}
-.hero-copy h1,.hero-grid .hero-copy h1{font-size:clamp(2.9rem,6vw,5.85rem);line-height:1.05;margin-bottom:20px}
+.hero-copy h1,.hero-grid .hero-copy h1{font-size:clamp(3.75rem,5.4vw,4.5rem);line-height:1.05;margin-bottom:20px}
 .hero--compact .hero-copy h1{font-size:clamp(2.35rem,4.5vw,4.2rem)}
 .section-head p{color:#55677e}
 .kicker,.section-kicker,.eyebrow{color:var(--accent-ink);letter-spacing:.15em}
@@ -625,7 +627,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
    P1 homepage restructure additions
    ========================================================================== */
 /* nav CTA + more dropdown + brand plate in footer */
-.nav-cta{font-size:.82rem;padding:11px 24px}
+.nav-links a.nav-cta{font-size:.82rem;padding:0 22px;height:46px;gap:8px}
 .nav-about-group{display:inline-flex;align-items:center}
 .nav-about-group>a{border-bottom:2px solid transparent}
 .nav-about-btn{padding:15px 2px 15px 0;border-bottom:0}

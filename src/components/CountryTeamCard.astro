@@ -1,0 +1,161 @@
+---
+// V6 — Country Teams Directory card.
+// A formal, text-only roster: country name + ISO code/flag + region + member
+// name/role separated by hairlines. NO portraits, NO avatar, NO initial bubbles.
+// Shared by the full /people directory and the homepage preview so both render
+// the exact same structure; only the data passed in differs (demo stays in preview).
+interface Member {
+  name: string;
+  role: string;
+}
+interface Props {
+  country: string;        // localized country name
+  isoCode: string;        // two-letter ISO code (primary identifier)
+  region: string;         // localized region name
+  flag?: string;          // optional accurate flag emoji (decorative)
+  members: Member[];
+  pendingLabel: string;   // "Team details to be published."
+  viewLabel?: string;     // "View country connection →"
+  href?: string;          // link to the full directory entry
+  isDemo?: boolean;       // preview-only sample data
+  demoLabel?: string;     // "Preview"
+  // data attributes consumed by main.ts directory interactions
+  regionKey?: string;
+  search?: string;
+  index?: number;
+  initialHidden?: boolean;
+}
+const {
+  country, isoCode, region, flag = '', members = [], pendingLabel,
+  viewLabel, href, isDemo = false, demoLabel = 'Preview',
+  regionKey = '', search = '', index = 0, initialHidden = false,
+} = Astro.props;
+---
+
+<article
+  class="ct-card"
+  data-td-card
+  data-td-region={regionKey}
+  data-td-index={index}
+  data-td-members={members.length}
+  data-td-search={search.toLowerCase()}
+  hidden={initialHidden}
+>
+  <div class="ct-head">
+    <span class="ct-iso" aria-label={isoCode}>{isoCode}</span>
+    <div class="ct-head-text">
+      <h3 class="ct-name">{flag && <span class="ct-flag" aria-hidden="true">{flag}</span>}{country}</h3>
+      <span class="ct-region">{region}</span>
+    </div>
+  </div>
+
+  {members.length > 0 ? (
+    <ul class="ct-members">
+      {members.map((m) => (
+        <li class="ct-member">
+          <span class="ct-member-name">{m.name}</span>
+          <span class="ct-member-role">{m.role}</span>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="ct-pending">{pendingLabel}</p>
+  )}
+
+  {href && viewLabel && (
+    <a class="ct-link" href={href}>{viewLabel}</a>
+  )}
+  {isDemo && <span class="ct-demo">{demoLabel}</span>}
+</article>
+
+<style>
+  .ct-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 238px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid var(--line2, #E4E9EF);
+    border-radius: 12px;
+    border-top: 2px solid var(--accent, #147D8A);
+  }
+  .ct-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .ct-iso {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    min-width: 38px;
+    height: 30px;
+    padding: 0 6px;
+    border: 1px solid var(--line2, #E4E9EF);
+    border-radius: 6px;
+    background: #F4F7FB;
+    color: var(--navy, #14324F);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .06em;
+  }
+  .ct-head-text { min-width: 0; }
+  .ct-name {
+    margin: 0 0 3px;
+    font-size: 21px;
+    line-height: 1.25;
+    font-weight: 750;
+    color: var(--navy, #14324F);
+    overflow-wrap: anywhere;
+  }
+  .ct-flag { margin-right: 6px; font-size: 18px; }
+  .ct-region { font-size: 12.5px; color: #71808F; letter-spacing: .02em; }
+  .ct-members { list-style: none; margin: 0; padding: 0; }
+  .ct-member {
+    padding: 12px 0;
+    border-top: 1px solid #EDF1F5;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ct-member:first-child { border-top: 0; padding-top: 4px; }
+  .ct-member-name {
+    font-size: 15.5px;
+    font-weight: 650;
+    color: var(--navy, #14324F);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .ct-member-role {
+    font-size: 13.5px;
+    color: #5E6D7E;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .ct-pending {
+    margin: 0;
+    padding: 12px 0;
+    font-size: 13.5px;
+    font-style: italic;
+    color: #71808F;
+    line-height: 1.5;
+  }
+  .ct-link {
+    margin-top: auto;
+    padding-top: 14px;
+    color: var(--accent-ink, #0E7490);
+    font-size: 13.5px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .ct-link:hover { text-decoration: underline; }
+  .ct-demo {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #F4F7FB;
+    color: #5E6D7E;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+</style>
