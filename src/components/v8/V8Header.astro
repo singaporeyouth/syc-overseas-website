@@ -1,0 +1,84 @@
+---
+import { getV8, v8Href, type V8Lang } from '../../lib/v8';
+
+interface Props {
+  lang?: V8Lang;
+  path?: string;
+}
+
+const { lang = 'en', path = '/' } = Astro.props;
+const c = getV8(lang);
+const shared = c.shared;
+
+const navLinks = (shared.nav || []).map((item: any) => ({
+  label: item.label,
+  href: v8Href(lang, item.href),
+  key: item.key || item.page || '',
+  raw: item.href,
+}));
+
+const current = path.replace(/^\/[a-z]{2}(?=\/|$)/, '') || '/';
+const isActive = (raw: string) => {
+  const norm = raw.replace(/\/$/, '') || '/';
+  return norm === (current.replace(/\/$/, '') || '/');
+};
+
+const navCta = shared.navCta;
+const ctaHref = v8Href(lang, navCta.href);
+
+// V8 content pack ships en + zh only; the older ja/ko/fr/ru pages remain online unchanged.
+const langOptions = [
+  { code: 'en', label: 'English', path: null },
+  { code: 'zh', label: '简体中文', path: '/zh' },
+];
+
+const bare = path.replace(/^\/(zh|ja|ko|fr|ru)(?=\/|$)/, '') || '/';
+---
+
+<header class="header">
+  <div class="navwrap">
+    <a class="brand" href={v8Href(lang, '/')} aria-label={shared.brand.name}>
+      <img class="brand-logo" src="/assets/syc-logo.png" alt={shared.brand.name} width="132" height="40" />
+      <div class="brandname">{shared.brand.name}</div>
+    </a>
+    <button
+      class="menutoggle"
+      id="menutoggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primarynav"
+      aria-label="Menu"
+    >
+      Menu
+    </button>
+    <nav id="primarynav" aria-label={shared.brand.name}>
+      {navLinks.map((link: any) => (
+        <a
+          href={link.href}
+          class={isActive(link.raw) ? 'active' : ''}
+          aria-current={isActive(link.raw) ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a class="mobilecontact" href={ctaHref}>
+        {navCta.label}
+      </a>
+    </nav>
+    <a class="btn navcta" href={ctaHref}>
+      {navCta.label}
+    </a>
+    <select
+      class="langbtn"
+      id="langselect"
+      aria-label="Language"
+      data-path={bare}
+    >
+      {langOptions.map((opt) => (
+        <option value={opt.code} selected={opt.code === lang}>
+          {opt.label}
+        </option>
+      ))}
+    </select>
+  </div>
+</header>

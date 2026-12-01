@@ -1,0 +1,940 @@
+---
+/**
+ * V8 section renderer.
+ *
+ * Markup mirrors the official pack renderer (preview/preview.js) and therefore the
+ * V8 design reference stylesheet (src/styles/v8.css). Differences from the pack preview
+ * are production-only:
+ *  - the preview notice / "layout example" labels are gone;
+ *  - country teams render real published names+roles, otherwise shared.ui.countryTeamPending;
+ *  - the recognition block stays hidden while datasets.approvedRecognition is empty;
+ *  - lists are server-rendered; filtering is DOM based (no client JSON payload).
+ */
+import {
+  activeRegions,
+  countryHaystack,
+  countryName,
+  dataFor,
+  interpolate,
+  isExternal,
+  membersFor,
+  memberName,
+  memberRole,
+  networkCountries,
+  regionLabel,
+  v8Href,
+  v8Ui,
+  type NetworkCountry,
+  type V8Content,
+  type V8Any,
+  type V8Lang,
+} from '../../lib/v8';
+
+interface Props {
+  lang: V8Lang;
+  content: V8Content;
+  sections: V8Any[];
+  pageId: string;
+}
+
+const { lang, content, sections, pageId } = Astro.props;
+const shared = content.shared;
+const ui = (key: string) => v8Ui(content, key);
+const href = (url?: string | null) => v8Href(lang, url);
+const esc = (value: unknown) => String(value ?? '');
+
+function ctaLink(cta: V8Any, styleOverride?: string) {
+  const style = styleOverride || cta.style || 'primary';
+  return {
+    href: href(cta.href),
+    label: esc(cta.label),
+    cls: style === 'text' ? 'textlink' : `btn ${style}`,
+    external: isExternal(cta.href),
+  };
+}
+
+const sectionClass = (section: V8Any, index: number, extra = '') =>
+  ['section', extra, section.kind === 'cards' || section.kind === 'ai-areas' ? (index % 2 ? 'white' : '') : '']
+    .filter(Boolean)
+    .join(' ');
+
+const rosterCountries = (() => {
+  // Home roster: one country per region first, then remaining by network order.
+  const seen = new Set<string>();
+  const featured: NetworkCountry[] = [];
+  for (const country of networkCountries) {
+    if (featured.length >= 8) break;
+    if (seen.has(country.regionId)) continue;
+    seen.add(country.regionId);
+    featured.push(country);
+  }
+  return featured;
+})();
+---
+
+{
+  sections.map((section: V8Any, index: number) => {
+    const kind = String(section.kind);
+    const items: V8Any[] = section.items ?? dataFor(content, section);
+    const head = (
+      <>
+        <div class="section-top">
+          <div>
+            {section.eyebrow ? <div class="eyebrow">{section.eyebrow}</div> : null}
+            {section.title ? <h2>{section.title}</h2> : null}
+          </div>
+          {section.cta ? (
+            <a
+              href={ctaLink(section.cta).href}
+              class={ctaLink(section.cta).cls}
+              target={ctaLink(section.cta).external ? '_blank' : undefined}
+              rel={ctaLink(section.cta).external ? 'noopener noreferrer' : undefined}
+            >
+              {ctaLink(section.cta).label} <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
+        </div>
+        {section.lead ? <p class="lead">{section.lead}</p> : null}
+      </>
+    );
+
+    const renderCountries = (list: NetworkCountry[], home = false) => (
+      <>
+        {list.map((country) => {
+          const members = membersFor(country);
+          return (
+            <article
+              class={`country${home ? ' homecard' : ''}`}
+              id={`country-${country.iso2}`}
+              data-iso={country.iso2}
+              data-region={country.regionId}
+              data-search={countryHaystack(country, content)}
+            >
+              <div class="country-heading">
+                <div class="iso">{country.iso2}</div>
+                <div>
+                  <h3>{countryName(country, lang)}</h3>
+                  <div class="regionpill">{regionLabel(content, country.regionId)}</div>
+                </div>
+              </div>
+              {members.length ? (
+                members.map((member, i) => (
+                  <div class="member">
+                    <span class="no">{String(i + 1).padStart(2, '0')}</span>
+                    <div>
+                      <strong>{memberName(member, lang)}</strong>
+                      <small>{memberRole(member, lang)}</small>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p class="teampending">{ui('countryTeamPending')}</p>
+              )}
+              <div class="countryfoot">
+                <span>{members.length ? ui('publishedTeam') : ui('networkConnection')}</span>
+                {home ? (
+                  <a class="textlink" href={href(`/people/?country=${country.iso2}`)}>
+                    {ui('viewTeam')} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <a class="textlink" href={href(`/contact/?topic=general&country=${country.iso2}`)}>
+                    {ui('contactSyc')} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </>
+    );
+
+    const regionSelect = (id: string) => (
+      <select id={id} aria-label={ui('allRegions')}>
+        <option value="">{ui('allRegions')}</option>
+        {activeRegions(content).map((region) => (
+          <option value={region.id}>{region.label}</option>
+        ))}
+      </select>
+    );
+
+    const mapField = (
+      <div class="mapfield">
+        <div class="mapcanvas">
+          <img src="/assets/world.svg" alt={ui('mapAlt')} />
+          {networkCountries.map((country) => (
+            <button
+              class="pin"
+              data-pin={country.iso2}
+              data-region={country.regionId}
+              aria-label={interpolate(ui('selectCountry'), { country: countryName(country, lang) })}
+              aria-pressed="false"
+              style={`left:${(((country.lon + 180) / 360) * 100).toFixed(4)}%;top:${(((84 - country.lat) / 170) * 100).toFixed(4)}%`}
+            ></button>
+          ))}
+        </div>
+        <div class="maplegend">{ui('mapLegend')}</div>
+      </div>
+    );
+
+    const detailMarkup = (country: NetworkCountry) => (
+      <>
+        <div>
+          <div class="bigcode">{country.iso2}</div>
+          <div class="regionpill">{regionLabel(content, country.regionId)}</div>
+          <h3>{countryName(country, lang)}</h3>
+          <p>{membersFor(country).length ? ui('publishedTeam') : ui('countryTeamPending')}</p>
+        </div>
+        <a class="btn primary" href={href(`/people/?country=${country.iso2}`)}>
+          {ui('viewTeam')} <span aria-hidden="true">↗</span>
+        </a>
+      </>
+    );
+
+    const initialCountry = networkCountries[0];
+
+    const mapDetail = initialCountry ? (
+      <div class="mapdetail" id="mapdetail">
+        {detailMarkup(initialCountry)}
+      </div>
+    ) : (
+      <div class="mapdetail" id="mapdetail">
+        <div class="empty-state">
+          <h3>{ui('noNetworkTitle')}</h3>
+          <p>{ui('noNetworkBody')}</p>
+        </div>
+      </div>
+    );
+
+    const mapDetailTemplates = (
+      <div hidden id="mapdetail-templates">
+        {networkCountries.map((country) => (
+          <template data-detail={country.iso2}>{detailMarkup(country)}</template>
+        ))}
+      </div>
+    );
+
+    switch (kind) {
+      case 'hero':
+        return (
+          <section class="hero" id={section.id}>
+            <div class="wrap hero-inner">
+              <div class="hero-copy">
+                <div class="eyebrow">
+                  <span class="dot" />
+                  {section.eyebrow}
+                </div>
+                <h1>
+                  {section.titleLines[0]}
+                  <br />
+                  <em>{section.titleLines[1]}</em>
+                </h1>
+                <p>{section.lead}</p>
+                <div class="actions">
+                  {section.ctas.map((cta: V8Any) => (
+                    <a
+                      href={ctaLink(cta).href}
+                      class={ctaLink(cta).cls}
+                      target={ctaLink(cta).external ? '_blank' : undefined}
+                      rel={ctaLink(cta).external ? 'noopener noreferrer' : undefined}
+                    >
+                      {ctaLink(cta).label} <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div class="hero-art">
+                <span class="hero-index">{section.artCaption}</span>
+                <img src={`/assets/${section.asset}`} alt={section.artAlt} />
+                <span class="hero-caption">{ui('illustration')}</span>
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'page-head':
+        return (
+          <section
+            class={`titleblock${section.id === 'teams-hero' || section.id === 'contact-hero' ? ' compact' : ''}`}
+            id={section.id}
+          >
+            <div class="wrap">
+              <div class="breadcrumb">
+                <a href={href('/')}>{ui('home')}</a> / {section.eyebrow}
+              </div>
+              <div class="eyebrow">{section.eyebrow}</div>
+              <h1>{section.title}</h1>
+              <p>{section.lead}</p>
+            </div>
+          </section>
+        );
+
+      case 'metrics':
+        return (
+          <section class="metrics" id={section.id}>
+            <div class="wrap">
+              {content.datasets.metrics.map((metric: V8Any) => (
+                <div class="metric">
+                  <strong class={metric.id === 'roots' ? 'location' : ''}>{metric.value}</strong>
+                  <span>{metric.label}</span>
+                </div>
+              ))}
+            </div>
+            <div class="wrap metrics-note-wrap">
+              <p class="smallnote metric-note">{shared.metricNote}</p>
+            </div>
+          </section>
+        );
+
+      case 'map':
+        return (
+          <section class="section white" id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="mapcard">
+                {mapField}
+                {mapDetail}
+              </div>
+              {mapDetailTemplates}
+            </div>
+          </section>
+        );
+
+      case 'roster': {
+        const limit = Number(section.limit || 6);
+        const list = rosterCountries.slice(0, limit);
+        return (
+          <section class={sectionClass(section, index)} id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="roster">{renderCountries(list, true)}</div>
+            </div>
+          </section>
+        );
+      }
+
+      case 'network-explorer':
+        return (
+          <section class="section white" id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="toolbar">
+                <label class="searchbox">
+                  <input
+                    id="netsearch"
+                    type="search"
+                    placeholder={ui('searchCountry')}
+                    aria-label={ui('searchCountry')}
+                  />
+                </label>
+                {regionSelect('netregion')}
+                <button class="btn secondary clear" id="netclear" type="button">
+                  {ui('clear')}
+                </button>
+              </div>
+              <div class="resultbar" id="netcount" aria-live="polite" data-template={ui('networkResult')}>
+                {interpolate(ui('networkResult'), { count: networkCountries.length })}
+              </div>
+              <div class="network-layout">
+                <div>
+                  <div class="mapcard mapcard-block">
+                    {mapField}
+                    {mapDetail}
+                  </div>
+                </div>
+                <div class="country-list" id="netlist">
+                  {networkCountries.map((country) => (
+                    <button
+                      class="listitem"
+                      data-country={country.iso2}
+                      data-region={country.regionId}
+                      data-search={countryHaystack(country, content)}
+                      aria-pressed="false"
+                      type="button"
+                    >
+                      <span class="cc">{country.iso2}</span>
+                      <span>
+                        {countryName(country, lang)}
+                        <small>{regionLabel(content, country.regionId)}</small>
+                      </span>
+                      <span class="arr">→</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {mapDetailTemplates}
+            </div>
+          </section>
+        );
+
+      case 'directory': {
+        return (
+          <section class="teammain" id={section.id}>
+            <div class="wrap">
+              <div class="toolbar">
+                <label class="searchbox">
+                  <input
+                    id="teamsearch"
+                    type="search"
+                    placeholder={ui('searchTeam')}
+                    aria-label={ui('searchTeam')}
+                  />
+                </label>
+                {regionSelect('teamregion')}
+                <button class="btn secondary clear" id="teamclear" type="button">
+                  {ui('clear')}
+                </button>
+              </div>
+              <div
+                class="resultbar"
+                id="teamcount"
+                aria-live="polite"
+                data-template={ui('teamResult')}
+              >
+                {interpolate(ui('teamResult'), {
+                  shown: networkCountries.length,
+                  total: networkCountries.length,
+                })}
+              </div>
+              <div class="roster" id="teamgrid">
+                {renderCountries(networkCountries)}
+              </div>
+              <div class="empty-state" id="teamempty" hidden>
+                <h3>{ui('emptySearchTitle')}</h3>
+                <p>{ui('emptySearch')}</p>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      case 'agenda':
+        return (
+          <section class="section white" id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="agenda-grid">
+                {items.map((item, n) => (
+                  <article class="agenda-card" id={item.id}>
+                    <img src={`/assets/${item.asset}`} alt={ui('visualAlt')} />
+                    <div class="agenda-body">
+                      <span class="index">{String(n + 1).padStart(2, '0')}</span>
+                      <h3>{item.title}</h3>
+                      <p>{item.body}</p>
+                      {item.cta ? (
+                        <a
+                          href={ctaLink(item.cta).href}
+                          class={ctaLink(item.cta).cls}
+                          target={ctaLink(item.cta).external ? '_blank' : undefined}
+                          rel={ctaLink(item.cta).external ? 'noopener noreferrer' : undefined}
+                        >
+                          {ctaLink(item.cta).label} <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : null}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'ai-feature':
+      case 'ai-hero': {
+        const labels =
+          lang === 'en'
+            ? ['ACCESS', 'LEARNING', 'RESEARCH', 'ENTREPRENEURSHIP', 'EXCHANGE', 'COMMUNITY']
+            : ['能力接入', '学习', '研究', '创业', '交流', '社区'];
+        const points = [
+          [260, 33],
+          [448, 119],
+          [448, 299],
+          [260, 386],
+          [72, 299],
+          [72, 119],
+        ];
+        return (
+          <section class="section dark" id={section.id}>
+            <div class="wrap ai-feature">
+              <div>
+                <div class="eyebrow">{section.eyebrow}</div>
+                {kind === 'ai-hero' ? (
+                  <h1 class="ai-hero-title">{section.title}</h1>
+                ) : (
+                  <h2>{section.title}</h2>
+                )}
+                <p>{section.lead}</p>
+                {section.cta ? (
+                  <a
+                    href={ctaLink(section.cta, 'light').href}
+                    class={ctaLink(section.cta, 'light').cls}
+                    target={ctaLink(section.cta).external ? '_blank' : undefined}
+                    rel={ctaLink(section.cta).external ? 'noopener noreferrer' : undefined}
+                  >
+                    {ctaLink(section.cta).label} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
+              </div>
+              <div class="ai-art">
+                <svg
+                  viewBox="0 0 520 420"
+                  role="img"
+                  aria-label={lang === 'en' ? 'Youth at the centre of six AI priorities' : '以青年为中心的六大AI方向'}
+                >
+                  <circle cx="260" cy="210" r="173" fill="none" stroke="#a8c4bf" opacity=".32" stroke-dasharray="2 7" />
+                  <circle cx="260" cy="210" r="138" fill="none" stroke="#a8c4bf" opacity=".24" />
+                  {points.map(([x, y]) => (
+                    <line x1="260" y1="210" x2={x} y2={y} stroke="#a8c4bf" stroke-opacity=".45" />
+                  ))}
+                  <circle cx="260" cy="210" r="88" fill="#1d5670" stroke="#d6e1d6" />
+                  <circle cx="260" cy="210" r="75" fill="none" stroke="#b9d5cc" opacity=".3" />
+                  {points.map(([x, y], i) => (
+                    <>
+                      <circle cx={x} cy={y} r="5" fill="#e3c18a" />
+                      <text
+                        x={x}
+                        y={y < 210 ? y - 13 : y + 22}
+                        fill="#e4e9e5"
+                        font-size="12"
+                        font-weight="600"
+                        text-anchor="middle"
+                      >
+                        {labels[i]}
+                      </text>
+                    </>
+                  ))}
+                  <text x="260" y="204" fill="white" font-size="29" text-anchor="middle" font-family="Georgia,serif">
+                    {lang === 'en' ? 'Youth' : '青年'}
+                  </text>
+                  <text x="260" y="235" fill="white" font-size="21" text-anchor="middle" font-family="Georgia,serif">
+                    {lang === 'en' ? 'at the centre.' : '始终为核心'}
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      case 'statement':
+        return (
+          <section class={sectionClass(section, index, index % 2 ? 'white' : '')} id={section.id}>
+            <div class="wrap splitstatement">
+              <div>
+                <div class="eyebrow">{section.eyebrow}</div>
+                <h2>{section.title}</h2>
+              </div>
+              <div>
+                <p>{section.lead}</p>
+                {section.secondaryLead ? <p>{section.secondaryLead}</p> : null}
+                {section.cta ? (
+                  <a
+                    href={ctaLink(section.cta).href}
+                    class={ctaLink(section.cta).cls}
+                    target={ctaLink(section.cta).external ? '_blank' : undefined}
+                    rel={ctaLink(section.cta).external ? 'noopener noreferrer' : undefined}
+                  >
+                    {ctaLink(section.cta).label} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'cards':
+      case 'ai-areas':
+        return (
+          <section class={sectionClass(section, index)} id={section.id}>
+            <div class="wrap">
+              {head}
+              <div
+                class={`topic-grid${items.length === 2 || items.length === 4 ? ' two' : ''}${
+                  kind === 'ai-areas' ? ' ai-area-grid' : ''
+                }`}
+              >
+                {items.map((item, n) => (
+                  <article class="topic">
+                    <span class="index">{String(n + 1).padStart(2, '0')}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                    {item.topics?.length ? (
+                      <div class="tags">
+                        {item.topics.map((topic: string) => (
+                          <span class="tag">{topic}</span>
+                        ))}
+                      </div>
+                    ) : null}
+                    {item.cta ? (
+                      <a
+                        href={ctaLink(item.cta).href}
+                        class={ctaLink(item.cta).cls}
+                        target={ctaLink(item.cta).external ? '_blank' : undefined}
+                        rel={ctaLink(item.cta).external ? 'noopener noreferrer' : undefined}
+                      >
+                        {ctaLink(item.cta).label} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : null}
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'flow':
+        return (
+          <section class={sectionClass(section, index, 'soft')} id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="flow" style={`--steps:${items.length}`}>
+                {items.map((item, n) => (
+                  <div class="flow-item">
+                    <div class="index">{String(n + 1).padStart(2, '0')}</div>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'timeline':
+        return (
+          <section class="section white" id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="timeline">
+                {items.map((item) => (
+                  <div class="timeline-item">
+                    <div class="eyebrow">{item.label}</div>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                    <a href={item.url} target="_blank" rel="noopener noreferrer">
+                      {ui('readSource')} ↗
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'cases':
+        return (
+          <section class="section white" id={section.id}>
+            <div class="wrap">
+              {head}
+              {section.mode === 'detail' ? (
+                items.map((item) => (
+                  <article class="case-detail" id={item.id}>
+                    <div class="case-detail-grid">
+                      <div>
+                        <div class={`case-art ${item.id}`} aria-label={ui('visualAlt')}>
+                          <div class="case-region">{item.location}</div>
+                          <div class="marker">
+                            {item.id === 'qiandao' ? '01 / CN' : item.id === 'brussels' ? '02 / BE' : '03 / GLOBAL'}
+                          </div>
+                          <div class="artnote">{ui('illustration')} · SYC</div>
+                        </div>
+                        <div class="case-meta case-meta-spaced">
+                          <span>{item.statusLabel}</span>
+                          <span>{item.dateLabel}</span>
+                        </div>
+                        {item.themes?.length ? (
+                          <div class="tags">
+                            {item.themes.map((theme: string) => (
+                              <span class="tag">{theme}</span>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                      <div>
+                        <h3>{item.title}</h3>
+                        <p>
+                          <strong>{item.subtitle}</strong>
+                        </p>
+                        <p>{item.summary}</p>
+                        {['context', 'role', 'next'].map((key) => (
+                          <>
+                            <h4>{ui(key)}</h4>
+                            <p>{item[key]}</p>
+                          </>
+                        ))}
+                        <div class="case-source">
+                          <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                            {item.sourceLabel} ↗
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))
+              ) : (
+                <div class="grid-cases">
+                  {items.map((item) => (
+                    <article class="editorial-card">
+                      <div class={`case-art ${item.id}`} aria-label={ui('visualAlt')}>
+                        <div class="case-region">{item.location}</div>
+                        <div class="marker">
+                          {item.id === 'qiandao' ? '01 / CN' : item.id === 'brussels' ? '02 / BE' : '03 / GLOBAL'}
+                        </div>
+                        <div class="artnote">{ui('illustration')} · SYC</div>
+                      </div>
+                      <div class="case-copy">
+                        <div class="case-meta">
+                          <span>{item.statusLabel}</span>
+                          <span>{item.dateLabel}</span>
+                        </div>
+                        <h3>{item.title}</h3>
+                        <p>{item.summary}</p>
+                        {item.cta ? (
+                          <a
+                            href={ctaLink(item.cta).href}
+                            class={ctaLink(item.cta).cls}
+                            target={ctaLink(item.cta).external ? '_blank' : undefined}
+                            rel={ctaLink(item.cta).external ? 'noopener noreferrer' : undefined}
+                          >
+                            {ctaLink(item.cta).label} <span aria-hidden="true">↗</span>
+                          </a>
+                        ) : null}
+                        <div class="case-source">
+                          <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                            {item.sourceLabel} ↗
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        );
+
+      case 'partners':
+        return (
+          <section class={sectionClass(section, index)} id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="partner-grid">
+                {items.map((item) => (
+                  <article class="partner-card">
+                    <div class="eyebrow">{item.relationship}</div>
+                    <h3>{item.name}</h3>
+                    <p>{item.summary}</p>
+                    {item.cta ? (
+                      <a
+                        href={ctaLink(item.cta).href}
+                        class={ctaLink(item.cta).cls}
+                        target={ctaLink(item.cta).external ? '_blank' : undefined}
+                        rel={ctaLink(item.cta).external ? 'noopener noreferrer' : undefined}
+                      >
+                        {ctaLink(item.cta).label} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : null}
+                    <div class="case-source">
+                      <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                        {ui('readSource')} ↗
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'platforms':
+        return (
+          <section class="section white" id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="topic-grid two">
+                {items.map((item) => (
+                  <article class="topic">
+                    <div class="eyebrow">{item.tag}</div>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                    {item.cta ? (
+                      <a
+                        href={ctaLink(item.cta).href}
+                        class={ctaLink(item.cta).cls}
+                        target={ctaLink(item.cta).external ? '_blank' : undefined}
+                        rel={ctaLink(item.cta).external ? 'noopener noreferrer' : undefined}
+                      >
+                        {ctaLink(item.cta).label} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : null}
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'recognition':
+        if (!items.length) return null;
+        return (
+          <section class={sectionClass(section, index)} id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="topic-grid">
+                {items.map((item, n) => (
+                  <article class="topic">
+                    <span class="index">{String(n + 1).padStart(2, '0')}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'cta':
+        return (
+          <section class="cta-band" id={section.id}>
+            <div class="wrap">
+              <div>
+                <div class="eyebrow">{section.eyebrow}</div>
+                <h2>{section.title}</h2>
+                {section.lead ? <p>{section.lead}</p> : null}
+              </div>
+              <div class="actions">
+                {(section.ctas || []).map((cta: V8Any) => (
+                  <a
+                    href={ctaLink(cta).href}
+                    class={ctaLink(cta).cls}
+                    target={ctaLink(cta).external ? '_blank' : undefined}
+                    rel={ctaLink(cta).external ? 'noopener noreferrer' : undefined}
+                  >
+                    {ctaLink(cta).label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'contact-form': {
+        const form = shared.contactForm;
+        const routes = shared.contactRoutes;
+        const countryNames = Object.fromEntries(
+          networkCountries.map((country) => [country.iso2, countryName(country, lang)]),
+        );
+        return (
+          <section class="section white" id={section.id}>
+            <div class="wrap contactlayout">
+              <div>
+                {items.map((item) => (
+                  <div class="contactbox">
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                    <a href={`mailto:${item.email}`}>{item.email} ↗</a>
+                    <div class="copyrow">
+                      <button type="button" data-copy-email={item.email}>
+                        {form.copyEmail}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <form
+                class="contactform"
+                id="contactform"
+                data-to-general={routes.general}
+                data-to-partnership={routes.partnership}
+                data-subject-general={form.subjectGeneral}
+                data-subject-partnership={form.subjectPartnership}
+                data-country-subject={form.countrySubject}
+                data-country-names={JSON.stringify(countryNames)}
+                data-subject-area={form.subjectArea}
+                data-subject-area-general={form.subjectAreaGeneral}
+                data-msg-to={form.to}
+                data-msg-subject={form.subject}
+                data-msg-copy-success={form.copySuccess}
+                data-msg-copy-email-success={form.copyEmailSuccess}
+                data-msg-copy-error={form.copyError}
+                data-msg-draft-text={form.draftText}
+              >
+                <h2>{form.title}</h2>
+                <label for="topic">{form.topic}</label>
+                <select id="topic" name="topic">
+                  <option value="general">{form.general}</option>
+                  <option value="partnership">{form.partnership}</option>
+                </select>
+                <p class="smallnote" id="recipient">
+                  {form.to}: {routes.general}
+                </p>
+                <div class="formrow">
+                  <div>
+                    <label for="cname">{form.name}</label>
+                    <input id="cname" name="name" placeholder={form.namePlaceholder} required />
+                  </div>
+                  <div>
+                    <label for="organisation">{form.organisation}</label>
+                    <input id="organisation" name="organisation" placeholder={form.organisationPlaceholder} />
+                  </div>
+                </div>
+                <label for="cemail">{form.email}</label>
+                <input id="cemail" name="email" type="email" placeholder={form.emailPlaceholder} />
+                <label for="subject">{form.subject}</label>
+                <input id="subject" name="subject" placeholder={form.subjectPlaceholder} required />
+                <label for="message">{form.message}</label>
+                <textarea id="message" name="message" placeholder={form.messagePlaceholder} required></textarea>
+                <div class="actions">
+                  <button type="submit" class="btn primary">
+                    {form.openDraft} ↗
+                  </button>
+                  <button type="button" class="btn secondary" id="copydraft">
+                    {form.copyDraft}
+                  </button>
+                </div>
+                <p class="note">{form.note}</p>
+                <p class="note">{form.privacyNote}</p>
+                <div class="formstatus" id="formstatus" aria-live="polite"></div>
+                <textarea
+                  id="manualdraft"
+                  class="plain-draft hidden"
+                  readonly
+                  aria-label={form.draftText}
+                ></textarea>
+              </form>
+            </div>
+          </section>
+        );
+      }
+
+      case 'faq':
+        return (
+          <section class="section white" id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="faq-grid">
+                {items.map((item) => (
+                  <details>
+                    <summary>{item.question}</summary>
+                    <p>{item.answer}</p>
+                    {item.cta ? (
+                      <a
+                        href={ctaLink(item.cta).href}
+                        class={ctaLink(item.cta).cls}
+                        target={ctaLink(item.cta).external ? '_blank' : undefined}
+                        rel={ctaLink(item.cta).external ? 'noopener noreferrer' : undefined}
+                      >
+                        {ctaLink(item.cta).label} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : null}
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      default:
+        return null;
+    }
+  })
+}

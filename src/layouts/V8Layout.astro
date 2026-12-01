@@ -1,0 +1,59 @@
+---
+/**
+ * V8 page layout — V7 brand assets (logo, domain, fonts) + V8 design reference styles.
+ * Only the V8 design-reference CSS is loaded here: the legacy global.css/app.css/v7.css
+ * cascade belongs to the previous generation of pages and would override V8 tokens.
+ */
+import '../styles/v8.css';
+import '../styles/v8-additions.css';
+import SEO from '../components/SEO.astro';
+import V8Header from '../components/v8/V8Header.astro';
+import V8Footer from '../components/v8/V8Footer.astro';
+import Sections from '../components/v8/Sections.astro';
+import { getV8, v8Ui, type V8Lang } from '../lib/v8';
+
+interface Props {
+  lang: V8Lang;
+  pageKey: string;
+  pageId: string;
+}
+
+const { lang, pageKey, pageId } = Astro.props;
+const content = getV8(lang);
+const page = content.pages[pageKey];
+const seo = page.seo ?? {};
+const ui = v8Ui(content, 'skip');
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/assets/syc-logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <SEO
+      lang={lang}
+      title={seo.title ?? content.shared.brand.name}
+      description={seo.description ?? content.shared.brand.positioning}
+      pageId={pageId}
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui}</a>
+    <V8Header lang={lang} path={Astro.url.pathname} />
+    <main id="main">
+      <Sections lang={lang} content={content} sections={page.sections} pageId={pageKey} />
+    </main>
+    <V8Footer lang={lang} />
+    <script>
+      import '../scripts/v8-client';
+    </script>
+  </body>
+</html>

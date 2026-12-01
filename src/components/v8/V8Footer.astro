@@ -1,0 +1,60 @@
+---
+import { getV8, v8Href, isExternal, dataFor, type V8Lang } from '../../lib/v8';
+
+interface Props {
+  lang?: V8Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const c = getV8(lang);
+const shared = c.shared;
+const foot = shared.footer;
+const platforms = dataFor(c, { dataSource: 'platforms' }) || [];
+
+const exploreLinks = (shared.nav || []).slice(0, 6).map((item: any) => ({
+  label: item.label,
+  href: v8Href(lang, item.href),
+}));
+---
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footerbrand">
+          {shared.brand.name}
+          <span>.</span>
+        </div>
+        <p>{shared.brand.strapline}</p>
+      </div>
+      <div>
+        <div class="eyebrow">{foot.explore}</div>
+        {exploreLinks.map((link: any) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </div>
+      <div>
+        <div class="eyebrow">{foot.ecosystem}</div>
+        {platforms.map((item: any) =>
+          isExternal(item.url) ? (
+            <a href={item.url} target="_blank" rel="noopener noreferrer">
+              {item.title} ↗
+            </a>
+          ) : (
+            <a href={v8Href(lang, item.url)}>{item.title}</a>
+          )
+        )}
+      </div>
+      <div>
+        <div class="eyebrow">{foot.connect}</div>
+        <p>{foot.general}</p>
+        <a href={`mailto:${shared.contactRoutes.general}`}>{shared.contactRoutes.general}</a>
+        <p>{foot.partnership}</p>
+        <a href={`mailto:${shared.contactRoutes.partnership}`}>{shared.contactRoutes.partnership}</a>
+      </div>
+    </div>
+    <div class="footnote">
+      {shared.brand.copyright} · {foot.disclaimer}
+    </div>
+  </div>
+</footer>
