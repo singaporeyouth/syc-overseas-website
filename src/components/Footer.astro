@@ -1,50 +1,33 @@
 ---
 import { SITE, pageHref } from '../config/site';
 import { t, type Lang } from '../i18n/ui';
+import { v7 } from '../i18n/v7';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 ---
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a class="brand" href={pageHref(lang, 'index')}>
-          <span class="brand-logo-plate"><img class="brand-logo" src={SITE.logo} alt="SYC seal" /></span>
-          <div>
-            <div class="brand-title">Singapore Youth<br />Community</div>
-            <div class="brand-sub">{t(lang, 'brand.sub')}</div>
-          </div>
-        </a>
-        <p style="margin-top:16px">{t(lang, 'footer.about')}</p>
-      </div>
-      <div>
-        <h4>{t(lang, 'footer.explore')}</h4>
-        <a href={pageHref(lang, 'about')}>{t(lang, 'nav.about')}</a>
-        <a href={pageHref(lang, 'network')}>{t(lang, 'nav.network')}</a>
-        <a href={pageHref(lang, 'people')}>{t(lang, 'nav.people')}</a>
-        <a href={pageHref(lang, 'impact')}>{t(lang, 'nav.work')}</a>
-      </div>
-      <div>
-        <h4>{t(lang, 'footer.collaborate')}</h4>
-        <a href={pageHref(lang, 'partnerships')}>{t(lang, 'nav.partnerships')}</a>
-        <a href={pageHref(lang, 'ai')}>{t(lang, 'nav.ai')}</a>
-        <a href={pageHref(lang, 'contact')}>{t(lang, 'nav.contact')}</a>
-        {SITE.contactEmail && <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>}
-        {SITE.partnershipEmail && <a href={`mailto:${SITE.partnershipEmail}`}>{SITE.partnershipEmail}</a>}
-      </div>
-      <div>
-        <h4>{t(lang, 'footer.ecosystem')}</h4>
-        <a href="https://www.youthuni.com/" target="_blank" rel="noopener noreferrer">YOUTH UNI</a>
-        <a href="https://www.youthxuni.com/" target="_blank" rel="noopener noreferrer">YOUTH X UNI</a>
-        <a href="https://www.youthx.uno/" target="_blank" rel="noopener noreferrer">YOUTH X</a>
-        <a href="https://www.youthaios.xyz/" target="_blank" rel="noopener noreferrer">Youth AI OS</a>
-        <a href="https://www.singaporeyouth.com/" target="_blank" rel="noopener noreferrer">Official website</a>
-      </div>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footerbrand">Singapore Youth Community<span>.</span></div>
+      <p>{v7(lang, 'footer.tagline')}</p>
     </div>
-    <div class="footer-bottom">
-      <span>{t(lang, 'footer.disclaimer')}</span>
-      <span>© {new Date().getFullYear()} Singapore Youth Community. All rights reserved.</span>
+    <div>
+      <div class="eyebrow">{v7(lang, 'footer.explore')}</div>
+      <a href={pageHref(lang, 'about')}>{v7(lang, 'nav.about')}</a>
+      <a href={pageHref(lang, 'network')}>{v7(lang, 'nav.network')}</a>
+      <a href={pageHref(lang, 'people')}>{v7(lang, 'nav.teams')}</a>
+      <a href={pageHref(lang, 'impact')}>{v7(lang, 'nav.work')}</a>
     </div>
+    <div>
+      <div class="eyebrow">{v7(lang, 'footer.connect')}</div>
+      {SITE.contactEmail && <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>}
+      {SITE.partnershipEmail && <a href={`mailto:${SITE.partnershipEmail}`}>{SITE.partnershipEmail}</a>}
+      <a href={pageHref(lang, 'partnerships')}>{v7(lang, 'nav.partnerships')}</a>
+      <a href={pageHref(lang, 'ai')}>{v7(lang, 'nav.ai')}</a>
+    </div>
+  </div>
+  <div class="wrap footnote">
+    {t(lang, 'footer.disclaimer')} · © {new Date().getFullYear()} Singapore Youth Community.
   </div>
 </footer>

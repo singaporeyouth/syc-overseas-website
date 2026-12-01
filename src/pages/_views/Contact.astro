@@ -1,106 +1,96 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ContactForm from '../../components/ContactForm.astro';
-import Faq from '../../components/Faq.astro';
-import { SITE } from '../../config/site';
-import { t, type Lang } from '../../i18n/ui';
+import { v7 } from '../../i18n/v7';
+import { type Lang } from '../../i18n/ui';
+import { SITE, pageHref } from '../../config/site';
+
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const L = (k: string) => t(lang, k);
-const faqs = [{ q: L('contact.faq.q1'), a: L('contact.faq.a1') }, { q: L('contact.faq.q2'), a: L('contact.faq.a2') }];
-const generalEmail = SITE.contactEmail || 'contact@singaporeyouth.com';
-const partnershipEmail = SITE.partnershipEmail || 'partner@singaporeyouth.com';
+const V = (k: string) => v7(lang, k);
+
+const arrow = '<span aria-hidden="true">↗</span>';
+const generalEmail = SITE.contactEmail;
+const partnershipEmail = SITE.partnershipEmail;
 ---
 
-<BaseLayout lang={lang} pageId="contact" title={L('seo.contact.title')} description={L('seo.contact.desc')}>
-  <section class="section section--compact contact-intro">
-    <div class="container narrow">
-      <div class="eyebrow"><svg class="icon"><use href="#i-spark"></use></svg> {L('contact.hero.eyebrow')}</div>
-      <h1>{L('contact.hero.title')}</h1>
-      <p class="lead">{L('contact.hero.lead')}</p>
+<BaseLayout
+  lang={lang}
+  pageId="contact"
+  title={V('meta.contact.title')}
+  description={V('meta.contact.desc')}
+>
+  <section class="titleblock">
+    <div class="wrap">
+      <div class="breadcrumb"><a href={pageHref(lang, 'index')}>{V('nav.home')}</a> / {V('contact.parent')}</div>
+      <div class="eyebrow">{V('contact.parent')}</div>
+      <h1>{V('contact.title')}</h1>
+      <p>{V('contact.desc')}</p>
     </div>
   </section>
 
-  <section class="section contact-main">
-    <div class="container">
-      <div class="contact-grid">
-        <div class="contact-channels">
-          <article class="contact-channel-card" data-copy-channel data-copy-ok={L('contact.form.copiedEmail')} data-copy-fail={L('contact.form.copyFail')}>
-            <span class="contact-channel-icon"><svg class="icon"><use href="#i-mail"></use></svg></span>
-            <div class="contact-channel-body">
-              <strong class="contact-channel-name">{L('contact.channel1.title')}</strong>
-              <p class="contact-channel-desc">{L('contact.channel1.body')}</p>
-              <a class="contact-channel-value" href={`mailto:${generalEmail}`}>{generalEmail}</a>
-              <div class="contact-channel-actions">
-                <a class="btn btn--primary btn--small" href={`mailto:${generalEmail}`}>{L('contact.channel.showcaseTitle')} <svg class="icon"><use href="#i-arrow"></use></svg></a>
-                <button type="button" class="btn btn--outline btn--small" data-copy-email-btn data-copy-email={generalEmail}>{L('contact.channel.showcaseNote')}</button>
-              </div>
-              <p class="form-copy-feedback" data-channel-feedback role="status" hidden></p>
-            </div>
-          </article>
-
-          <article class="contact-channel-card" data-copy-channel data-copy-ok={L('contact.form.copiedEmail')} data-copy-fail={L('contact.form.copyFail')}>
-            <span class="contact-channel-icon"><svg class="icon"><use href="#i-mail"></use></svg></span>
-            <div class="contact-channel-body">
-              <strong class="contact-channel-name">{L('contact.channel2.title')}</strong>
-              <p class="contact-channel-desc">{L('contact.channel2.body')}</p>
-              <a class="contact-channel-value" href={`mailto:${partnershipEmail}`}>{partnershipEmail}</a>
-              <div class="contact-channel-actions">
-                <a class="btn btn--primary btn--small" href={`mailto:${partnershipEmail}`}>{L('cta.emailPartnershipsTeam')} <svg class="icon"><use href="#i-arrow"></use></svg></a>
-                <button type="button" class="btn btn--outline btn--small" data-copy-email-btn data-copy-email={partnershipEmail}>{L('contact.channel.showcaseNote')}</button>
-              </div>
-              <p class="form-copy-feedback" data-channel-feedback role="status" hidden></p>
-            </div>
-          </article>
+  <section class="section white">
+    <div class="wrap contactlayout">
+      <div>
+        <div class="contactbox">
+          <h3>{V('contact.general')}</h3>
+          <p>{V('contact.generalDesc')}</p>
+          <a href={`mailto:${generalEmail}`}>{generalEmail} <Fragment set:html={arrow} /></a>
         </div>
-
-        <div class="contact-form-col">
-          <ContactForm lang={lang} />
+        <div class="contactbox">
+          <h3>{V('contact.partnership')}</h3>
+          <p>{V('contact.partnershipDesc')}</p>
+          <a href={`mailto:${partnershipEmail}`}>{partnershipEmail} <Fragment set:html={arrow} /></a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="section section--ice">
-    <div class="container narrow">
-      <div class="section-head"><h2>{L('contact.faq.title')}</h2></div>
-      <Faq items={faqs} />
+      <form
+        class="contactform"
+        id="contactform"
+        novalidate
+        data-general-email={generalEmail}
+        data-partnership-email={partnershipEmail}
+        data-mailto-tpl={V('contact.to')}
+        data-req-sender={V('contact.reqName')}
+        data-req-email={V('contact.badEmail')}
+        data-req-message={V('contact.reqMessage')}
+        data-ready={V('contact.ready')}
+        data-copied={V('contact.copied')}
+        data-copy-fail={V('contact.copyFail')}
+        data-subject-general={V('contact.subjectGeneral')}
+        data-subject-partnership={V('contact.subjectPartnership')}
+        data-sender-label={V('contact.sender')}
+        data-email-label={V('contact.email')}
+        data-type-label={V('contact.type')}
+        data-country-prefix={V('contact.countryPrefix')}
+      >
+        <h2>{V('contact.formTitle')}</h2>
+
+        <label for="topic">{V('contact.type')}</label>
+        <select id="topic" name="topic">
+          <option value="general">{V('contact.tGeneral')}</option>
+          <option value="partnership">{V('contact.tPartnership')}</option>
+        </select>
+        <p class="smallnote" id="recipient" data-mailto-to>{V('contact.to').replace('{email}', generalEmail)}</p>
+
+        <label for="sender">{V('contact.sender')}</label>
+        <input id="sender" name="sender" type="text" placeholder={V('contact.senderPh')} autocomplete="organization" required />
+
+        <label for="email">{V('contact.email')}</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+
+        <label for="subject">{V('contact.subject')}</label>
+        <input id="subject" name="subject" type="text" />
+
+        <label for="message">{V('contact.message')}</label>
+        <textarea id="message" name="message" placeholder={V('contact.messagePh')} required></textarea>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">{V('contact.openDraft')} <Fragment set:html={arrow} /></button>
+          <button type="button" class="btn secondary" id="copy">{V('contact.copyDraft')}</button>
+        </div>
+        <p class="note">{V('contact.note')}</p>
+        <div id="status" class="status" data-status role="status" aria-live="polite"></div>
+      </form>
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-email-btn]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const card = btn.closest<HTMLElement>('[data-copy-channel]');
-      const feedback = card?.querySelector<HTMLElement>('[data-channel-feedback]');
-      const email = btn.getAttribute('data-copy-email') || '';
-      const ok = card?.getAttribute('data-copy-ok') || '';
-      const fail = card?.getAttribute('data-copy-fail') || '';
-      const flash = (msg: string) => {
-        if (!feedback) return;
-        feedback.textContent = msg;
-        feedback.hidden = false;
-        window.setTimeout(() => { feedback.hidden = true; }, 4000);
-      };
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(email).then(() => flash(ok)).catch(() => flash(fail));
-      } else {
-        flash(fail);
-      }
-    });
-  });
-</script>
-
-<style>
-  /* D6: compress this page's heading to ~52px desktop; scoped to Contact only */
-  .contact-intro { padding-block: 28px; }
-  .contact-intro h1 { margin: 10px 0 14px; font-size: clamp(2.1rem, 5vw, 3.25rem); line-height: 1.15; }
-  .contact-channels { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-  .contact-form-col { min-width: 0; }
-  .contact-channel-name { color: var(--navy); font-size: 1.05rem; }
-  .contact-channel-desc { margin: 4px 0 6px; color: var(--muted); font-size: .86rem; line-height: 1.6; }
-  .contact-channel-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-  .contact-channel-actions .btn:focus-visible { outline: 2px solid var(--accent, #24A6B5); outline-offset: 3px; }
-  .form-copy-feedback { margin: 10px 0 0; color: #0a6b50; font-size: .82rem; font-weight: 700; }
-</style>

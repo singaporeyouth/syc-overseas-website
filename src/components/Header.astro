@@ -1,49 +1,48 @@
 ---
-import { SITE, pages, pageHref } from '../config/site';
-import { t, LANGS, LANG_META, type Lang } from '../i18n/ui';
+import { SITE, pageHref } from '../config/site';
+import { LANGS, LANG_META, type Lang } from '../i18n/ui';
+import { v7 } from '../i18n/v7';
 interface Props { lang: Lang; currentPage: string; }
 const { lang, currentPage } = Astro.props;
 
-// Five primary sections in the required order:
-// About SYC / Our Work / Global Network / Country Teams / Youth & AI.
-const primaryIds = ['about', 'impact', 'network', 'people', 'ai'];
-const primary = primaryIds
-  .map((id) => pages.find((p) => p.id === id))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+// V7 primary navigation order: About / Global Network / Country Teams / Our Work / Youth & AI / Partnerships
+const primary = [
+  { id: 'about', key: 'nav.about' },
+  { id: 'network', key: 'nav.network' },
+  { id: 'people', key: 'nav.teams' },
+  { id: 'impact', key: 'nav.work' },
+  { id: 'ai', key: 'nav.ai' },
+  { id: 'partnerships', key: 'nav.partnerships' },
+];
 const current = LANG_META[lang];
 ---
 
-<header class="site-header">
-  <div class="nav-wrap">
+<header class="header">
+  <div class="navwrap">
     <a class="brand" href={pageHref(lang, 'index')} aria-label={`${SITE.name} — home`}>
       <img class="brand-logo" src={SITE.logo} alt={`${SITE.name} official logo`} />
-      <div>
-        <div class="brand-title">Singapore Youth<br />Community <span style="font-size:.84em">(SYC)</span></div>
-        <div class="brand-sub">{t(lang, 'brand.sub')}</div>
-      </div>
+      <span class="wordmark">SYC<span>.</span></span>
+      <span class="brandname">Singapore Youth<br />Community</span>
     </a>
 
-    <nav class="nav-links" id="navLinks" aria-label={t(lang, 'nav.menu')}>
+    <nav id="navLinks" aria-label={v7(lang, 'nav.menu') || 'Main navigation'}>
       {primary.map((item) => (
         <a
           href={pageHref(lang, item.id)}
+          class={currentPage === item.id ? 'active' : ''}
           aria-current={currentPage === item.id ? 'page' : undefined}
-        >{t(lang, item.navKey)}</a>
+        >{v7(lang, item.key)}</a>
       ))}
-
-      <a class="btn btn--primary nav-cta" href={pageHref(lang, 'partnerships')}>
-        {t(lang, 'nav.cta')} <svg class="icon"><use href="#i-arrow"></use></svg>
-      </a>
+      <a class="mobilecontact" href={pageHref(lang, 'contact') + '?topic=partnership'}>{v7(lang, 'nav.cta')}</a>
     </nav>
 
-    <!-- Single language button + dropdown -->
     <div class="lang-dd" id="langDropdown">
-      <button type="button" class="lang-dd-btn" id="langToggle" aria-label={t(lang, 'nav.switchLang')} aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">
+      <button type="button" class="lang-dd-btn" id="langToggle" aria-label="Switch language" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">
         <svg class="icon"><use href="#i-globe"></use></svg>
         <span>{current.label}</span>
         <svg class="icon chev"><use href="#i-arrow"></use></svg>
       </button>
-      <div class="lang-dd-menu" id="langMenu" role="menu" aria-label={t(lang, 'nav.switchLang')}>
+      <div class="lang-dd-menu" id="langMenu" role="menu" aria-label="Switch language">
         {LANGS.map((l) => (
           <a role="menuitem" href={pageHref(l, currentPage)} class={lang === l ? 'active' : ''} hreflang={l} lang={l} aria-current={lang === l ? 'true' : undefined} title={LANG_META[l].native}>
             <span class="lang-native">{LANG_META[l].native}</span>
@@ -54,8 +53,12 @@ const current = LANG_META[lang];
       </div>
     </div>
 
-    <button type="button" class="menu-toggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false" aria-label={t(lang, 'nav.menu')}>
-      <svg class="icon"><use href="#i-menu"></use></svg>
+    <a class="btn primary navcta" href={pageHref(lang, 'contact') + '?topic=partnership'}>
+      {v7(lang, 'nav.cta')} <span aria-hidden="true">↗</span>
+    </a>
+
+    <button type="button" class="menutoggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">
+      Menu <span>☰</span>
     </button>
   </div>
 </header>

@@ -1,74 +1,91 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Hero from '../../components/Hero.astro';
-import SectionHeader from '../../components/SectionHeader.astro';
-import { t, type Lang } from '../../i18n/ui';
+import { v7 } from '../../i18n/v7';
+import { type Lang } from '../../i18n/ui';
 import { pageHref } from '../../config/site';
+
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const L = (k: string) => t(lang, k);
+const V = (k: string) => v7(lang, k);
 
-const aiNativePoints = [
-  { title: L('about.knowledge.title'), body: L('about.knowledge.body'), icon: 'globe' },
-  { title: L('about.connection.title'), body: L('about.connection.body'), icon: 'compass' },
-  { title: L('about.collaboration.title'), body: L('about.collaboration.body'), icon: 'handshake' },
+const homeHref = pageHref(lang, 'index');
+const contactHref = pageHref(lang, 'contact');
+const networkHref = pageHref(lang, 'network');
+const arrow = '<span aria-hidden="true">↗</span>';
+
+const approach = [
+  { n: '01', t: V('about.a1.t'), d: V('about.a1.d') },
+  { n: '02', t: V('about.a2.t'), d: V('about.a2.d') },
+  { n: '03', t: V('about.a3.t'), d: V('about.a3.d') },
 ];
-const principles = [L('about.principle1'), L('about.principle2'), L('about.principle3')];
 ---
 
-<BaseLayout lang={lang} pageId="about" title={L('seo.about.title')} description={L('seo.about.desc')}>
-  <!-- 首屏：文字主导 + 独立青年 AI 交流场景图（非合影，不与 Partnerships 共用） -->
-  <Hero lang={lang} compact eyebrow={L('about.hero.eyebrow')} titleHtml={L('about.hero.title')} lead={L('about.hero.lead')} image="/assets/hero-ai-youth.jpg" primary={{ label: L('cta.exploreOurAiAgenda'), href: pageHref(lang, 'ai') }} />
-
-  <!-- 区块1：Our Purpose -->
-  <section class="section" aria-labelledby="about-purpose-title">
-    <div class="container narrow">
-      <SectionHeader title={L('about.purpose.title')} id="about-purpose-title" />
-      <p class="lead">{L('about.purpose.body')}</p>
+<BaseLayout
+  lang={lang}
+  pageId="about"
+  title={V('meta.about.title')}
+  description={V('meta.about.desc')}
+>
+  <section class="splithead">
+    <div class="wrap">
+      <div class="splitcopy">
+        <div class="eyebrow">{V('about.parent')}</div>
+        <h1>{V('about.title1')}<br />{V('about.title2')}</h1>
+        <p>{V('about.lead')}</p>
+        <div class="actions">
+          <a class="btn primary" href={`${contactHref}?topic=partnership`}>{V('about.cta')} <Fragment set:html={arrow} /></a>
+          <a class="textlink" href={networkHref}>{V('nav.network')} <Fragment set:html={arrow} /></a>
+        </div>
+      </div>
+      <div class="ai-art">
+        <img src="/assets/globe.svg" alt={V('hero.artAlt')} width="520" height="420" loading="eager" />
+      </div>
     </div>
   </section>
 
-  <!-- 区块2：What AI-Native Means to Us（正文 + Knowledge / Connection / Collaboration 三条） -->
-  <section class="section section--ice" aria-labelledby="about-ainative-title">
-    <div class="container">
-      <SectionHeader title={L('about.ainative.title')} lead={L('about.ainative.body')} id="about-ainative-title" />
-      <div class="card-grid">
-        {aiNativePoints.map((p) => (
-          <article class="card"><div class="card-body">
-            <span class="feature-icon"><svg class="icon"><use href={`#i-${p.icon}`}></use></svg></span>
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
-          </div></article>
+  <section class="section white">
+    <div class="wrap">
+      <div class="splitstatement">
+        <div>
+          <div class="eyebrow">{V('about.purposeTag')}</div>
+          <h2>{V('about.purposeTitle')}</h2>
+        </div>
+        <div>
+          <p>{V('about.p1')}</p>
+          <p>{V('about.p2')}</p>
+          <a class="textlink" href={networkHref}>{V('about.agenda')} <Fragment set:html={arrow} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-top">
+        <div>
+          <div class="eyebrow">{V('about.approachTag')}</div>
+          <h2>{V('about.approachTitle')}</h2>
+        </div>
+      </div>
+      <div class="topic-grid">
+        {approach.map((item) => (
+          <article class="topic">
+            <div class="index">{item.n}</div>
+            <h3>{item.t}</h3>
+            <p>{item.d}</p>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 区块3：A Global Outlook. Local Connections. -->
-  <section class="section" aria-labelledby="about-global-title">
-    <div class="container">
-      <SectionHeader title={L('about.global.title')} lead={L('about.global.body')} id="about-global-title" />
-      <p><a class="link-arrow" href={pageHref(lang, 'people')}>{L('common.meetTeams')} <svg class="icon"><use href="#i-arrow"></use></svg></a></p>
-    </div>
-  </section>
-
-  <!-- 区块4：The Principles Behind Our Work（三条原则） -->
-  <section class="section section--ice" aria-labelledby="about-principles-title">
-    <div class="container">
-      <SectionHeader title={L('about.principles.title')} id="about-principles-title" />
-      <div class="card-grid">
-        {principles.map((p) => (
-          <article class="card"><div class="card-body"><p>{p}</p></div></article>
-        ))}
+  <section class="cta-band">
+    <div class="wrap">
+      <div><div class="eyebrow">{V('cta.tag')}</div><h2>{V('cta.title')}</h2></div>
+      <div class="actions">
+        <a class="btn primary" href={`${contactHref}?topic=partnership`}>{V('cta.btn1')} <Fragment set:html={arrow} /></a>
+        <a class="btn secondary" href={`${contactHref}?topic=general`}>{V('cta.btn2')} <Fragment set:html={arrow} /></a>
       </div>
-    </div>
-  </section>
-
-  <!-- 区块5：Collaboration Across the Ecosystem -->
-  <section class="section section--compact" aria-labelledby="about-ecosystem-title">
-    <div class="container">
-      <SectionHeader title={L('about.ecosystem.title')} lead={L('about.ecosystem.body')} id="about-ecosystem-title" />
-      <p><a class="link-arrow" href={pageHref(lang, 'partnerships')}>{L('cta.explorePartnershipPossibilities')} <svg class="icon"><use href="#i-arrow"></use></svg></a></p>
     </div>
   </section>
 </BaseLayout>

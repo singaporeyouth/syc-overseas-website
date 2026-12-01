@@ -18,3 +18,8 @@ Thumbs.db
 # editor
 .vscode/
 .idea/
+
+# verification artifacts (local only)
+screenshots/
+shots-p1/
+*.log

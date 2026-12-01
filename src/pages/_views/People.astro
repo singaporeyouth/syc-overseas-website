@@ -1,61 +1,85 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import TeamDirectory from '../../components/TeamDirectory.astro';
-import { t, type Lang } from '../../i18n/ui';
+import { v7 } from '../../i18n/v7';
+import { pick, type Lang } from '../../i18n/ui';
+import { pageHref } from '../../config/site';
+
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const L = (k: string) => t(lang, k);
-const people = (await getCollection('people')).map((p) => p.data);
-const countries = (await getCollection('countries')).map((c) => c.data);
+const V = (k: string) => v7(lang, k);
+
+const countries = (await getCollection('countries'))
+  .map((c) => c.data)
+  .filter((c) => c.verificationStatus === 'published' && c.publishStatus === 'published')
+  .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+
+const regions = Array.from(new Set(countries.map((c) => pick(c, 'region', lang)))).sort();
+const contactHref = pageHref(lang, 'contact');
+const arrow = '<span aria-hidden="true">↗</span>';
+const searchBlob = (c: any) =>
+  `${c.isoCode ?? ''} ${c.name ?? ''} ${pick(c, 'name', lang)} ${pick(c, 'region', lang)}`.toLowerCase();
 ---
 
-<BaseLayout lang={lang} pageId="people" title={L('seo.people.title')} description={L('seo.people.desc')}>
-  <!-- 阶段2A-3：删除大合影首屏，改 140-180px 简洁页头，首卡目标 top <= 400px -->
-  <header class="people-hero">
-    <div class="container">
-      <div class="eyebrow"><svg class="icon"><use href="#i-spark"></use></svg> {L('people.hero.eyebrow')}</div>
-      <h1>{L('people.hero.title')}</h1>
-      <p class="lead">{L('people.hero.lead')}</p>
+<BaseLayout
+  lang={lang}
+  pageId="people"
+  title={V('meta.people.title')}
+  description={V('meta.people.desc')}
+>
+  <section class="titleblock">
+    <div class="wrap">
+      <div class="breadcrumb"><a href={pageHref(lang, 'index')}>{V('nav.home')}</a> / {V('teams.parent')}</div>
+      <div class="eyebrow">{V('teams.parent')}</div>
+      <h1>{V('teams.title')}</h1>
+      <p>{V('teams.desc')}</p>
     </div>
-  </header>
+  </section>
 
-  <section class="section section--compact people-dir-section">
-    <div class="container">
-      <div class="callout callout--note td-demo-note" role="note">
-        <svg class="icon"><use href="#i-spark"></use></svg>
-        <span>{L('home.team.demoNote')}</span>
+  <section class="teammain">
+    <div class="wrap">
+      <div class="notice">{V('teams.note')}</div>
+      <div class="toolbar">
+        <label class="searchbox" for="teamsearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.7" /><path d="m15 15 6 6" /></svg>
+          <input type="search" id="teamsearch" aria-label={V('teams.search')} placeholder={V('teams.search')} />
+        </label>
+        <select id="teamregion" aria-label={V('teams.allRegions')}>
+          <option value="">{V('teams.allRegions')}</option>
+          {regions.map((r) => <option value={r}>{r}</option>)}
+        </select>
+        <button class="clear" id="teamclear">{V('teams.clear')}</button>
       </div>
+      <div class="resultbar">
+        <span id="teamcount" data-tpl={V('teams.results')} aria-live="polite"></span>
+        <span>{V('teams.searchRight')}</span>
+      </div>
+      <div class="roster" id="teamgrid">
+        {countries.map((c) => (
+          <article class="country empty" id={`country-${c.isoCode}`} data-code={c.isoCode} data-name={pick(c, 'name', lang)} data-region={pick(c, 'region', lang)} data-search={searchBlob(c)}>
+            <div class="country-heading">
+              <div class="iso">{c.isoCode}</div>
+              <div><h3>{pick(c, 'name', lang)}</h3><div class="regionpill">{pick(c, 'region', lang)}</div></div>
+            </div>
+            <div class="emptycopy">{V('teams.unpublished')}</div>
+            <div class="countryfoot">
+              <span>{V('teams.unpublishedRoster')}</span>
+              <a href={`${contactHref}?topic=general&country=${encodeURIComponent(c.isoCode ?? '')}`}>{V('teams.contact')} <Fragment set:html={arrow} /></a>
+            </div>
+          </article>
+        ))}
+        <div class="empty-state hidden">{V('teams.empty')}</div>
+      </div>
+    </div>
+  </section>
 
-      <TeamDirectory lang={lang} people={people} countries={countries} />
+  <section class="cta-band">
+    <div class="wrap">
+      <div><div class="eyebrow">{V('cta.tag')}</div><h2>{V('cta.title')}</h2></div>
+      <div class="actions">
+        <a class="btn primary" href={`${contactHref}?topic=partnership`}>{V('cta.btn1')} <Fragment set:html={arrow} /></a>
+        <a class="btn secondary" href={`${contactHref}?topic=general`}>{V('cta.btn2')} <Fragment set:html={arrow} /></a>
+      </div>
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .people-hero {
-    padding: 18px 0 8px;
-    background: linear-gradient(180deg, #F5F8FB, #fff);
-    border-bottom: 1px solid var(--line2);
-  }
-  .people-hero h1 {
-    font-size: clamp(32px, 4.2vw, 50px);
-    line-height: 1.12;
-    letter-spacing: -.02em;
-    margin: 10px 0 8px;
-  }
-  .people-hero .lead {
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--muted);
-    max-width: 760px;
-    margin: 0;
-  }
-  section.people-dir-section { padding-top: 12px; }
-  .people-dir-section .td-demo-note { margin: 6px 0 8px; padding: 8px 14px; }
-  .people-dir-section .td-meta { margin-top: 8px; margin-bottom: 2px; }
-  @media (max-width: 600px) {
-    .people-hero { padding: 16px 0 10px; }
-    .people-hero h1 { font-size: 34px; }
-  }
-</style>

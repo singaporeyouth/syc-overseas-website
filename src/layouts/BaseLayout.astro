@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/app.css';
+import '../styles/v7.css';
 import Icons from '../components/Icons.astro';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
@@ -25,16 +26,18 @@ const { lang, pageId, title, description, image, type, showCta = false } = Astro
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="/assets/syc-logo.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <SEO lang={lang} title={title} description={description} pageId={pageId} image={image} type={type} />
   </head>
   <body>
     <Icons />
+    <a class="skip" href="#main">Skip to content</a>
     <Header lang={lang} currentPage={pageId} />
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     {showCta && <BottomCTA lang={lang} />}
@@ -44,6 +47,7 @@ const { lang, pageId, title, description, image, type, showCta = false } = Astro
     </button>
     <script>
       import '../scripts/main';
+      import '../scripts/v7';
     </script>
   </body>
 </html>

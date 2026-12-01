@@ -1,80 +1,90 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Hero from '../../components/Hero.astro';
-import SectionHeader from '../../components/SectionHeader.astro';
-import { t, type Lang } from '../../i18n/ui';
-import { SITE, localizePath } from '../../config/site';
+import { v7 } from '../../i18n/v7';
+import { type Lang } from '../../i18n/ui';
+import { pageHref } from '../../config/site';
+
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const L = (k: string) => t(lang, k);
-const partnerEmail = SITE.partnershipEmail ?? 'partner@singaporeyouth.com';
-const contactPath = localizePath(lang, 'contact');
+const V = (k: string) => v7(lang, k);
 
-const directions = [
-  { title: L('partnerships.d1.title'), body: L('partnerships.d1.body'), cta: L('impact.area1.cta'), area: 'exchange' },
-  { title: L('partnerships.d2.title'), body: L('partnerships.d2.body'), cta: L('cta.discussResourceCollaboration'), area: 'ai-infrastructure' },
-  { title: L('partnerships.d3.title'), body: L('partnerships.d3.body'), cta: L('cta.proposeJointInitiative'), area: 'research' },
-  { title: L('partnerships.d4.title'), body: L('partnerships.d4.body'), cta: L('cta.discussCommunityCollaboration'), area: 'community' },
+const contactHref = pageHref(lang, 'contact');
+const networkHref = pageHref(lang, 'network');
+const arrow = '<span aria-hidden="true">↗</span>';
+
+const audiences = [
+  { n: '01', t: V('partners.c1.t'), d: V('partners.c1.d') },
+  { n: '02', t: V('partners.c2.t'), d: V('partners.c2.d') },
+  { n: '03', t: V('partners.c3.t'), d: V('partners.c3.d') },
+  { n: '04', t: V('partners.c4.t'), d: V('partners.c4.d') },
 ];
 const steps = [
-  { title: L('partnerships.step1.title'), body: L('partnerships.step1.body') },
-  { title: L('partnerships.step2.title'), body: L('partnerships.step2.body') },
-  { title: L('partnerships.step3.title'), body: L('partnerships.step3.body') },
+  { n: '01', t: V('partners.s1.t'), d: V('partners.s1') },
+  { n: '02', t: V('partners.s2.t'), d: V('partners.s2') },
+  { n: '03', t: V('partners.s3.t'), d: V('partners.s3') },
 ];
 ---
 
-<BaseLayout lang={lang} pageId="partnerships" title={L('seo.partnerships.title')} description={L('seo.partnerships.desc')}>
-  <!-- 首屏：紧凑文字 + 独立合作场景图（非合影，不与 About 共用） -->
-  <Hero lang={lang} compact eyebrow={L('partnerships.hero.eyebrow')} titleHtml={L('partnerships.hero.title')} lead={L('partnerships.hero.lead')} image="/assets/hero-partnership.jpg" primary={{ label: L('cta.discussPartnership'), href: `${contactPath}?topic=partnership` }} secondary={{ label: L('cta.exploreOurAiAgenda'), href: localizePath(lang, 'ai') }} />
+<BaseLayout
+  lang={lang}
+  pageId="partnerships"
+  title={V('meta.partnerships.title')}
+  description={V('meta.partnerships.desc')}
+>
+  <section class="titleblock">
+    <div class="wrap">
+      <div class="breadcrumb"><a href={pageHref(lang, 'index')}>{V('nav.home')}</a> / {V('partners.parent')}</div>
+      <div class="eyebrow">{V('partners.parent')}</div>
+      <h1>{V('partners.title')}</h1>
+      <p>{V('partners.desc')}</p>
+    </div>
+  </section>
 
-  <!-- 区块1：Where We Can Collaborate（引导句 + 4 方向卡，带 area 参数） -->
-  <section class="section" aria-labelledby="partnerships-areas-title">
-    <div class="container">
-      <SectionHeader title={L('partnerships.grid.title')} lead={L('partnerships.grid.lead')} id="partnerships-areas-title" />
-      <div class="card-grid partner-dir-grid">
-        {directions.map((d) => (
-          <article class="card"><div class="card-body">
-            <h3>{d.title}</h3>
-            <p>{d.body}</p>
-            <a class="link-arrow" href={`${contactPath}?topic=partnership&area=${d.area}`}>{d.cta} <svg class="icon"><use href="#i-arrow"></use></svg></a>
-          </div></article>
+  <section class="section white">
+    <div class="wrap">
+      <div class="section-top">
+        <div>
+          <div class="eyebrow">{V('partners.workTag')}</div>
+          <h2>{V('partners.workTitle')}</h2>
+        </div>
+        <a class="textlink" href={networkHref}>{V('nav.network')} <Fragment set:html={arrow} /></a>
+      </div>
+      <div class="topic-grid two">
+        {audiences.map((a) => (
+          <article class="topic">
+            <div class="index">{a.n}</div>
+            <h3>{a.t}</h3>
+            <p>{a.d}</p>
+            <a class="textlink" href={`${contactHref}?topic=partnership`}>{V('partners.discuss')} <Fragment set:html={arrow} /></a>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 区块2：Start with a Shared Goal（引导句 + 三步流程） -->
-  <section class="section section--ice" aria-labelledby="partnerships-steps-title">
-    <div class="container">
-      <SectionHeader title={L('partnerships.how.title')} lead={L('partnerships.how.lead')} id="partnerships-steps-title" />
-      <div class="card-grid">
-        {steps.map((s) => (
-          <article class="card"><div class="card-body">
-            <h3>{s.title}</h3>
-            <p>{s.body}</p>
-          </div></article>
-        ))}
+  <section class="section">
+    <div class="wrap">
+      <div class="splitstatement">
+        <div>
+          <div class="eyebrow">{V('partners.howTag')}</div>
+          <h2>{V('partners.howTitle')}</h2>
+        </div>
+        <div>
+          {steps.map((s) => (
+            <p><strong>{s.n} / {s.t}.</strong> {s.d}</p>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 区块3：Have a Partnership in Mind?（partner@ 主渠道 + 询价按钮） -->
-  <section class="section section--compact" aria-labelledby="partnerships-email-title">
-    <div class="container">
-      <SectionHeader title={L('partnerships.email.title')} lead={L('partnerships.email.lead')} id="partnerships-email-title" />
-      <div class="card-grid">
-        <article class="card"><div class="card-body">
-          <h3>{L('partnerships.email.label')}</h3>
-          <p><a href={`mailto:${partnerEmail}`}>{partnerEmail}</a></p>
-          <a class="link-arrow" href={`${contactPath}?topic=partnership`}>{L('partnerships.email.cta')} <svg class="icon"><use href="#i-arrow"></use></svg></a>
-        </div></article>
+  <section class="cta-band">
+    <div class="wrap">
+      <div><div class="eyebrow">{V('cta.tag')}</div><h2>{V('cta.title')}</h2></div>
+      <div class="actions">
+        <a class="btn primary" href={`${contactHref}?topic=partnership`}>{V('cta.btn1')} <Fragment set:html={arrow} /></a>
+        <a class="btn secondary" href={`${contactHref}?topic=general`}>{V('cta.btn2')} <Fragment set:html={arrow} /></a>
       </div>
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  /* D4: four collaboration directions in a balanced 2×2 grid on desktop */
-  .partner-dir-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  @media(max-width:640px){.partner-dir-grid{grid-template-columns:1fr}}
-</style>
