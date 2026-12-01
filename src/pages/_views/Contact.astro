@@ -70,7 +70,7 @@ const partnershipEmail = SITE.partnershipEmail;
           <option value="general">{V('contact.tGeneral')}</option>
           <option value="partnership">{V('contact.tPartnership')}</option>
         </select>
-        <p class="smallnote" id="recipient" data-mailto-to>{V('contact.to').replace('{email}', generalEmail)}</p>
+        <p class="smallnote" id="recipient" data-mailto-to>{(V('contact.to') ?? '').replace('{email}', generalEmail ?? '')}</p>
 
         <label for="sender">{V('contact.sender')}</label>
         <input id="sender" name="sender" type="text" placeholder={V('contact.senderPh')} autocomplete="organization" required />

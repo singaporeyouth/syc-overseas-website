@@ -22,8 +22,6 @@ const contactHref = pageHref(lang, 'contact');
 
 const pinStyle = (c: any) =>
   `left:${(((c.lng ?? 0) + 180) / 360 * 100).toFixed(2)}%;top:${((84 - (c.lat ?? 0)) / 170 * 100).toFixed(2)}%`;
-const searchBlob = (c: any) =>
-  `${c.isoCode ?? ''} ${c.name ?? ''} ${pick(c, 'name', lang)} ${pick(c, 'region', lang)}`.toLowerCase();
 const teamUrl = (c: any) => `${peopleHref}?country=${encodeURIComponent(c.isoCode ?? '')}`;
 const defaultCountry = countries[0];
 
@@ -100,7 +98,7 @@ const arrow = '<span aria-hidden="true">↗</span>';
                 data-note={pick(c, 'note', lang)}
                 data-team-url={teamUrl(c)}
                 aria-label={pick(c, 'name', lang)}
-                aria-pressed={String(c.isoCode === defaultCountry?.isoCode)}
+                aria-pressed={c.isoCode === defaultCountry?.isoCode}
                 title={pick(c, 'name', lang)}
                 style={pinStyle(c)}
               ></button>
@@ -121,7 +119,7 @@ const arrow = '<span aria-hidden="true">↗</span>';
             <p data-detail-note>{defaultCountry ? pick(defaultCountry, 'note', lang) : ''}</p>
             <div class="country-switch">
               {countries.slice(0, 6).map((c) => (
-                <button data-pin={c.isoCode} class={c.isoCode === defaultCountry?.isoCode ? 'active' : ''} aria-pressed={String(c.isoCode === defaultCountry?.isoCode)}>{c.isoCode}</button>
+                <button data-pin={c.isoCode} class={c.isoCode === defaultCountry?.isoCode ? 'active' : ''} aria-pressed={c.isoCode === defaultCountry?.isoCode}>{c.isoCode}</button>
               ))}
             </div>
             <a class="btn primary" data-detail-team href={defaultCountry ? teamUrl(defaultCountry) : peopleHref}>{V('map.viewTeam')} <Fragment set:html={arrow} /></a>

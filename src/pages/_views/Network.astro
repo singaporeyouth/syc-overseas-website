@@ -57,7 +57,7 @@ const teamUrl = (c: any) => `${peopleHref}?country=${encodeURIComponent(c.isoCod
                   data-note={pick(c, 'note', lang)}
                   data-team-url={teamUrl(c)}
                   aria-label={pick(c, 'name', lang)}
-                  aria-pressed={String(c.isoCode === defaultCountry?.isoCode)}
+                  aria-pressed={c.isoCode === defaultCountry?.isoCode}
                   title={pick(c, 'name', lang)}
                   style={pinStyle(c)}
                 ></button>
@@ -100,7 +100,7 @@ const teamUrl = (c: any) => `${peopleHref}?country=${encodeURIComponent(c.isoCod
               <button
                 class={`listitem${c.isoCode === defaultCountry?.isoCode ? ' active' : ''}`}
                 data-code={c.isoCode}
-                aria-pressed={String(c.isoCode === defaultCountry?.isoCode)}
+                aria-pressed={c.isoCode === defaultCountry?.isoCode}
               >
                 <span class="cc">{c.isoCode}</span>
                 <span>{pick(c, 'name', lang)}<small>{pick(c, 'region', lang)}</small></span>
