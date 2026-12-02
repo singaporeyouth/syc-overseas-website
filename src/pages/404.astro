@@ -1,14 +1,14 @@
 ---
 /**
- * V8 404 page — same V8 shell as the rest of the site so the not-found state matches
+ * V9 404 page — same V9 shell as the rest of the site so the not-found state matches
  * the live design. Copy is reused verbatim from the existing site i18n strings
  * (notfound.title / notfound.body / notfound.back); no new content is written.
  */
-import '../styles/v8.css';
-import '../styles/v8-additions.css';
+import '../styles/v9.css';
+import '../styles/v9-additions.css';
 import SEO from '../components/SEO.astro';
-import V8Header from '../components/v8/V8Header.astro';
-import V8Footer from '../components/v8/V8Footer.astro';
+import V9Header from '../components/v9/V9Header.astro';
+import V9Footer from '../components/v9/V9Footer.astro';
 import { t } from '../i18n/ui';
 
 ---
@@ -35,7 +35,7 @@ import { t } from '../i18n/ui';
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <V8Header lang="en" path={Astro.url.pathname} />
+    <V9Header lang="en" path={Astro.url.pathname} />
     <main id="main">
       <section class="section">
         <div class="wrap">
@@ -48,9 +48,9 @@ import { t } from '../i18n/ui';
         </div>
       </section>
     </main>
-    <V8Footer lang="en" />
+    <V9Footer lang="en" />
     <script>
-      import '../scripts/v8-client';
+      import '../scripts/v9-client';
     </script>
   </body>
 </html>

@@ -1,0 +1,59 @@
+---
+/**
+ * V9 page layout — V7 brand assets (logo, domain, fonts) + V9 design reference styles.
+ * Only the V9 design-reference CSS is loaded here: the legacy global.css/app.css/v7.css
+ * cascade belongs to the previous generation of pages and would override V9 tokens.
+ */
+import '../styles/v9.css';
+import '../styles/v9-additions.css';
+import SEO from '../components/SEO.astro';
+import V9Header from '../components/v9/V9Header.astro';
+import V9Footer from '../components/v9/V9Footer.astro';
+import Sections from '../components/v9/Sections.astro';
+import { getV9, v9Ui, type V9Lang } from '../lib/v9';
+
+interface Props {
+  lang: V9Lang;
+  pageKey: string;
+  pageId: string;
+}
+
+const { lang, pageKey, pageId } = Astro.props;
+const content = getV9(lang);
+const page = content.pages[pageKey];
+const seo = page.seo ?? {};
+const ui = v9Ui(content, 'skip');
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/assets/syc-logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <SEO
+      lang={lang}
+      title={seo.title ?? content.shared.brand.name}
+      description={seo.description ?? content.shared.brand.positioning}
+      pageId={pageId}
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui}</a>
+    <V9Header lang={lang} path={Astro.url.pathname} />
+    <main id="main">
+      <Sections lang={lang} content={content} sections={page.sections} pageId={pageKey} />
+    </main>
+    <V9Footer lang={lang} />
+    <script>
+      import '../scripts/v9-client';
+    </script>
+  </body>
+</html>

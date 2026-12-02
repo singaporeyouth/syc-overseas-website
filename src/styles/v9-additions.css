@@ -1,0 +1,149 @@
+/* V8 production additions — only fills gaps the V8 design reference left to the build. */
+
+[hidden] {
+  display: none !important;
+}
+
+.metrics-note-wrap {
+  display: block;
+  padding-bottom: 10px;
+}
+
+.metrics-note {
+  margin: 0;
+  max-width: 900px;
+}
+
+.ai-hero-title {
+  font: 400 clamp(44px, 5.2vw, 72px) / 1.08 var(--serif);
+  margin: 15px 0 20px;
+}
+
+.case-meta-spaced {
+  margin-top: 14px;
+}
+
+.teampending {
+  margin: 0;
+  padding: 14px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  flex: 1;
+}
+
+.copyrow {
+  margin-top: 10px;
+}
+
+.country:target,
+.country.is-active {
+  background: #eef3ef;
+}
+
+.pin.is-active {
+  outline: 2px solid #102f4b;
+  outline-offset: 2px;
+}
+
+.listitem[aria-pressed='true'] {
+  background: #eef3ef;
+}
+
+.brand-logo {
+  height: 40px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+select.langbtn {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.header .langwrap {
+  display: flex;
+  align-items: center;
+}
+
+.header .langwrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 12px;
+  min-height: 40px;
+  max-width: 118px;
+  cursor: pointer;
+}
+
+.header .langwrap select:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.header nav .mobilecontact {
+  display: none;
+}
+
+.langlink-mobile {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: white;
+  padding: 10px 16px;
+  z-index: 100;
+  font-size: 13px;
+}
+
+.skip:focus {
+  left: 8px;
+  top: 8px;
+}
+
+@media (max-width: 1210px) {
+  .header .langwrap select {
+    max-width: 96px;
+    font-size: 11px;
+    padding: 9px 8px;
+  }
+}
+
+@media (max-width: 980px) {
+  .header nav .mobilecontact {
+    display: block;
+  }
+
+  select.langbtn {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.header .langwrap {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .roster {
+    grid-template-columns: 1fr;
+  }
+}

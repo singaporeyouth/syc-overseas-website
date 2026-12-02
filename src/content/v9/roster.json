@@ -1,0 +1,7 @@
+{
+ "schemaVersion": "9.0",
+ "productionRule": "Country entries require approvedNetwork=true; members require approved=true, consentToPublish=true, nonempty nameEn and roleEn (or approved primary display name/role), countryId matching a published country. Exclude all legacy demo records until explicitly reviewed. Do not infer nationality or government appointment. Country count and team count are independent.",
+ "countries": [],
+ "members": [],
+ "rule": "Publish only members with approved=true and consentToPublish=true, isDemo!=true, matched to a published country by ISO2 / stable member id. Demo fixtures from the V9 pack stay out of the repository."
+}
