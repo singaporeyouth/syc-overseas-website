@@ -166,6 +166,7 @@ const rosterCountries = homeCountries(8);
               class="pin"
               data-pin={country.iso2}
               data-region={country.regionId}
+              style={`left:${(((country.lon + 180) / 360) * 100).toFixed(4)}%;top:${(((84 - country.lat) / 170) * 100).toFixed(4)}%`}
               aria-label={interpolate(ui('selectCountry'), { country: countryName(country, lang) })}
               title={countryName(country, lang)}
               aria-pressed="false"
