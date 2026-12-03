@@ -212,7 +212,11 @@ const rosterCountries = homeCountries(8);
             <h3>{countryName(country, lang)}</h3>
             <div class="v9-detail-members">
               <div class="smallnote">
-                {demoRosterActive ? ui('rolesPreview') : ui('memberInfo')}
+                {demoRosterActive
+                  ? ui('rolesPreview')
+                  : members.length
+                    ? ui('memberInfo')
+                    : ui('localConnection')}
               </div>
               {members.length ? (
                 members.map((member) => (
