@@ -17,33 +17,54 @@
     "nav": [
       {
         "id": "about",
-        "label": "About SYC",
+        "label": "About",
         "href": "/about/"
       },
       {
-        "id": "work",
-        "label": "Our Work",
-        "href": "/impact/"
-      },
-      {
         "id": "network",
-        "label": "Global Network",
-        "href": "/network/"
+        "label": "Network",
+        "href": "/network/",
+        "children": [
+          {
+            "label": "Global Network",
+            "href": "/network/"
+          },
+          {
+            "label": "Country Teams",
+            "href": "/people/"
+          }
+        ]
       },
       {
-        "id": "teams",
-        "label": "Country Teams",
-        "href": "/people/"
+        "id": "opportunities",
+        "label": "Opportunities",
+        "href": "https://www.youthuni.com/",
+        "external": true
       },
       {
-        "id": "ai",
-        "label": "Youth & AI",
-        "href": "/ai/"
+        "id": "initiatives",
+        "label": "Initiatives",
+        "href": "/impact/",
+        "children": [
+          {
+            "label": "Our Work",
+            "href": "/impact/"
+          },
+          {
+            "label": "Youth & AI",
+            "href": "/ai/"
+          }
+        ]
       },
       {
         "id": "partners",
         "label": "Partnerships",
         "href": "/partnerships/"
+      },
+      {
+        "id": "contact",
+        "label": "Contact",
+        "href": "/contact/"
       }
     ],
     "navCta": {
@@ -209,7 +230,16 @@
       "caseFilterEngagement": "International engagement",
       "caseFilterPlatform": "Public platform",
       "caseFilterLabel": "Filter by type",
-      "caseRead": "View initiative"
+      "caseRead": "View initiative",
+      "previewBadge": "Sample profiles · preview",
+      "previewNote": "Names and roles below are sample profiles supplied for layout review. They are not confirmed appointments, offices or representatives.",
+      "previewBanner": "Preview roster: {profiles} sample profiles across {teams} countries. {missing} countries are awaiting organisation-supplied names.",
+      "confirmedBadge": "Confirmed team",
+      "profilesPending": "Team profiles pending",
+      "sampleProfilesCount": "{count} sample profiles",
+      "logoStripNote": "Ecosystem platforms. Listing a platform does not imply a new partnership.",
+      "teamProfiles": "Team profiles",
+      "teamCountLabel": "{count} countries with sample profiles"
     },
     "contactForm": {
       "title": "Prepare your email",
@@ -309,73 +339,12 @@
           "dataSource": "metrics"
         },
         {
-          "id": "home-network",
-          "kind": "map",
-          "eyebrow": "01 / Global network",
-          "title": "Global reach. Local connections.",
-          "lead": "A shared network connects different places, people and perspectives.",
-          "cta": {
-            "label": "View global network",
-            "href": "/network/",
-            "style": "text"
-          },
-          "dataSource": "countries"
-        },
-        {
-          "id": "home-teams",
-          "kind": "roster",
-          "eyebrow": "02 / Our people",
-          "title": "A community built locally.",
-          "lead": "Find local connections and published team information.",
-          "cta": {
-            "label": "Meet our country teams",
-            "href": "/people/",
-            "style": "text"
-          },
-          "dataSource": "publishedCountryTeams",
-          "limit": 6
-        },
-        {
-          "id": "home-agenda",
-          "kind": "agenda",
-          "eyebrow": "03 / Our shared agenda",
-          "title": "A shared agenda for the next generation.",
-          "lead": "",
-          "items": [
-            {
-              "id": "exchange",
-              "title": "Youth exchange",
-              "body": "Connect across cultures through dialogue, shared learning and meaningful encounters.",
-              "asset": "agenda-exchange.svg",
-              "cta": {
-                "label": "Explore youth exchange",
-                "href": "/impact/#exchange",
-                "style": "text"
-              }
-            },
-            {
-              "id": "learning",
-              "title": "Learning & innovation",
-              "body": "Give young people space to build skills, develop ideas and explore emerging technologies.",
-              "asset": "agenda-learning.svg",
-              "cta": {
-                "label": "Explore youth innovation",
-                "href": "/impact/#learning",
-                "style": "text"
-              }
-            },
-            {
-              "id": "community",
-              "title": "Community & partnerships",
-              "body": "Bring local communities and institutions together around shared opportunities.",
-              "asset": "agenda-community.svg",
-              "cta": {
-                "label": "Explore community cooperation",
-                "href": "/impact/#community",
-                "style": "text"
-              }
-            }
-          ]
+          "id": "home-logos",
+          "kind": "logo-strip",
+          "eyebrow": "Ecosystem",
+          "title": "Part of a wider youth ecosystem.",
+          "lead": "Platforms and programmes connected to SYC.",
+          "dataSource": "platforms"
         },
         {
           "id": "participation-pathways",
@@ -393,7 +362,8 @@
                 "href": "https://www.youthuni.com/",
                 "style": "text"
               },
-              "icon": "youth"
+              "icon": "youth",
+              "image": "v11-youth-dialogue.jpg"
             },
             {
               "eyebrow": "For local teams",
@@ -404,7 +374,8 @@
                 "href": "/people/",
                 "style": "text"
               },
-              "icon": "local"
+              "icon": "local",
+              "image": "v11-outdoor-collaboration.jpg"
             },
             {
               "eyebrow": "For institutions",
@@ -415,27 +386,42 @@
                 "href": "/contact/?topic=partnership&area=institution",
                 "style": "text"
               },
-              "icon": "partner"
+              "icon": "partner",
+              "image": "v11-partnership-table.jpg"
             }
           ]
         },
         {
-          "id": "home-ai",
-          "kind": "ai-feature",
-          "eyebrow": "04 / Youth & AI",
-          "title": "Shaping the AI era. With young people.",
-          "lead": "From access and skills to research, enterprise and communities, we seek to make AI a shared opportunity.",
+          "id": "home-network",
+          "kind": "map",
+          "eyebrow": "01 / Global network",
+          "title": "Global reach. Local connections.",
+          "lead": "A shared network connects different places, people and perspectives.",
           "cta": {
-            "label": "Discover Youth & AI",
-            "href": "/ai/",
-            "style": "light"
+            "label": "View global network",
+            "href": "/network/",
+            "style": "text"
           },
-          "dataSource": "aiAreas"
+          "dataSource": "countries"
+        },
+        {
+          "id": "home-teams",
+          "kind": "teams-preview",
+          "eyebrow": "03 / Our people",
+          "title": "Country teams, in place.",
+          "lead": "A first look at the people behind the network.",
+          "cta": {
+            "label": "Meet our country teams",
+            "href": "/people/",
+            "style": "text"
+          },
+          "limit": 6,
+          "perCountry": 3
         },
         {
           "id": "home-action",
-          "kind": "cases",
-          "eyebrow": "05 / SYC in action",
+          "kind": "action-cases",
+          "eyebrow": "04 / SYC in action",
           "title": "Ideas into shared action.",
           "lead": "",
           "dataSource": "cases",
@@ -443,7 +429,6 @@
             "qiandao",
             "brussels"
           ],
-          "mode": "featured",
           "cta": {
             "label": "Explore our work",
             "href": "/impact/",
@@ -451,17 +436,22 @@
           }
         },
         {
-          "id": "home-partners",
-          "kind": "partners",
-          "eyebrow": "06 / Global partnerships",
-          "title": "Shared purpose. Shared progress.",
-          "lead": "Explore announced collaborations and propose new ways to work together.",
-          "dataSource": "partners",
-          "mode": "compact",
+          "id": "home-ai",
+          "kind": "ai-teaser",
+          "eyebrow": "05 / Youth & AI",
+          "title": "Shaping the AI era. With young people.",
+          "lead": "From access and skills to research, enterprise and communities, we seek to make AI a shared opportunity.",
+          "keywords": [
+            "Access",
+            "Create",
+            "Connect"
+          ],
+          "image": "v11-youth-ai.jpg",
+          "imageAlt": "Young people working together on laptops",
           "cta": {
-            "label": "Explore partnerships",
-            "href": "/partnerships/",
-            "style": "text"
+            "label": "Discover Youth & AI",
+            "href": "/ai/",
+            "style": "light"
           }
         },
         {
@@ -499,6 +489,14 @@
           "eyebrow": "About SYC",
           "title": "Rooted in Singapore. Connected across borders.",
           "lead": "An international youth organisation connecting people, institutions and opportunities in the AI era."
+        },
+        {
+          "id": "about-visual",
+          "kind": "feature-image",
+          "image": "v11-campus-exchange.jpg",
+          "alt": "Young people in conversation outdoors",
+          "eyebrow": "About SYC",
+          "caption": "Representative photography · not an SYC event"
         },
         {
           "id": "about-identity",
@@ -671,7 +669,8 @@
           "dataSource": "countries",
           "layout": "map-and-detail_then-full-width-directory",
           "pageSize": 12,
-          "compactHeader": true
+          "compactHeader": true,
+          "previewBadge": true
         },
         {
           "id": "closing",
@@ -710,13 +709,23 @@
           "lead": "Find local connections, published team information and ways to take part."
         },
         {
+          "id": "teams-visual",
+          "kind": "feature-image",
+          "image": "v11-outdoor-collaboration.jpg",
+          "alt": "A diverse team collaborating outdoors",
+          "eyebrow": "Country teams",
+          "caption": "Representative photography · not an SYC event"
+        },
+        {
           "id": "teams-directory",
           "kind": "directory",
           "eyebrow": "Country directory",
           "title": "Country team directory",
           "lead": "Explore country teams by country, region, member name or role.",
           "dataSource": "publishedCountryTeams",
-          "pageSize": 12
+          "pageSize": 12,
+          "showPreviewBanner": true,
+          "perCountry": 3
         },
         {
           "id": "teams-participation",
@@ -752,6 +761,14 @@
             "style": "light"
           },
           "dataSource": "aiAreas"
+        },
+        {
+          "id": "ai-visual",
+          "kind": "feature-image",
+          "image": "v11-youth-ai.jpg",
+          "alt": "Young people collaborating with laptops",
+          "eyebrow": "Youth & AI",
+          "caption": "Representative photography · not an SYC event"
         },
         {
           "id": "ai-areas",
@@ -1016,6 +1033,14 @@
           "lead": "Our work connects youth development, innovation and international cooperation through initiatives and local relationships."
         },
         {
+          "id": "work-visual",
+          "kind": "feature-image",
+          "image": "v11-co-creation.jpg",
+          "alt": "A group working together on a shared project",
+          "eyebrow": "Our work",
+          "caption": "Representative photography · not an SYC event"
+        },
+        {
           "id": "work-agenda",
           "kind": "agenda",
           "eyebrow": "Areas of action",
@@ -1031,7 +1056,8 @@
                 "label": "Explore opportunities",
                 "href": "https://www.youthuni.com/",
                 "style": "text"
-              }
+              },
+              "image": "v11-community-circle.jpg"
             },
             {
               "id": "learning",
@@ -1042,7 +1068,8 @@
                 "label": "Explore Youth & AI",
                 "href": "/ai/",
                 "style": "text"
-              }
+              },
+              "image": "v11-youth-ai.jpg"
             },
             {
               "id": "community",
@@ -1053,7 +1080,8 @@
                 "label": "Discuss a partnership",
                 "href": "/contact/?topic=partnership&area=community",
                 "style": "text"
-              }
+              },
+              "image": "v11-outdoor-collaboration.jpg"
             }
           ]
         },
@@ -1110,6 +1138,22 @@
           "eyebrow": "Partnerships",
           "title": "Common goals. Shared action.",
           "lead": "We welcome organisations that want to create meaningful opportunities for young people across borders."
+        },
+        {
+          "id": "partners-logos",
+          "kind": "logo-strip",
+          "eyebrow": "Ecosystem",
+          "title": "Part of a wider youth ecosystem.",
+          "lead": "Platforms and programmes connected to SYC.",
+          "dataSource": "platforms"
+        },
+        {
+          "id": "partners-visual",
+          "kind": "feature-image",
+          "image": "v11-partnership-table.jpg",
+          "alt": "A roundtable discussion between institutions",
+          "eyebrow": "Partnerships",
+          "caption": "Representative photography · not an SYC event"
         },
         {
           "id": "partners-confirmed",
@@ -1371,7 +1415,9 @@
         },
         "sourceLabel": "Read SYC’s partnership announcement",
         "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/from-visitors-to-co-creators-launching",
-        "publish": "first_party_reported"
+        "publish": "first_party_reported",
+        "image": "v11-co-creation.jpg",
+        "imageAlt": "From visiting a destination to contributing to its future."
       },
       {
         "id": "brussels",
@@ -1405,7 +1451,9 @@
         },
         "sourceLabel": "Read SYC’s forum account",
         "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/from-brussels-ai-youth-and-the-future",
-        "publish": "first_party_reported"
+        "publish": "first_party_reported",
+        "image": "v11-cross-cultural-talk.jpg",
+        "imageAlt": "Connecting youth innovation with international dialogue."
       },
       {
         "id": "opportunities",
@@ -1536,7 +1584,8 @@
           "label": "Explore YOUTH UNI",
           "href": "https://www.youthuni.com/",
           "style": "text"
-        }
+        },
+        "wordmark": "YOUTH"
       },
       {
         "id": "youth-x-uni",
@@ -1553,7 +1602,8 @@
           "label": "Explore YOUTH X UNI",
           "href": "https://www.youthxuni.com/",
           "style": "text"
-        }
+        },
+        "wordmark": "YOUTH"
       },
       {
         "id": "youth-x",
@@ -1569,7 +1619,8 @@
           "label": "Explore YOUTH X",
           "href": "https://www.youthx.uno/",
           "style": "text"
-        }
+        },
+        "wordmark": "YOUTH"
       },
       {
         "id": "youth-ai-os",
@@ -1586,7 +1637,8 @@
           "label": "Explore YOUTH AI OS",
           "href": "https://www.youthaios.xyz/",
           "style": "text"
-        }
+        },
+        "wordmark": "YOUTH"
       }
     ],
     "aiAreas": [

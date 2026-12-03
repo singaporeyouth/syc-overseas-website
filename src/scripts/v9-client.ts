@@ -297,6 +297,7 @@ function initTeams() {
   const pages = q<HTMLElement>('#teampages');
   const cards = qa<HTMLElement>('.v9-country', grid);
   const teamsTotalTemplate = grid.dataset.teamsTotal || '';
+  const teamsTotalCount = Number(grid.dataset.teamsTotalCount || 0) || cards.length;
 
   let page = 1;
   let visible = cards.slice();
@@ -319,7 +320,7 @@ function initTeams() {
         ? rangeText(start + 1, end, visible.length)
         : fill(labels.teamResult, { shown: 0, total: cards.length });
       count.textContent = teamsTotalTemplate
-        ? `${text} · ${fill(teamsTotalTemplate, { count: cards.length })}`
+        ? `${text} · ${fill(teamsTotalTemplate, { count: teamsTotalCount })}`
         : text;
     }
 

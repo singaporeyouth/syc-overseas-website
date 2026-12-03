@@ -11,10 +11,23 @@ const shared = c.shared;
 const foot = shared.footer;
 const platforms = dataFor(c, { dataSource: 'platforms' }) || [];
 
-const exploreLinks = (shared.nav || []).slice(0, 6).map((item: any) => ({
-  label: item.label,
-  href: v9Href(lang, item.href),
-}));
+// Footer keeps more entry points than the trimmed primary navigation: children of a
+// section are flattened so every page stays reachable in one click.
+const exploreLinks: { label: string; href: string; external: boolean }[] = [];
+for (const item of shared.nav || []) {
+  exploreLinks.push({
+    label: item.label,
+    href: v9Href(lang, item.href),
+    external: isExternal(item.href),
+  });
+  for (const child of item.children || []) {
+    exploreLinks.push({
+      label: child.label,
+      href: v9Href(lang, child.href),
+      external: isExternal(child.href),
+    });
+  }
+}
 ---
 
 <footer>
@@ -29,8 +42,15 @@ const exploreLinks = (shared.nav || []).slice(0, 6).map((item: any) => ({
       </div>
       <div>
         <div class="eyebrow">{foot.explore}</div>
-        {exploreLinks.map((link: any) => (
-          <a href={link.href}>{link.label}</a>
+        {exploreLinks.map((link) => (
+          <a
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+          >
+            {link.label}
+            {link.external ? ' ↗' : ''}
+          </a>
         ))}
       </div>
       <div>

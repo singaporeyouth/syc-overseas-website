@@ -13,15 +13,22 @@ const shared = c.shared;
 const navLinks = (shared.nav || []).map((item: any) => ({
   label: item.label,
   href: v9Href(lang, item.href),
-  key: item.key || item.page || '',
+  key: item.key || item.page || item.id || '',
   raw: item.href,
+  external: Boolean(item.external),
+  children: (item.children || []).map((child: any) => ({
+    label: child.label,
+    href: v9Href(lang, child.href),
+    raw: child.href,
+  })),
 }));
 
 const current = path.replace(/^\/[a-z]{2}(?=\/|$)/, '') || '/';
-const isActive = (raw: string) => {
-  const norm = raw.replace(/\/$/, '') || '/';
-  return norm === (current.replace(/\/$/, '') || '/');
-};
+const norm = (raw: string) => raw.replace(/\/$/, '') || '/';
+const isActive = (raw: string) => norm(raw) === norm(current);
+// A section stays visually active while one of its sub-pages is open (e.g. Country Teams under Network).
+const isSectionActive = (link: any) =>
+  isActive(link.raw) || (link.children || []).some((child: any) => isActive(child.raw));
 
 const navCta = shared.navCta;
 const ctaHref = v9Href(lang, navCta.href);
@@ -52,15 +59,43 @@ const bare = path.replace(/^\/(zh|ja|ko|fr|ru)(?=\/|$)/, '') || '/';
       Menu
     </button>
     <nav id="primarynav" aria-label={shared.brand.name}>
-      {navLinks.map((link: any) => (
-        <a
-          href={link.href}
-          class={isActive(link.raw) ? 'active' : ''}
-          aria-current={isActive(link.raw) ? 'page' : undefined}
-        >
-          {link.label}
-        </a>
-      ))}
+      {navLinks.map((link: any) =>
+        link.children.length ? (
+          <div class={`navitem has-sub${isSectionActive(link) ? ' active' : ''}`}>
+            <a
+              href={link.href}
+              class={isSectionActive(link) ? 'active' : ''}
+              aria-current={isActive(link.raw) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+            <div class="navsub">
+              {link.children.map((child: any) => (
+                <a
+                  href={child.href}
+                  class={isActive(child.raw) ? 'active' : ''}
+                  aria-current={isActive(child.raw) ? 'page' : undefined}
+                >
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div class="navitem">
+            <a
+              href={link.href}
+              class={isActive(link.raw) ? 'active' : ''}
+              aria-current={isActive(link.raw) ? 'page' : undefined}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+            >
+              {link.label}
+              {link.external ? <span aria-hidden="true"> ↗</span> : null}
+            </a>
+          </div>
+        ),
+      )}
       <a class="mobilecontact" href={ctaHref}>
         {navCta.label}
       </a>

@@ -21,6 +21,7 @@ import enContent from '../content/v10/en.json';
 import zhContent from '../content/v10/zh.json';
 import countriesRaw from '../content/v9/countries.json';
 import rosterRaw from '../content/v9/roster.json';
+import previewRosterRaw from '../content/v11/roster.preview.json';
 import peopleRaw from '../content/people.json';
 import { existsSync, readFileSync } from 'node:fs';
 import { localizePath } from '../config/site';
@@ -104,6 +105,8 @@ export interface PublishedMember {
   sortOrder: number;
   iso2: string;
   isDemo?: boolean;
+  /** V11: sample profile carried only for layout review; never presented as an appointment. */
+  isPreview?: boolean;
 }
 
 export const networkCountries: NetworkCountry[] = (countriesRaw as V9Any).countries
@@ -286,7 +289,8 @@ const DEMO_MEMBERS: PublishedMember[] = (() => {
 
 export const demoRosterActive = DEMO_MEMBERS.length > 0;
 
-const ALL_MEMBERS: PublishedMember[] = (() => {
+/** Confirmed members only: legacy verified records + approved roster + build-time demo flag. */
+const CONFIRMED_MEMBERS: PublishedMember[] = (() => {
   const merged = new Map<string, PublishedMember>();
   for (const member of [...LEGACY_MEMBERS, ...ROSTER_MEMBERS, ...DEMO_MEMBERS]) {
     const key = `${member.iso2}-${member.memberId}`;
@@ -295,12 +299,73 @@ const ALL_MEMBERS: PublishedMember[] = (() => {
   return Array.from(merged.values()).sort((a, b) => a.sortOrder - b.sortOrder);
 })();
 
-export function membersFor(country: NetworkCountry): PublishedMember[] {
-  return ALL_MEMBERS.filter((m) => m.iso2 === country.iso2);
+/**
+ * V11 preview roster (src/content/v11/roster.preview.json).
+ *
+ * Imported from the V11 delivery pack (05_Country_Teams_演示名单.csv) so the Country Teams
+ * page can show real name + role rows while the organisation confirms its roster. Every row
+ * is flagged `isPreview`, is surfaced with an explicit preview/sample label in the UI and is
+ * NEVER counted as a published member. A confirmed gap stays a gap: rows are only attached
+ * to countries that already exist in the published network, and no name is invented for a
+ * country the pack did not cover.
+ */
+const PREVIEW_MEMBERS: PublishedMember[] = (() => {
+  const rows: PublishedMember[] = [];
+  const published = new Set(networkCountries.map((c) => c.iso2));
+  for (const country of ((previewRosterRaw as V9Any).countries ?? []) as V9Any[]) {
+    const iso2 = String(country?.iso2 ?? '').toUpperCase();
+    if (!published.has(iso2)) continue;
+    for (const member of (country?.members ?? []) as V9Any[]) {
+      rows.push({
+        memberId: String(member.memberId ?? member.id ?? ''),
+        nameEn: String(member.nameEn ?? ''),
+        nameZh: String(member.nameZh || member.nameEn || ''),
+        roleEn: String(member.roleEn ?? ''),
+        roleZh: String(member.roleZh || member.roleEn || ''),
+        sortOrder: Number(member.sortOrder ?? 999),
+        iso2,
+        isDemo: true,
+        isPreview: true,
+      });
+    }
+  }
+  return rows;
+})();
+
+export type TeamStatus = 'confirmed' | 'preview' | 'none';
+
+export function teamStatus(country: NetworkCountry): TeamStatus {
+  if (CONFIRMED_MEMBERS.some((m) => m.iso2 === country.iso2)) return 'confirmed';
+  if (PREVIEW_MEMBERS.some((m) => m.iso2 === country.iso2)) return 'preview';
+  return 'none';
 }
 
-export const publishedMemberCount = ALL_MEMBERS.length;
-export const publishedTeamCount = networkCountries.filter((c) => membersFor(c).length > 0).length;
+/** Confirmed members first, then preview rows; the UI labels which is which. */
+const ALL_MEMBERS: PublishedMember[] = [...CONFIRMED_MEMBERS, ...PREVIEW_MEMBERS];
+
+export function membersFor(country: NetworkCountry): PublishedMember[] {
+  return ALL_MEMBERS.filter((m) => m.iso2 === country.iso2).sort((a, b) => a.sortOrder - b.sortOrder);
+}
+
+export function confirmedMembersFor(country: NetworkCountry): PublishedMember[] {
+  return CONFIRMED_MEMBERS.filter((m) => m.iso2 === country.iso2);
+}
+
+export const publishedMemberCount = CONFIRMED_MEMBERS.length;
+export const publishedTeamCount = networkCountries.filter(
+  (c) => confirmedMembersFor(c).length > 0,
+).length;
+
+/** V11 preview-roster statistics (used for the explicit preview banner and QA reporting). */
+export const previewRosterActive = PREVIEW_MEMBERS.length > 0;
+export const previewMemberCount = PREVIEW_MEMBERS.length;
+export const previewTeamCount = networkCountries.filter((c) => teamStatus(c) === 'preview').length;
+export const previewMissingTeamCount = networkCountries.filter((c) => teamStatus(c) === 'none').length;
+export const previewMissingTeamCodes = networkCountries
+  .filter((c) => teamStatus(c) === 'none')
+  .map((c) => c.iso2);
+export const previewRosterSource = String((previewRosterRaw as V9Any).source ?? '');
+export const previewRosterDisclosure = String((previewRosterRaw as V9Any).disclosure ?? '');
 
 export function countryName(country: NetworkCountry, lang: V9Lang): string {
   return lang === 'zh' ? country.nameZh : country.nameEn;

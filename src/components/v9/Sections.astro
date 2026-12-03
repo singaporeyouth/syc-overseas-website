@@ -25,7 +25,13 @@ import {
   memberName,
   memberRole,
   networkCountries,
+  previewMemberCount,
+  previewMissingTeamCount,
+  previewRosterActive,
+  previewRosterDisclosure,
+  previewTeamCount,
   regionLabel,
+  teamStatus,
   v9Href,
   v9Ui,
   type NetworkCountry,
@@ -109,10 +115,11 @@ const rosterCountries = homeCountries(8);
     const renderCountries = (list: NetworkCountry[], home = false) => (
       <>
         {list.map((country) => {
-          const members = membersFor(country);
+          const status = teamStatus(country);
+          const members = membersFor(country).slice(0, home ? 3 : 5);
           return (
             <article
-              class={`country v9-country${home ? ' homecard' : ''}`}
+              class={`country v9-country${home ? ' homecard' : ''}${status === 'preview' ? ' is-preview' : ''}`}
               id={`country-${country.iso2}`}
               data-iso={country.iso2}
               data-region={country.regionId}
@@ -144,11 +151,11 @@ const rosterCountries = homeCountries(8);
                 )}
               </div>
               <div class="countryfoot">
-                <span>
-                  {demoRosterActive
-                    ? ui('demoLabel')
-                    : members.length
-                      ? ui('publishedTeam')
+                <span class={status === 'preview' ? 'v11-badge' : undefined}>
+                  {status === 'confirmed'
+                    ? ui('confirmedBadge')
+                    : status === 'preview'
+                      ? ui('previewBadge')
                       : ui('networkConnection')}
                 </span>
                 {home ? (
@@ -202,6 +209,7 @@ const rosterCountries = homeCountries(8);
     );
 
     const detailMarkup = (country: NetworkCountry) => {
+      const status = teamStatus(country);
       const members = membersFor(country).slice(0, 3);
       return (
         <>
@@ -211,12 +219,12 @@ const rosterCountries = homeCountries(8);
             <div class="regionpill">{regionLabel(content, country.regionId)}</div>
             <h3>{countryName(country, lang)}</h3>
             <div class="v9-detail-members">
-              <div class="smallnote">
-                {demoRosterActive
-                  ? ui('rolesPreview')
-                  : members.length
-                    ? ui('memberInfo')
-                    : ui('localConnection')}
+              <div class={status === 'preview' ? 'smallnote v11-badge' : 'smallnote'}>
+                {status === 'confirmed'
+                  ? interpolate(ui('memberCount'), { count: members.length })
+                  : status === 'preview'
+                    ? interpolate(ui('sampleProfilesCount'), { count: members.length })
+                    : ui('profilesPending')}
               </div>
               {members.length ? (
                 members.map((member) => (
@@ -366,14 +374,21 @@ const rosterCountries = homeCountries(8);
           </section>
         );
 
-      case 'roster': {
+      case 'roster':
+      case 'teams-preview': {
         const limit = Number(section.limit || 6);
         const list = rosterCountries.slice(0, limit);
         return (
-          <section class={sectionClass(section, index)} id={section.id}>
+          <section
+            class={sectionClass(section, index, kind === 'teams-preview' ? 'v11-teams-preview' : '')}
+            id={section.id}
+          >
             <div class="wrap">
               {head}
               <div class="roster v9-roster">{renderCountries(list, true)}</div>
+              {previewRosterActive ? (
+                <p class="smallnote v11-preview-note">{ui('previewNote')}</p>
+              ) : null}
             </div>
           </section>
         );
@@ -451,6 +466,21 @@ const rosterCountries = homeCountries(8);
           <section class="teammain" id={section.id}>
             <div class="wrap">
               {demoRosterActive ? <div class="notice">{ui('demoNotice')}</div> : null}
+              {previewRosterActive && section.showPreviewBanner !== false ? (
+                <div class="notice v11-preview-banner">
+                  <strong>{ui('previewBadge')}</strong>{' '}
+                  <span>
+                    {interpolate(ui('previewBanner'), {
+                      profiles: previewMemberCount,
+                      teams: previewTeamCount,
+                      missing: previewMissingTeamCount,
+                    })}
+                  </span>
+                </div>
+              ) : null}
+              {previewRosterActive ? (
+                <p class="smallnote v11-preview-note">{ui('previewNote')}</p>
+              ) : null}
               <div
                 hidden
                 id="v9-labels"
@@ -479,17 +509,27 @@ const rosterCountries = homeCountries(8);
               <div class="resultbar" id="teamcount" aria-live="polite">
                 {interpolate(ui('resultRange'), {
                   start: 1,
-                  end: Math.min(12, networkCountries.length),
+                  end: Math.min(Number(section.pageSize || 12), networkCountries.length),
                   total: networkCountries.length,
                 })}
-                {demoRosterActive
-                  ? ` · ${interpolate(ui('teamsTotal'), { count: networkCountries.length })}`
-                  : ''}
+                {previewRosterActive
+                  ? ` · ${interpolate(ui('sampleProfilesCount'), { count: previewMemberCount })}`
+                  : demoRosterActive
+                    ? ` · ${interpolate(ui('teamsTotal'), { count: networkCountries.length })}`
+                    : ''}
               </div>
               <div
                 class="roster v9-roster"
                 id="teamgrid"
-                data-teams-total={demoRosterActive ? ui('teamsTotal') : ''}
+                data-page-size={Number(section.pageSize || 12)}
+                data-teams-total={
+                  previewRosterActive
+                    ? ui('sampleProfilesCount')
+                    : demoRosterActive
+                      ? ui('teamsTotal')
+                      : ''
+                }
+                data-teams-total-count={previewRosterActive ? previewMemberCount : undefined}
               >
                 {renderCountries(networkCountries)}
               </div>
@@ -503,6 +543,139 @@ const rosterCountries = homeCountries(8);
         );
       }
 
+      case 'feature-image':
+        return (
+          <section class="v11-figure-band" id={section.id} aria-label={section.eyebrow || undefined}>
+            <div class="wrap">
+              <figure class="v11-figure">
+                <img
+                  src={`/assets/v11/${section.image}`}
+                  alt={section.alt || ''}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {section.caption ? <figcaption>{section.caption}</figcaption> : null}
+              </figure>
+            </div>
+          </section>
+        );
+
+      case 'logo-strip': {
+        const platforms: V9Any[] = dataFor(content, section) ?? [];
+        return (
+          <section class="v11-logos" id={section.id}>
+            <div class="wrap">
+              <div class="v11-logos-head">
+                {section.eyebrow ? <div class="eyebrow">{section.eyebrow}</div> : null}
+                {section.title ? <h2>{section.title}</h2> : null}
+              </div>
+              <ul class="v11-logos-row">
+                {platforms.map((platform) => {
+                  const live = sourceIsLive(platform.url);
+                  return (
+                    <li>
+                      {live ? (
+                        <a
+                          href={href(platform.url)}
+                          target={isExternal(platform.url) ? '_blank' : undefined}
+                          rel={isExternal(platform.url) ? 'noopener noreferrer' : undefined}
+                        >
+                          <strong>{platform.title}</strong>
+                          {platform.tag ? <small>{platform.tag}</small> : null}
+                        </a>
+                      ) : (
+                        <span>
+                          <strong>{platform.title}</strong>
+                          {platform.tag ? <small>{platform.tag}</small> : null}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+              <p class="smallnote">{ui('logoStripNote')}</p>
+            </div>
+          </section>
+        );
+      }
+
+      case 'action-cases': {
+        const all: V9Any[] = dataFor(content, section) ?? [];
+        const wanted: string[] = section.ids ?? [];
+        const picked = wanted.length
+          ? wanted
+              .map((id) => all.find((item) => item.id === id))
+              .filter((item): item is V9Any => Boolean(item))
+          : all.slice(0, 2);
+        return (
+          <section class={sectionClass(section, index)} id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="v11-action-grid">
+                {picked.map((item) => (
+                  <article class="v11-action-card" id={item.id}>
+                    {item.image ? (
+                      <div class="v11-action-art">
+                        <img
+                          src={`/assets/v11/${item.image}`}
+                          alt={item.imageAlt || ''}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    ) : null}
+                    <div class="v11-action-body">
+                      <div class="eyebrow">{item.statusLabel || item.location || ''}</div>
+                      <h3>{item.title}</h3>
+                      {item.summary ? <p>{item.summary}</p> : null}
+                      <a class="textlink" href={href(`/impact/#${item.id}`)}>
+                        {(item.cta && item.cta.label) || item.title} <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      case 'ai-teaser':
+        return (
+          <section class="v11-ai" id={section.id}>
+            <div class="wrap v11-ai-inner">
+              <div class="v11-ai-copy">
+                <div class="eyebrow">{section.eyebrow}</div>
+                <h2>{section.title}</h2>
+                <p>{section.lead}</p>
+                <ul class="v11-ai-keys">
+                  {(section.keywords ?? []).map((word: string) => (
+                    <li>{word}</li>
+                  ))}
+                </ul>
+                {section.cta ? (
+                  <a
+                    href={ctaLink(section.cta).href}
+                    class={ctaLink(section.cta).cls}
+                    target={ctaLink(section.cta).external ? '_blank' : undefined}
+                    rel={ctaLink(section.cta).external ? 'noopener noreferrer' : undefined}
+                  >
+                    {ctaLink(section.cta).label} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
+              </div>
+              <div class="v11-ai-art">
+                <img
+                  src={`/assets/v11/${section.image}`}
+                  alt={section.imageAlt || ''}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </section>
+        );
+
       case 'pathways':
         return (
           <section class={`${sectionClass(section, index)} v10-participation`} id={section.id}>
@@ -513,6 +686,16 @@ const rosterCountries = homeCountries(8);
                   const glyph = item.icon === 'youth' ? '↗' : item.icon === 'local' ? '◎' : '＋';
                   return (
                     <article class={`v10-path v10-path-${n + 1}`}>
+                      {item.image ? (
+                        <div class="v10-path-photo">
+                          <img
+                            src={`/assets/v11/${item.image}`}
+                            alt={item.title}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                      ) : null}
                       <div class="v10-path-top">
                         <span class="v10-path-index">{String(n + 1).padStart(2, '0')}</span>
                         <span class="v10-path-glyph" aria-hidden="true">
@@ -548,7 +731,16 @@ const rosterCountries = homeCountries(8);
               <div class="agenda-grid">
                 {items.map((item, n) => (
                   <article class="agenda-card" id={item.id}>
-                    <img src={`/assets/${item.asset}`} alt={ui('visualAlt')} />
+                    {item.image ? (
+                      <img
+                        src={`/assets/v11/${item.image}`}
+                        alt={item.title}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <img src={`/assets/${item.asset}`} alt={ui('visualAlt')} />
+                    )}
                     <div class="agenda-body">
                       <span class="index">{String(n + 1).padStart(2, '0')}</span>
                       <h3>{item.title}</h3>
@@ -799,7 +991,18 @@ const rosterCountries = homeCountries(8);
                       data-case-type={typeOf(item)}
                     >
                       <div class="v10-case-body">
-                        <div class={`case-art ${item.id}`} aria-label={ui('visualAlt')}>
+                        <div
+                          class={`case-art ${item.id}${item.image ? ' has-photo' : ''}`}
+                          aria-label={item.image ? undefined : ui('visualAlt')}
+                        >
+                          {item.image ? (
+                            <img
+                              src={`/assets/v11/${item.image}`}
+                              alt={item.imageAlt || ''}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          ) : null}
                           <div class="case-region">{item.location}</div>
                           <div class="marker">{artMark(item)}</div>
                           <div class="artnote">{ui('illustration')} · SYC</div>
@@ -861,7 +1064,18 @@ const rosterCountries = homeCountries(8);
                   <article class="case-detail" id={item.id}>
                     <div class="case-detail-grid">
                       <div>
-                        <div class={`case-art ${item.id}`} aria-label={ui('visualAlt')}>
+                        <div
+                          class={`case-art ${item.id}${item.image ? ' has-photo' : ''}`}
+                          aria-label={item.image ? undefined : ui('visualAlt')}
+                        >
+                          {item.image ? (
+                            <img
+                              src={`/assets/v11/${item.image}`}
+                              alt={item.imageAlt || ''}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          ) : null}
                           <div class="case-region">{item.location}</div>
                           <div class="marker">
                             {item.id === 'qiandao' ? '01 / CN' : item.id === 'brussels' ? '02 / BE' : '03 / GLOBAL'}
@@ -907,7 +1121,18 @@ const rosterCountries = homeCountries(8);
                 <div class="grid-cases">
                   {items.map((item) => (
                     <article class="editorial-card">
-                      <div class={`case-art ${item.id}`} aria-label={ui('visualAlt')}>
+                      <div
+                          class={`case-art ${item.id}${item.image ? ' has-photo' : ''}`}
+                          aria-label={item.image ? undefined : ui('visualAlt')}
+                        >
+                          {item.image ? (
+                            <img
+                              src={`/assets/v11/${item.image}`}
+                              alt={item.imageAlt || ''}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          ) : null}
                         <div class="case-region">{item.location}</div>
                         <div class="marker">
                           {item.id === 'qiandao' ? '01 / CN' : item.id === 'brussels' ? '02 / BE' : '03 / GLOBAL'}

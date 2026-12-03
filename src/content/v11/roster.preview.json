@@ -1,0 +1,1200 @@
+{
+  "version": "v11-preview-1",
+  "status": "preview",
+  "publishPolicy": "preview_only",
+  "disclosure": "Sample profiles supplied in the V11 delivery pack for layout review. They are not confirmed appointments, offices or representatives of SYC. Confirmed rosters must be supplied by the organisation and imported through src/content/v9/roster.json with approval references before any row is published.",
+  "source": "SYC_V11_内容补全与视觉精修交付包 / 05_Country_Teams_演示名单.csv",
+  "importedAt": "2026-12-03",
+  "countryCount": 36,
+  "memberCount": 108,
+  "countries": [
+    {
+      "iso2": "SG",
+      "countryEn": "Singapore",
+      "countryZh": "",
+      "regionEn": "Asia",
+      "regionZh": "亚洲",
+      "members": [
+        {
+          "memberId": "preview-sg-01",
+          "nameEn": "Aarav Mehta",
+          "nameZh": "Aarav Mehta",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-sg-02",
+          "nameEn": "Nadia Rahman",
+          "nameZh": "Nadia Rahman",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-sg-03",
+          "nameEn": "Yuki Sato",
+          "nameZh": "Yuki Sato",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "CN",
+      "countryEn": "China",
+      "countryZh": "",
+      "regionEn": "Asia",
+      "regionZh": "亚洲",
+      "members": [
+        {
+          "memberId": "preview-cn-01",
+          "nameEn": "Li Wei",
+          "nameZh": "Li Wei",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-cn-02",
+          "nameEn": "Rina Kartika",
+          "nameZh": "Rina Kartika",
+          "roleEn": "Community Coordinator",
+          "roleZh": "社区协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-cn-03",
+          "nameEn": "Min Jae Park",
+          "nameZh": "Min Jae Park",
+          "roleEn": "AI & Innovation Coordinator",
+          "roleZh": "AI 与创新协调员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "ID",
+      "countryEn": "Indonesia",
+      "countryZh": "",
+      "regionEn": "Asia",
+      "regionZh": "亚洲",
+      "members": [
+        {
+          "memberId": "preview-id-01",
+          "nameEn": "Arun Prakash",
+          "nameZh": "Arun Prakash",
+          "roleEn": "International Cooperation Officer",
+          "roleZh": "国际合作专员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-id-02",
+          "nameEn": "Siti Nurhaliza",
+          "nameZh": "Siti Nurhaliza",
+          "roleEn": "Country Coordinator",
+          "roleZh": "国家协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-id-03",
+          "nameEn": "Ananya Sen",
+          "nameZh": "Ananya Sen",
+          "roleEn": "Youth Programmes Lead",
+          "roleZh": "青年项目负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "IN",
+      "countryEn": "India",
+      "countryZh": "",
+      "regionEn": "Asia",
+      "regionZh": "亚洲",
+      "members": [
+        {
+          "memberId": "preview-in-01",
+          "nameEn": "Haruto Tanaka",
+          "nameZh": "Haruto Tanaka",
+          "roleEn": "Community Engagement Lead",
+          "roleZh": "社区参与负责人",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-in-02",
+          "nameEn": "Nguyen Minh Anh",
+          "nameZh": "Nguyen Minh Anh",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-in-03",
+          "nameEn": "Nattapong Srisuk",
+          "nameZh": "Nattapong Srisuk",
+          "roleEn": "Partnerships Coordinator",
+          "roleZh": "合作协调员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "JP",
+      "countryEn": "Japan",
+      "countryZh": "",
+      "regionEn": "Asia",
+      "regionZh": "亚洲",
+      "members": [
+        {
+          "memberId": "preview-jp-01",
+          "nameEn": "Farah Aisyah",
+          "nameZh": "Farah Aisyah",
+          "roleEn": "Country Representative",
+          "roleZh": "国家代表",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-jp-02",
+          "nameEn": "Miguel Santos",
+          "nameZh": "Miguel Santos",
+          "roleEn": "Community Lead",
+          "roleZh": "社区负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-jp-03",
+          "nameEn": "Jessa Villanueva",
+          "nameZh": "Jessa Villanueva",
+          "roleEn": "Youth Engagement Coordinator",
+          "roleZh": "青年参与协调员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "KR",
+      "countryEn": "South Korea",
+      "countryZh": "",
+      "regionEn": "Asia",
+      "regionZh": "亚洲",
+      "members": [
+        {
+          "memberId": "preview-kr-01",
+          "nameEn": "Aarav Mehta",
+          "nameZh": "Aarav Mehta",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-kr-02",
+          "nameEn": "Nadia Rahman",
+          "nameZh": "Nadia Rahman",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-kr-03",
+          "nameEn": "Yuki Sato",
+          "nameZh": "Yuki Sato",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "TH",
+      "countryEn": "Thailand",
+      "countryZh": "",
+      "regionEn": "Asia",
+      "regionZh": "亚洲",
+      "members": [
+        {
+          "memberId": "preview-th-01",
+          "nameEn": "Li Wei",
+          "nameZh": "Li Wei",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-th-02",
+          "nameEn": "Rina Kartika",
+          "nameZh": "Rina Kartika",
+          "roleEn": "Community Coordinator",
+          "roleZh": "社区协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-th-03",
+          "nameEn": "Min Jae Park",
+          "nameZh": "Min Jae Park",
+          "roleEn": "AI & Innovation Coordinator",
+          "roleZh": "AI 与创新协调员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "VN",
+      "countryEn": "Vietnam",
+      "countryZh": "",
+      "regionEn": "Asia",
+      "regionZh": "亚洲",
+      "members": [
+        {
+          "memberId": "preview-vn-01",
+          "nameEn": "Arun Prakash",
+          "nameZh": "Arun Prakash",
+          "roleEn": "International Cooperation Officer",
+          "roleZh": "国际合作专员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-vn-02",
+          "nameEn": "Siti Nurhaliza",
+          "nameZh": "Siti Nurhaliza",
+          "roleEn": "Country Coordinator",
+          "roleZh": "国家协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-vn-03",
+          "nameEn": "Ananya Sen",
+          "nameZh": "Ananya Sen",
+          "roleEn": "Youth Programmes Lead",
+          "roleZh": "青年项目负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "MY",
+      "countryEn": "Malaysia",
+      "countryZh": "",
+      "regionEn": "Asia",
+      "regionZh": "亚洲",
+      "members": [
+        {
+          "memberId": "preview-my-01",
+          "nameEn": "Haruto Tanaka",
+          "nameZh": "Haruto Tanaka",
+          "roleEn": "Community Engagement Lead",
+          "roleZh": "社区参与负责人",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-my-02",
+          "nameEn": "Nguyen Minh Anh",
+          "nameZh": "Nguyen Minh Anh",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-my-03",
+          "nameEn": "Nattapong Srisuk",
+          "nameZh": "Nattapong Srisuk",
+          "roleEn": "Partnerships Coordinator",
+          "roleZh": "合作协调员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "PH",
+      "countryEn": "Philippines",
+      "countryZh": "",
+      "regionEn": "Asia",
+      "regionZh": "亚洲",
+      "members": [
+        {
+          "memberId": "preview-ph-01",
+          "nameEn": "Farah Aisyah",
+          "nameZh": "Farah Aisyah",
+          "roleEn": "Country Representative",
+          "roleZh": "国家代表",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-ph-02",
+          "nameEn": "Miguel Santos",
+          "nameZh": "Miguel Santos",
+          "roleEn": "Community Lead",
+          "roleZh": "社区负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-ph-03",
+          "nameEn": "Jessa Villanueva",
+          "nameZh": "Jessa Villanueva",
+          "roleEn": "Youth Engagement Coordinator",
+          "roleZh": "青年参与协调员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "GB",
+      "countryEn": "United Kingdom",
+      "countryZh": "",
+      "regionEn": "Europe",
+      "regionZh": "欧洲",
+      "members": [
+        {
+          "memberId": "preview-gb-01",
+          "nameEn": "Oliver Bennett",
+          "nameZh": "Oliver Bennett",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-gb-02",
+          "nameEn": "Amelie Laurent",
+          "nameZh": "Amelie Laurent",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-gb-03",
+          "nameEn": "Luca Rossi",
+          "nameZh": "Luca Rossi",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "FR",
+      "countryEn": "France",
+      "countryZh": "",
+      "regionEn": "Europe",
+      "regionZh": "欧洲",
+      "members": [
+        {
+          "memberId": "preview-fr-01",
+          "nameEn": "Sofia van Dijk",
+          "nameZh": "Sofia van Dijk",
+          "roleEn": "Community Coordinator",
+          "roleZh": "社区协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-fr-02",
+          "nameEn": "Hugo Martin",
+          "nameZh": "Hugo Martin",
+          "roleEn": "International Cooperation Lead",
+          "roleZh": "国际合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-fr-03",
+          "nameEn": "Mila Svensson",
+          "nameZh": "Mila Svensson",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "DE",
+      "countryEn": "Germany",
+      "countryZh": "",
+      "regionEn": "Europe",
+      "regionZh": "欧洲",
+      "members": [
+        {
+          "memberId": "preview-de-01",
+          "nameEn": "Anna Kowalska",
+          "nameZh": "Anna Kowalska",
+          "roleEn": "Country Coordinator",
+          "roleZh": "国家协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-de-02",
+          "nameEn": "Theo Dubois",
+          "nameZh": "Theo Dubois",
+          "roleEn": "AI & Innovation Coordinator",
+          "roleZh": "AI 与创新协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-de-03",
+          "nameEn": "Elena Garcia",
+          "nameZh": "Elena Garcia",
+          "roleEn": "Community Engagement Lead",
+          "roleZh": "社区参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "BE",
+      "countryEn": "Belgium",
+      "countryZh": "",
+      "regionEn": "Europe",
+      "regionZh": "欧洲",
+      "members": [
+        {
+          "memberId": "preview-be-01",
+          "nameEn": "Jonas Becker",
+          "nameZh": "Jonas Becker",
+          "roleEn": "Partnerships Coordinator",
+          "roleZh": "合作协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-be-02",
+          "nameEn": "Oliver Bennett",
+          "nameZh": "Oliver Bennett",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-be-03",
+          "nameEn": "Amelie Laurent",
+          "nameZh": "Amelie Laurent",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "IT",
+      "countryEn": "Italy",
+      "countryZh": "",
+      "regionEn": "Europe",
+      "regionZh": "欧洲",
+      "members": [
+        {
+          "memberId": "preview-it-01",
+          "nameEn": "Luca Rossi",
+          "nameZh": "Luca Rossi",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-it-02",
+          "nameEn": "Sofia van Dijk",
+          "nameZh": "Sofia van Dijk",
+          "roleEn": "Community Coordinator",
+          "roleZh": "社区协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-it-03",
+          "nameEn": "Hugo Martin",
+          "nameZh": "Hugo Martin",
+          "roleEn": "International Cooperation Lead",
+          "roleZh": "国际合作负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "ES",
+      "countryEn": "Spain",
+      "countryZh": "",
+      "regionEn": "Europe",
+      "regionZh": "欧洲",
+      "members": [
+        {
+          "memberId": "preview-es-01",
+          "nameEn": "Mila Svensson",
+          "nameZh": "Mila Svensson",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-es-02",
+          "nameEn": "Anna Kowalska",
+          "nameZh": "Anna Kowalska",
+          "roleEn": "Country Coordinator",
+          "roleZh": "国家协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-es-03",
+          "nameEn": "Theo Dubois",
+          "nameZh": "Theo Dubois",
+          "roleEn": "AI & Innovation Coordinator",
+          "roleZh": "AI 与创新协调员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "NL",
+      "countryEn": "Netherlands",
+      "countryZh": "",
+      "regionEn": "Europe",
+      "regionZh": "欧洲",
+      "members": [
+        {
+          "memberId": "preview-nl-01",
+          "nameEn": "Elena Garcia",
+          "nameZh": "Elena Garcia",
+          "roleEn": "Community Engagement Lead",
+          "roleZh": "社区参与负责人",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-nl-02",
+          "nameEn": "Jonas Becker",
+          "nameZh": "Jonas Becker",
+          "roleEn": "Partnerships Coordinator",
+          "roleZh": "合作协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-nl-03",
+          "nameEn": "Oliver Bennett",
+          "nameZh": "Oliver Bennett",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "SE",
+      "countryEn": "Sweden",
+      "countryZh": "",
+      "regionEn": "Europe",
+      "regionZh": "欧洲",
+      "members": [
+        {
+          "memberId": "preview-se-01",
+          "nameEn": "Amelie Laurent",
+          "nameZh": "Amelie Laurent",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-se-02",
+          "nameEn": "Luca Rossi",
+          "nameZh": "Luca Rossi",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-se-03",
+          "nameEn": "Sofia van Dijk",
+          "nameZh": "Sofia van Dijk",
+          "roleEn": "Community Coordinator",
+          "roleZh": "社区协调员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "US",
+      "countryEn": "United States",
+      "countryZh": "",
+      "regionEn": "North America",
+      "regionZh": "北美洲",
+      "members": [
+        {
+          "memberId": "preview-us-01",
+          "nameEn": "Maya Thompson",
+          "nameZh": "Maya Thompson",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-us-02",
+          "nameEn": "Ethan Brooks",
+          "nameZh": "Ethan Brooks",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-us-03",
+          "nameEn": "Sofia Martinez",
+          "nameZh": "Sofia Martinez",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "CA",
+      "countryEn": "Canada",
+      "countryZh": "",
+      "regionEn": "North America",
+      "regionZh": "北美洲",
+      "members": [
+        {
+          "memberId": "preview-ca-01",
+          "nameEn": "Noah Campbell",
+          "nameZh": "Noah Campbell",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-ca-02",
+          "nameEn": "Chloe Bennett",
+          "nameZh": "Chloe Bennett",
+          "roleEn": "Community Coordinator",
+          "roleZh": "社区协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-ca-03",
+          "nameEn": "Daniel Rivera",
+          "nameZh": "Daniel Rivera",
+          "roleEn": "International Cooperation Lead",
+          "roleZh": "国际合作负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "MX",
+      "countryEn": "Mexico",
+      "countryZh": "",
+      "regionEn": "North America",
+      "regionZh": "北美洲",
+      "members": [
+        {
+          "memberId": "preview-mx-01",
+          "nameEn": "Maya Thompson",
+          "nameZh": "Maya Thompson",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-mx-02",
+          "nameEn": "Ethan Brooks",
+          "nameZh": "Ethan Brooks",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-mx-03",
+          "nameEn": "Sofia Martinez",
+          "nameZh": "Sofia Martinez",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "BR",
+      "countryEn": "Brazil",
+      "countryZh": "",
+      "regionEn": "South America",
+      "regionZh": "南美洲",
+      "members": [
+        {
+          "memberId": "preview-br-01",
+          "nameEn": "Camila Torres",
+          "nameZh": "Camila Torres",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-br-02",
+          "nameEn": "Mateo Alvarez",
+          "nameZh": "Mateo Alvarez",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-br-03",
+          "nameEn": "Valentina Cruz",
+          "nameZh": "Valentina Cruz",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "AR",
+      "countryEn": "Argentina",
+      "countryZh": "",
+      "regionEn": "South America",
+      "regionZh": "南美洲",
+      "members": [
+        {
+          "memberId": "preview-ar-01",
+          "nameEn": "Santiago Rojas",
+          "nameZh": "Santiago Rojas",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-ar-02",
+          "nameEn": "Isabella Ferreira",
+          "nameZh": "Isabella Ferreira",
+          "roleEn": "Community Coordinator",
+          "roleZh": "社区协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-ar-03",
+          "nameEn": "Tomas Gutierrez",
+          "nameZh": "Tomas Gutierrez",
+          "roleEn": "International Cooperation Officer",
+          "roleZh": "国际合作专员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "CL",
+      "countryEn": "Chile",
+      "countryZh": "",
+      "regionEn": "South America",
+      "regionZh": "南美洲",
+      "members": [
+        {
+          "memberId": "preview-cl-01",
+          "nameEn": "Camila Torres",
+          "nameZh": "Camila Torres",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-cl-02",
+          "nameEn": "Mateo Alvarez",
+          "nameZh": "Mateo Alvarez",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-cl-03",
+          "nameEn": "Valentina Cruz",
+          "nameZh": "Valentina Cruz",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "CO",
+      "countryEn": "Colombia",
+      "countryZh": "",
+      "regionEn": "South America",
+      "regionZh": "南美洲",
+      "members": [
+        {
+          "memberId": "preview-co-01",
+          "nameEn": "Santiago Rojas",
+          "nameZh": "Santiago Rojas",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-co-02",
+          "nameEn": "Isabella Ferreira",
+          "nameZh": "Isabella Ferreira",
+          "roleEn": "Community Coordinator",
+          "roleZh": "社区协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-co-03",
+          "nameEn": "Tomas Gutierrez",
+          "nameZh": "Tomas Gutierrez",
+          "roleEn": "International Cooperation Officer",
+          "roleZh": "国际合作专员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "KE",
+      "countryEn": "Kenya",
+      "countryZh": "",
+      "regionEn": "Africa",
+      "regionZh": "非洲",
+      "members": [
+        {
+          "memberId": "preview-ke-01",
+          "nameEn": "Amina Hassan",
+          "nameZh": "Amina Hassan",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-ke-02",
+          "nameEn": "Kwame Mensah",
+          "nameZh": "Kwame Mensah",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-ke-03",
+          "nameEn": "Lerato Nkosi",
+          "nameZh": "Lerato Nkosi",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "ZA",
+      "countryEn": "South Africa",
+      "countryZh": "",
+      "regionEn": "Africa",
+      "regionZh": "非洲",
+      "members": [
+        {
+          "memberId": "preview-za-01",
+          "nameEn": "Zainab Bello",
+          "nameZh": "Zainab Bello",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-za-02",
+          "nameEn": "Youssef El Amrani",
+          "nameZh": "Youssef El Amrani",
+          "roleEn": "Community Coordinator",
+          "roleZh": "社区协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-za-03",
+          "nameEn": "Thandiwe Mokoena",
+          "nameZh": "Thandiwe Mokoena",
+          "roleEn": "International Cooperation Officer",
+          "roleZh": "国际合作专员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "NG",
+      "countryEn": "Nigeria",
+      "countryZh": "",
+      "regionEn": "Africa",
+      "regionZh": "非洲",
+      "members": [
+        {
+          "memberId": "preview-ng-01",
+          "nameEn": "Amina Hassan",
+          "nameZh": "Amina Hassan",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-ng-02",
+          "nameEn": "Kwame Mensah",
+          "nameZh": "Kwame Mensah",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-ng-03",
+          "nameEn": "Lerato Nkosi",
+          "nameZh": "Lerato Nkosi",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "EG",
+      "countryEn": "Egypt",
+      "countryZh": "",
+      "regionEn": "Africa",
+      "regionZh": "非洲",
+      "members": [
+        {
+          "memberId": "preview-eg-01",
+          "nameEn": "Zainab Bello",
+          "nameZh": "Zainab Bello",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-eg-02",
+          "nameEn": "Youssef El Amrani",
+          "nameZh": "Youssef El Amrani",
+          "roleEn": "Community Coordinator",
+          "roleZh": "社区协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-eg-03",
+          "nameEn": "Thandiwe Mokoena",
+          "nameZh": "Thandiwe Mokoena",
+          "roleEn": "International Cooperation Officer",
+          "roleZh": "国际合作专员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "MA",
+      "countryEn": "Morocco",
+      "countryZh": "",
+      "regionEn": "Africa",
+      "regionZh": "非洲",
+      "members": [
+        {
+          "memberId": "preview-ma-01",
+          "nameEn": "Amina Hassan",
+          "nameZh": "Amina Hassan",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-ma-02",
+          "nameEn": "Kwame Mensah",
+          "nameZh": "Kwame Mensah",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-ma-03",
+          "nameEn": "Lerato Nkosi",
+          "nameZh": "Lerato Nkosi",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "AE",
+      "countryEn": "UAE",
+      "countryZh": "",
+      "regionEn": "Middle East",
+      "regionZh": "中东",
+      "members": [
+        {
+          "memberId": "preview-ae-01",
+          "nameEn": "Omar Al Mansoori",
+          "nameZh": "Omar Al Mansoori",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-ae-02",
+          "nameEn": "Layla Al Harbi",
+          "nameZh": "Layla Al Harbi",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-ae-03",
+          "nameEn": "Noor Al Haddad",
+          "nameZh": "Noor Al Haddad",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "SA",
+      "countryEn": "Saudi Arabia",
+      "countryZh": "",
+      "regionEn": "Middle East",
+      "regionZh": "中东",
+      "members": [
+        {
+          "memberId": "preview-sa-01",
+          "nameEn": "Faisal Al Qahtani",
+          "nameZh": "Faisal Al Qahtani",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-sa-02",
+          "nameEn": "Mariam Al Nuaimi",
+          "nameZh": "Mariam Al Nuaimi",
+          "roleEn": "Community Coordinator",
+          "roleZh": "社区协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-sa-03",
+          "nameEn": "Rayan Al Sayegh",
+          "nameZh": "Rayan Al Sayegh",
+          "roleEn": "International Cooperation Officer",
+          "roleZh": "国际合作专员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "QA",
+      "countryEn": "Qatar",
+      "countryZh": "",
+      "regionEn": "Middle East",
+      "regionZh": "中东",
+      "members": [
+        {
+          "memberId": "preview-qa-01",
+          "nameEn": "Omar Al Mansoori",
+          "nameZh": "Omar Al Mansoori",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-qa-02",
+          "nameEn": "Layla Al Harbi",
+          "nameZh": "Layla Al Harbi",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-qa-03",
+          "nameEn": "Noor Al Haddad",
+          "nameZh": "Noor Al Haddad",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "AU",
+      "countryEn": "Australia",
+      "countryZh": "",
+      "regionEn": "Oceania",
+      "regionZh": "大洋洲",
+      "members": [
+        {
+          "memberId": "preview-au-01",
+          "nameEn": "Ella Wilson",
+          "nameZh": "Ella Wilson",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-au-02",
+          "nameEn": "Liam Carter",
+          "nameZh": "Liam Carter",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-au-03",
+          "nameEn": "Ava McKenzie",
+          "nameZh": "Ava McKenzie",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "NZ",
+      "countryEn": "New Zealand",
+      "countryZh": "",
+      "regionEn": "Oceania",
+      "regionZh": "大洋洲",
+      "members": [
+        {
+          "memberId": "preview-nz-01",
+          "nameEn": "Jack Thompson",
+          "nameZh": "Jack Thompson",
+          "roleEn": "Programmes Coordinator",
+          "roleZh": "项目协调员",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-nz-02",
+          "nameEn": "Mia Roberts",
+          "nameZh": "Mia Roberts",
+          "roleEn": "Community Coordinator",
+          "roleZh": "社区协调员",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-nz-03",
+          "nameEn": "Sione Vea",
+          "nameZh": "Sione Vea",
+          "roleEn": "International Cooperation Officer",
+          "roleZh": "国际合作专员",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "iso2": "FJ",
+      "countryEn": "Fiji",
+      "countryZh": "",
+      "regionEn": "Oceania",
+      "regionZh": "大洋洲",
+      "members": [
+        {
+          "memberId": "preview-fj-01",
+          "nameEn": "Ella Wilson",
+          "nameZh": "Ella Wilson",
+          "roleEn": "Country Director",
+          "roleZh": "国家主任",
+          "sortOrder": 1
+        },
+        {
+          "memberId": "preview-fj-02",
+          "nameEn": "Liam Carter",
+          "nameZh": "Liam Carter",
+          "roleEn": "Partnerships Lead",
+          "roleZh": "合作负责人",
+          "sortOrder": 2
+        },
+        {
+          "memberId": "preview-fj-03",
+          "nameEn": "Ava McKenzie",
+          "nameZh": "Ava McKenzie",
+          "roleEn": "Youth Engagement Lead",
+          "roleZh": "青年参与负责人",
+          "sortOrder": 3
+        }
+      ]
+    }
+  ]
+}
