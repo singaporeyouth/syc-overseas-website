@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SYC 海外官网 V11 修改前后对比</title>
+<style>
+  :root { --ink:#102e47; --navy:#102f4b; --teal:#226e70; --paper:#f7f6f1; --line:#d9e1df; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Helvetica Neue", "PingFang SC", sans-serif; color:var(--ink); background:var(--paper); }
+  header { padding:36px 40px 20px; background:var(--navy); color:#fff; }
+  header h1 { margin:0 0 8px; font-size:24px; letter-spacing:.02em; }
+  header p { margin:0; font-size:13px; opacity:.8; line-height:1.7; }
+  main { padding:28px 40px 60px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:34px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .card h2 { margin:0; padding:12px 16px; font-size:14px; border-bottom:1px solid var(--line); background:#f2f5f3; }
+  .card .tag { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); margin-right:8px; }
+  .shot { max-height:900px; overflow:auto; }
+  .shot img { width:100%; display:block; }
+  .full { grid-column:1 / -1; }
+  .note { font-size:12px; color:#4b5f6c; padding:10px 16px; border-top:1px solid var(--line); line-height:1.7; }
+  .thirds { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+  h3.sec { font-size:16px; margin:34px 0 14px; padding-bottom:8px; border-bottom:2px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>SYC 海外官网 V11 · 修改前后对比</h1>
+  <p>修改前 = V10 线上版本（2026-12-03）；修改后 = V11 本地构建（提交 7e4543b）。截图宽度 1440px，整页截取。</p>
+</header>
+<main>
+  <h3 class="sec">1. 首页（图像化 + 模块精简）</h3>
+  <div class="grid">
+    <div class="card"><h2><span class="tag">Before</span>首页 V10 · 6110px</h2><div class="shot"><img src="screenshots/v11-before/en-home-1440.png" alt="before home" /></div><div class="note">连续文字区块多，图片仅 SVG 插画，缺少 Logo 条带与图像化参与路径。</div></div>
+    <div class="card"><h2><span class="tag">After</span>首页 V11 · 5470px</h2><div class="shot"><img src="screenshots/v11-after/en-home-1440.png" alt="after home" /></div><div class="note">9 张图（地球视觉 + 8 张摄影图）、Logo 条带、图像化参与路径、案例大图卡、深色 AI 专题块；页面更短但视觉更强。</div></div>
+  </div>
+
+  <h3 class="sec">2. Global Network（等高两栏 + 全宽目录）</h3>
+  <div class="grid">
+    <div class="card"><h2><span class="tag">Before</span>Network V10 · 1754px</h2><div class="shot"><img src="screenshots/v11-before/en-network-1440.png" alt="before network" /></div><div class="note">右栏详情内容比地图矮，目录挤在右栏下，出现"右长左空"观感。</div></div>
+    <div class="card"><h2><span class="tag">After</span>Network V11 · 1857px</h2><div class="shot"><img src="screenshots/v11-after/en-network-1440.png" alt="after network" /></div><div class="note">地图 790×423 与详情 488×423 高差 0；36 国目录移到全宽第二屏，桌面 4 列、12 国/页。</div></div>
+  </div>
+  <div class="grid">
+    <div class="card full"><h2><span class="tag">Close-up</span>Network Explorer 组件（V11）</h2><div class="shot"><img src="screenshots/v11-after/component-network.png" alt="network component" /></div></div>
+  </div>
+
+  <h3 class="sec">3. Country Teams（补齐姓名与职位）</h3>
+  <div class="grid">
+    <div class="card"><h2><span class="tag">Before</span>Country Teams V10 · 2244px</h2><div class="shot"><img src="screenshots/v11-before/en-teams-1440.png" alt="before teams" /></div><div class="note">36 国全部为 "Local connection" 待定卡，无任何姓名与职位。</div></div>
+    <div class="card"><h2><span class="tag">After</span>Country Teams V11 · 3051px</h2><div class="shot"><img src="screenshots/v11-after/en-teams-1440.png" alt="after teams" /></div><div class="note">32 国 × 3 人 = 96 位示例成员（姓名 + 职位），顶部 preview 横幅与逐国 badge 明确标注示例状态，无头像。</div></div>
+  </div>
+  <div class="grid">
+    <div class="card full"><h2><span class="tag">Close-up</span>Teams 目录组件（V11）</h2><div class="shot"><img src="screenshots/v11-after/component-teams.png" alt="teams component" /></div></div>
+  </div>
+
+  <h3 class="sec">4. Our Work（案例图文 + 主图）</h3>
+  <div class="grid">
+    <div class="card"><h2><span class="tag">Before</span>Our Work V10 · 3753px</h2><div class="shot"><img src="screenshots/v11-before/en-work-1440.png" alt="before work" /></div><div class="note">案例卡为排版色块，无实景图。</div></div>
+    <div class="card"><h2><span class="tag">After</span>Our Work V11 · 4296px</h2><div class="shot"><img src="screenshots/v11-after/en-work-1440.png" alt="after work" /></div><div class="note">新增页首主图与案例实景照片，筛选器保留，长文压缩。</div></div>
+  </div>
+
+  <h3 class="sec">5. 组件特写（V11）</h3>
+  <div class="thirds">
+    <div class="card"><h2>首页首屏</h2><div class="shot"><img src="screenshots/v11-after/component-hero.png" alt="hero" /></div></div>
+    <div class="card"><h2>Logo 条带</h2><div class="shot"><img src="screenshots/v11-after/component-logos.png" alt="logos" /></div></div>
+    <div class="card"><h2>参与路径</h2><div class="shot"><img src="screenshots/v11-after/component-pathways.png" alt="pathways" /></div></div>
+  </div>
+  <div class="grid" style="margin-top:22px">
+    <div class="card full"><h2>首页案例大图卡</h2><div class="shot"><img src="screenshots/v11-after/component-cases.png" alt="cases" /></div></div>
+  </div>
+
+  <h3 class="sec">6. 移动端（390px）</h3>
+  <div class="thirds">
+    <div class="card"><h2>首页</h2><div class="shot"><img src="screenshots/v11-after/mobile-home-390.png" alt="mobile home" /></div></div>
+    <div class="card"><h2>Global Network</h2><div class="shot"><img src="screenshots/v11-after/mobile-network-390.png" alt="mobile network" /></div></div>
+    <div class="card"><h2>Country Teams</h2><div class="shot"><img src="screenshots/v11-after/mobile-teams-390.png" alt="mobile teams" /></div></div>
+  </div>
+</main>
+</body>
+</html>
