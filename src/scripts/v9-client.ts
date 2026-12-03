@@ -548,14 +548,19 @@ function initCaseFilter() {
     button.addEventListener('click', () => apply(button.dataset.caseFilter || 'all')),
   );
 
-  const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
-  if (!hash) return;
-  const target = cases.find((item) => item.id === hash || item.dataset.caseId === hash);
-  if (!target) return;
-  apply('all');
-  const details = target.querySelector('details');
-  if (details) details.open = true;
-  window.requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  const reveal = () => {
+    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    if (!hash) return;
+    const target = cases.find((item) => item.id === hash || item.dataset.caseId === hash);
+    if (!target) return;
+    apply('all');
+    const details = target.querySelector('details');
+    if (details) details.open = true;
+    window.requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+
+  reveal();
+  window.addEventListener('hashchange', reveal);
 }
 
 /**
