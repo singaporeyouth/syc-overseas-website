@@ -62,11 +62,13 @@ const esc = (value: unknown) => String(value ?? '');
 
 function ctaLink(cta: V9Any, styleOverride?: string) {
   const style = styleOverride || cta.style || 'primary';
+  const dead = !sourceIsLive(cta.href);
+  const base = style === 'text' ? 'textlink' : `btn ${style}`;
   return {
-    href: href(cta.href),
+    href: dead ? undefined : href(cta.href),
     label: esc(cta.label),
-    cls: style === 'text' ? 'textlink' : `btn ${style}`,
-    external: isExternal(cta.href),
+    cls: dead ? `${base} is-unavailable` : base,
+    external: !dead && isExternal(cta.href),
   };
 }
 
@@ -737,9 +739,11 @@ const rosterCountries = homeCountries(8);
                     <div class="eyebrow">{item.label}</div>
                     <h3>{item.title}</h3>
                     <p>{item.body}</p>
-                    <a href={item.url} target="_blank" rel="noopener noreferrer">
-                      {ui('readSource')} ↗
-                    </a>
+                    {sourceIsLive(item.url) ? (
+                      <a href={item.url} target="_blank" rel="noopener noreferrer">
+                        {ui('readSource')} ↗
+                      </a>
+                    ) : null}
                   </div>
                 ))}
               </div>
@@ -818,15 +822,13 @@ const rosterCountries = homeCountries(8);
                               <p>{item[key]}</p>
                             </div>
                           ))}
-                          <div class="case-source">
-                            {sourceIsLive(item.sourceUrl) ? (
+                          {sourceIsLive(item.sourceUrl) ? (
+                            <div class="case-source">
                               <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
                                 {item.sourceLabel} ↗
                               </a>
-                            ) : (
-                              <span>{item.sourceLabel}</span>
-                            )}
-                          </div>
+                            </div>
+                          ) : null}
                         </details>
                         {item.cta ? (
                           <a
@@ -886,15 +888,13 @@ const rosterCountries = homeCountries(8);
                             <p>{item[key]}</p>
                           </>
                         ))}
-                        <div class="case-source">
-                          {sourceIsLive(item.sourceUrl) ? (
+                        {sourceIsLive(item.sourceUrl) ? (
+                          <div class="case-source">
                             <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
                               {item.sourceLabel} ↗
                             </a>
-                          ) : (
-                            <span>{item.sourceLabel}</span>
-                          )}
-                        </div>
+                          </div>
+                        ) : null}
                       </div>
                     </div>
                   </article>
@@ -927,15 +927,13 @@ const rosterCountries = homeCountries(8);
                             {ctaLink(item.cta).label} <span aria-hidden="true">↗</span>
                           </a>
                         ) : null}
-                        <div class="case-source">
-                          {sourceIsLive(item.sourceUrl) ? (
+                        {sourceIsLive(item.sourceUrl) ? (
+                          <div class="case-source">
                             <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
                               {item.sourceLabel} ↗
                             </a>
-                          ) : (
-                            <span>{item.sourceLabel}</span>
-                          )}
-                        </div>
+                          </div>
+                        ) : null}
                       </div>
                     </article>
                   ))}
@@ -967,15 +965,13 @@ const rosterCountries = homeCountries(8);
                         {ctaLink(item.cta).label} <span aria-hidden="true">↗</span>
                       </a>
                     ) : null}
-                    <div class="case-source">
-                      {sourceIsLive(item.sourceUrl) ? (
+                    {sourceIsLive(item.sourceUrl) ? (
+                      <div class="case-source">
                         <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
                           {ui('readSource')} ↗
                         </a>
-                      ) : (
-                        <span>{ui('readSource')}</span>
-                      )}
-                    </div>
+                      </div>
+                    ) : null}
                   </article>
                 ))}
               </div>

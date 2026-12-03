@@ -65,3 +65,15 @@
 .locale-notice p{margin:0;font-size:13px;line-height:1.5;color:#e8efee}
 .locale-notice button{background:transparent;border:1px solid #ffffff55;color:#fff;width:32px;height:32px;line-height:1;font-size:16px;cursor:pointer;flex:none}
 .locale-notice button:hover{border-color:#fff}
+
+/* V10 link guard: a citation that failed deploy-time verification renders as inert text. */
+.is-unavailable {
+  pointer-events: none;
+  cursor: default;
+  text-decoration: none;
+  opacity: 0.75;
+}
+
+.is-unavailable > span[aria-hidden='true'] {
+  display: none;
+}

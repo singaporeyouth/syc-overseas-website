@@ -13,6 +13,26 @@
     "https://singaporeyouthcommunity.substack.com/p/china-singapore-joint-ai-ecosystem": {
       "status": 404,
       "checkedAt": "2026-12-03"
+    },
+    "https://singaporeyouthcommunity.substack.com/p/hello-from-singapore-youth-community": {
+      "status": 404,
+      "checkedAt": "2026-12-03"
+    },
+    "https://www.youthuni.com/": {
+      "status": 200,
+      "checkedAt": "2026-12-03"
+    },
+    "https://www.youthxuni.com/": {
+      "status": 200,
+      "checkedAt": "2026-12-03"
+    },
+    "https://www.youthx.uno/": {
+      "status": 200,
+      "checkedAt": "2026-12-03"
+    },
+    "https://www.youthaios.xyz/": {
+      "status": 200,
+      "checkedAt": "2026-12-03"
     }
   }
 }
