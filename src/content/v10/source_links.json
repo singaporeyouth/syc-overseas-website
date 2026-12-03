@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-03",
+  "policy": "Source links are only rendered as hyperlinks when the URL returned 2xx at deploy time; a source that failed verification is rendered as a plain text label, so no page publishes a dead citation.",
+  "links": {
+    "https://singaporeyouthcommunity.substack.com/p/from-visitors-to-co-creators-launching": {
+      "status": 404,
+      "checkedAt": "2026-12-03"
+    },
+    "https://singaporeyouthcommunity.substack.com/p/from-brussels-ai-youth-and-the-future": {
+      "status": 404,
+      "checkedAt": "2026-12-03"
+    },
+    "https://singaporeyouthcommunity.substack.com/p/china-singapore-joint-ai-ecosystem": {
+      "status": 404,
+      "checkedAt": "2026-12-03"
+    }
+  }
+}

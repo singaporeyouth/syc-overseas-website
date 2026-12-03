@@ -1,3 +1,5 @@
+import localeNotices from '../content/v10/locale_notices.json';
+
 /**
  * V9 client interactions.
  * Ported from the V9 pack renderer (SYC_V9_Development_Pack/preview/preview.js) without any
@@ -450,14 +452,22 @@ function initContact() {
     countryNames = {};
   }
 
+  let areaNames: Record<string, string> = {};
+  try {
+    areaNames = JSON.parse(data.areaNames || '{}');
+  } catch {
+    areaNames = {};
+  }
+
   const suggestedSubject = () => {
     const partnership = topic?.value === 'partnership';
     if (countryParam && countryNames[countryParam]) {
       return fillTemplate(data.countrySubject || '', { country: countryNames[countryParam] });
     }
     if (areaParam) {
+      // ?area= carries a stable code (e.g. institution); the subject uses the reader-facing label.
       return fillTemplate((partnership ? data.subjectArea : data.subjectAreaGeneral) || '', {
-        area: areaParam,
+        area: areaNames[areaParam] || areaParam,
       });
     }
     return (partnership ? data.subjectPartnership : data.subjectGeneral) || '';
@@ -514,6 +524,64 @@ function initContact() {
   );
 }
 
+/**
+ * V10 — Our Work editorial case filter.
+ * Filters by data-case-type, keeps aria-pressed in sync, and opens the matching
+ * case when the URL carries a #case-id anchor (home/AI sections deep-link here).
+ */
+function initCaseFilter() {
+  const buttons = qa<HTMLButtonElement>('[data-case-filter]');
+  const cases = qa<HTMLElement>('[data-case-id]');
+  if (!buttons.length || !cases.length) return;
+
+  const apply = (value: string) => {
+    buttons.forEach((button) =>
+      button.setAttribute('aria-pressed', button.dataset.caseFilter === value ? 'true' : 'false'),
+    );
+    cases.forEach((item) => {
+      const type = item.dataset.caseType || '';
+      item.hidden = value !== 'all' && type !== value;
+    });
+  };
+
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => apply(button.dataset.caseFilter || 'all')),
+  );
+
+  const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+  if (!hash) return;
+  const target = cases.find((item) => item.id === hash || item.dataset.caseId === hash);
+  if (!target) return;
+  apply('all');
+  const details = target.querySelector('details');
+  if (details) details.open = true;
+  window.requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+}
+
+/**
+ * V10 locale policy — a legacy-language visit is redirected to English with a
+ * ?languageNotice=<locale> marker; show the localized notice so the switch is explicit.
+ */
+function initLocaleNotice() {
+  const banner = q<HTMLElement>('#locale-notice');
+  const text = q<HTMLElement>('#locale-notice-text');
+  if (!banner || !text) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const marker = params.get('languageNotice');
+  if (!marker) return;
+
+  const table = localeNotices as Record<string, { notice?: string }>;
+  const copy = table[marker];
+  if (!copy?.notice) return;
+
+  text.textContent = copy.notice;
+  banner.hidden = false;
+  q<HTMLButtonElement>('#locale-notice-close')?.addEventListener('click', () => {
+    banner.hidden = true;
+  });
+}
+
 function boot() {
   initMenu();
   initLanguage();
@@ -521,6 +589,8 @@ function boot() {
   initNetwork();
   initTeams();
   initContact();
+  initCaseFilter();
+  initLocaleNotice();
 }
 
 if (document.readyState === 'loading') {

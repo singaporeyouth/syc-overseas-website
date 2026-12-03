@@ -11,6 +11,7 @@
  *    shows them and never renders sample names as appointed members;
  *  - lists are server-rendered; search, filtering and paging work on the DOM (no client JSON).
  */
+import sourceLinks from '../../content/v10/source_links.json';
 import {
   activeRegions,
   countryHaystack,
@@ -32,6 +33,19 @@ import {
   type V9Any,
   type V9Lang,
 } from '../../lib/v9';
+
+/**
+ * V10 source-link guard.
+ * `src/content/v10/source_links.json` records the HTTP status observed for every external
+ * citation shipped in the content pack. A citation that failed verification is rendered as
+ * plain text instead of a dead hyperlink; the label text itself is never rewritten.
+ */
+const failedSources = new Set(
+  Object.entries((sourceLinks as { links: Record<string, { status: number }> }).links)
+    .filter(([, meta]) => !(meta.status >= 200 && meta.status < 300))
+    .map(([url]) => url),
+);
+const sourceIsLive = (url?: string) => Boolean(url) && !failedSources.has(String(url));
 
 interface Props {
   lang: V9Lang;
@@ -121,7 +135,10 @@ const rosterCountries = homeCountries(8);
                     </div>
                   ))
                 ) : (
-                  <p class="smallnote">{ui('countryTeamPending')}</p>
+                  <div class="v10-pendingcard">
+                    <strong>{ui('localConnection')}</strong>
+                    <p class="smallnote">{ui('countryTeamPending')}</p>
+                  </div>
                 )}
               </div>
               <div class="countryfoot">
@@ -480,6 +497,43 @@ const rosterCountries = homeCountries(8);
         );
       }
 
+      case 'pathways':
+        return (
+          <section class={`${sectionClass(section, index)} v10-participation`} id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="v10-pathways">
+                {items.map((item, n) => {
+                  const glyph = item.icon === 'youth' ? '↗' : item.icon === 'local' ? '◎' : '＋';
+                  return (
+                    <article class={`v10-path v10-path-${n + 1}`}>
+                      <div class="v10-path-top">
+                        <span class="v10-path-index">{String(n + 1).padStart(2, '0')}</span>
+                        <span class="v10-path-glyph" aria-hidden="true">
+                          {glyph}
+                        </span>
+                      </div>
+                      <div class="eyebrow">{item.eyebrow}</div>
+                      <h3>{item.title}</h3>
+                      <p>{item.body}</p>
+                      {item.cta ? (
+                        <a
+                          href={ctaLink(item.cta).href}
+                          class={ctaLink(item.cta).cls}
+                          target={ctaLink(item.cta).external ? '_blank' : undefined}
+                          rel={ctaLink(item.cta).external ? 'noopener noreferrer' : undefined}
+                        >
+                          {ctaLink(item.cta).label} <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : null}
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        );
+
       case 'agenda':
         return (
           <section class="section white" id={section.id}>
@@ -693,7 +747,105 @@ const rosterCountries = homeCountries(8);
           </section>
         );
 
-      case 'cases':
+      case 'cases': {
+        if (section.mode === 'editorial-filter') {
+          // V10 case taxonomy (pack: datasets.cases[].kind / stage):
+          //   platform -> platform, engagement / reported participation -> engagement,
+          //   announced partnership or initiative -> announced.
+          const typeOf = (item: V9Any) => {
+            if (item.kind === 'platform') return 'platform';
+            if (item.kind === 'engagement') return 'engagement';
+            if (String(item.stage || '').includes('participation')) return 'engagement';
+            return 'announced';
+          };
+          const filters: [string, string][] = [
+            ['all', ui('caseFilterAll')],
+            ['announced', ui('caseFilterAnnounced')],
+            ['engagement', ui('caseFilterEngagement')],
+            ['platform', ui('caseFilterPlatform')],
+          ];
+          const artMark = (item: V9Any) =>
+            item.id === 'qiandao' ? '01 / CN' : item.id === 'brussels' ? '02 / BE' : '03 / GLOBAL';
+          return (
+            <section class="section white" id={section.id}>
+              <div class="wrap">
+                {head}
+                <div class="v10-case-filter" role="group" aria-label={ui('caseFilterLabel')}>
+                  {filters.map(([key, label], n) => (
+                    <button
+                      type="button"
+                      class="v10-case-filter-btn"
+                      data-case-filter={key}
+                      aria-pressed={n === 0 ? 'true' : 'false'}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <div class="v10-case-list" id="v10-caselist">
+                  {items.map((item) => (
+                    <article
+                      class={`v10-case v10-case-${item.id}`}
+                      id={item.id}
+                      data-case-id={item.id}
+                      data-case-type={typeOf(item)}
+                    >
+                      <div class="v10-case-body">
+                        <div class={`case-art ${item.id}`} aria-label={ui('visualAlt')}>
+                          <div class="case-region">{item.location}</div>
+                          <div class="marker">{artMark(item)}</div>
+                          <div class="artnote">{ui('illustration')} · SYC</div>
+                        </div>
+                        <div class="v10-case-meta">
+                          <span>{item.statusLabel}</span>
+                          <span>{item.dateLabel}</span>
+                        </div>
+                      </div>
+                      <div class="v10-case-copy">
+                        <h3>{item.title}</h3>
+                        {item.subtitle ? <p class="v10-case-subtitle">{item.subtitle}</p> : null}
+                        <p>{item.summary}</p>
+                        <div class="tags">
+                          {(item.themes || []).map((theme: string) => (
+                            <span class="tag">{theme}</span>
+                          ))}
+                        </div>
+                        <details class="v10-case-details">
+                          <summary>{ui('readMore')}</summary>
+                          {['context', 'role', 'next'].map((key) => (
+                            <div class="v10-case-field">
+                              <h4>{ui(key)}</h4>
+                              <p>{item[key]}</p>
+                            </div>
+                          ))}
+                          <div class="case-source">
+                            {sourceIsLive(item.sourceUrl) ? (
+                              <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                {item.sourceLabel} ↗
+                              </a>
+                            ) : (
+                              <span>{item.sourceLabel}</span>
+                            )}
+                          </div>
+                        </details>
+                        {item.cta ? (
+                          <a
+                            href={ctaLink(item.cta).href}
+                            class={ctaLink(item.cta).cls}
+                            target={ctaLink(item.cta).external ? '_blank' : undefined}
+                            rel={ctaLink(item.cta).external ? 'noopener noreferrer' : undefined}
+                          >
+                            {ctaLink(item.cta).label} <span aria-hidden="true">↗</span>
+                          </a>
+                        ) : null}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        }
         return (
           <section class="section white" id={section.id}>
             <div class="wrap">
@@ -735,9 +887,13 @@ const rosterCountries = homeCountries(8);
                           </>
                         ))}
                         <div class="case-source">
-                          <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
-                            {item.sourceLabel} ↗
-                          </a>
+                          {sourceIsLive(item.sourceUrl) ? (
+                            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                              {item.sourceLabel} ↗
+                            </a>
+                          ) : (
+                            <span>{item.sourceLabel}</span>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -772,9 +928,13 @@ const rosterCountries = homeCountries(8);
                           </a>
                         ) : null}
                         <div class="case-source">
-                          <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
-                            {item.sourceLabel} ↗
-                          </a>
+                          {sourceIsLive(item.sourceUrl) ? (
+                            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                              {item.sourceLabel} ↗
+                            </a>
+                          ) : (
+                            <span>{item.sourceLabel}</span>
+                          )}
                         </div>
                       </div>
                     </article>
@@ -784,6 +944,7 @@ const rosterCountries = homeCountries(8);
             </div>
           </section>
         );
+      }
 
       case 'partners':
         return (
@@ -807,9 +968,13 @@ const rosterCountries = homeCountries(8);
                       </a>
                     ) : null}
                     <div class="case-source">
-                      <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
-                        {ui('readSource')} ↗
-                      </a>
+                      {sourceIsLive(item.sourceUrl) ? (
+                        <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                          {ui('readSource')} ↗
+                        </a>
+                      ) : (
+                        <span>{ui('readSource')}</span>
+                      )}
                     </div>
                   </article>
                 ))}
@@ -922,6 +1087,7 @@ const rosterCountries = homeCountries(8);
                 data-subject-partnership={form.subjectPartnership}
                 data-country-subject={form.countrySubject}
                 data-country-names={JSON.stringify(countryNames)}
+                data-area-names={JSON.stringify(content.shared.contactAreas ?? {})}
                 data-subject-area={form.subjectArea}
                 data-subject-area-general={form.subjectAreaGeneral}
                 data-msg-to={form.to}

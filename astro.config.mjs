@@ -18,8 +18,11 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // All six languages (en/zh/fr/ru/ja/ko) are published and indexable.
-      // No filter: every localized page is included in the sitemap.
+      // V10: only the completed locales (en at the root, zh under /zh/) are indexable.
+      // fr/ja/ko/ru still resolve through the localized English fallback page, but they are
+      // noindex stubs and must stay out of the sitemap so search engines keep one canonical
+      // URL per page.
+      filter: (page) => !/\/(fr|ja|ko|ru)(\/|$)/.test(new URL(page).pathname),
     }),
   ],
 });

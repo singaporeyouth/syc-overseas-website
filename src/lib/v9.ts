@@ -1,20 +1,24 @@
 /**
- * V9 content runtime.
+ * V10 content runtime (module keeps its historical v9 name to avoid a risky全量重命名).
  *
- * Content source of truth: src/content/v9/en.json + zh.json, copied verbatim from the
- * V9 delivery pack (SYC_V9_Development_Pack/content). Nothing here rewrites or expands
- * editorial copy — it only resolves data, enforces the publication policy and localises
- * in-site links.
+ * Content source of truth: src/content/v10/en.json + zh.json, copied verbatim from the
+ * V10 delivery pack (SYC_V10_Release_Pack/content/content.{en,zh}.json). Nothing here
+ * rewrites or expands editorial copy — it only resolves data, enforces the publication
+ * policy and localises in-site links.
  *
- * Roster policy (V9 pack, data/README_数据导入.md + roster.production.merge-contract.json):
- *  - merge_not_replace: never overwrite verified records with empty arrays or fixtures;
- *  - members must be approved === true, consentToPublish === true and non-demo;
- *  - the pack's 108-row demo fixture (36 countries x 3, all isDemo) is design-review data
- *    and is never published. It is only loaded when V9_DEMO_ROSTER points at the fixture
- *    file during a throw-away local build used for screenshots.
+ * Roster policy (V10 pack, data/approved_roster_import.README.md):
+ *  - publish only status=approved + approved + consentToPublish + isDemo=false rows that
+ *    carry a documented approvalRef;
+ *  - a row that matches the design preview fixture additionally requires an independent
+ *    identity review (independentIdentityReview=true + identityReviewRef);
+ *  - the V9 108-row fixture (36 countries x 3) is design-review data and is never
+ *    published; no approved member records were supplied with the V10 pack, so country
+ *    cards fall back to the local-connection card;
+ *  - countries publish only with networkApproved=true and mean a connection, never an
+ *    office, delegation or government appointment.
  */
-import enContent from '../content/v9/en.json';
-import zhContent from '../content/v9/zh.json';
+import enContent from '../content/v10/en.json';
+import zhContent from '../content/v10/zh.json';
 import countriesRaw from '../content/v9/countries.json';
 import rosterRaw from '../content/v9/roster.json';
 import peopleRaw from '../content/people.json';
@@ -103,6 +107,9 @@ export interface PublishedMember {
 }
 
 export const networkCountries: NetworkCountry[] = (countriesRaw as V9Any).countries
+  // V10: a country row is published only with an explicit network approval; the row states a
+  // connection, never an office, delegation or appointment.
+  .filter((c: V9Any) => c && c.networkApproved === true)
   .map((c: V9Any) => ({
     iso2: String(c.iso2).toUpperCase(),
     countryId: String(c.countryId),
@@ -122,28 +129,109 @@ for (const country of networkCountries) {
   COUNTRY_BY_KEY.set(country.iso2.toLowerCase(), country);
 }
 
-/** Approved roster rows (src/content/v9/roster.json, official import format). */
-const ROSTER_MEMBERS: PublishedMember[] = ((rosterRaw as V9Any).members ?? [])
-  .filter((m: V9Any) => m && m.approved === true && m.consentToPublish === true && m.isDemo !== true)
-  .map((m: V9Any) => {
+/**
+ * Approved roster rows (src/content/v9/roster.json, official V10 import format).
+ *
+ * V10 publication rule — every row must satisfy ALL of:
+ *  1. status === 'approved' (or publishStatus === 'published' + approved === true);
+ *  2. approved === true and consentToPublish === true;
+ *  3. isDemo === false explicitly (no missing/undefined demo flag);
+ *  4. a documented approvalRef;
+ *  5. if the row looks like it came from the design preview fixture (demo-* id or a
+ *     sample/unverified marker) it needs an independent identity review reference.
+ * Anything else is dropped instead of being published.
+ */
+interface RosterAudit {
+  publish: PublishedMember[];
+  rejected: { id: string; reason: string }[];
+}
+
+export function auditRosterRows(rows: V9Any[]): RosterAudit {
+  const publish: PublishedMember[] = [];
+  const rejected: { id: string; reason: string }[] = [];
+  const seenMemberId = new Set<string>();
+  const seenPerson = new Set<string>();
+
+  for (const m of rows) {
+    const id = String(m?.memberId ?? m?.id ?? '(missing id)');
+    const reject = (reason: string) => rejected.push({ id, reason });
+
+    if (!m) {
+      reject('empty row');
+      continue;
+    }
+    if (String(m.status ?? m.publishStatus ?? '') !== 'approved' && String(m.publishStatus ?? '') !== 'published') {
+      reject('status is not approved');
+      continue;
+    }
+    if (m.approved !== true) {
+      reject('approved flag missing');
+      continue;
+    }
+    if (m.consentToPublish !== true) {
+      reject('publish consent missing');
+      continue;
+    }
+    if (m.isDemo !== false) {
+      reject('demo flag missing or true');
+      continue;
+    }
+    if (!String(m.approvalRef ?? '').trim()) {
+      reject('documented approval reference missing');
+      continue;
+    }
+
+    const fixtureLikely = /^demo[-_]/i.test(id) || /sample|unverified|preview/i.test(String(m.source ?? ''));
+    if (fixtureLikely && !(m.independentIdentityReview === true && String(m.identityReviewRef ?? '').trim())) {
+      reject('matches design preview fixture without independent identity review');
+      continue;
+    }
+
     const country =
       COUNTRY_BY_KEY.get(String(m.countryId ?? '')) ??
       COUNTRY_BY_KEY.get(String(m.iso2 ?? '').toUpperCase());
-    if (!country) return null;
-    const nameEn = String(m.nameEn ?? '').trim();
-    const roleEn = String(m.roleEn ?? m.roleZh ?? '').trim();
-    if (!nameEn || !roleEn) return null;
-    return {
-      memberId: String(m.memberId ?? `${country.iso2}-${nameEn}`),
+    if (!country) {
+      reject('country is not a published network country');
+      continue;
+    }
+
+    const nameEn = String(m.nameEn ?? m.name ?? '').trim();
+    const roleEn = String(m.roleEn ?? m.role ?? m.roleZh ?? '').trim();
+    if (!nameEn || !roleEn) {
+      reject('name or role missing');
+      continue;
+    }
+
+    const memberId = String(m.memberId ?? m.id ?? `${country.iso2}-${nameEn}`);
+    const personKey = `${country.iso2}-${nameEn.toLowerCase()}`;
+    if (seenMemberId.has(memberId)) {
+      reject('duplicate member id');
+      continue;
+    }
+    if (seenPerson.has(personKey)) {
+      reject('duplicate person in the same country');
+      continue;
+    }
+    seenMemberId.add(memberId);
+    seenPerson.add(personKey);
+
+    publish.push({
+      memberId,
       nameEn,
       nameZh: String(m.nameZh ?? '').trim() || nameEn,
       roleEn,
       roleZh: String(m.roleZh ?? '').trim() || roleEn,
       sortOrder: Number(m.displayOrder ?? m.sortOrder ?? 999),
       iso2: country.iso2,
-    };
-  })
-  .filter(Boolean) as PublishedMember[];
+    });
+  }
+
+  return { publish, rejected };
+}
+
+const ROSTER_AUDIT = auditRosterRows(((rosterRaw as V9Any).members ?? []) as V9Any[]);
+const ROSTER_MEMBERS: PublishedMember[] = ROSTER_AUDIT.publish.sort((a, b) => a.sortOrder - b.sortOrder);
+export const rejectedRosterCount = ROSTER_AUDIT.rejected.length;
 
 /** Legacy verified records kept from the existing site (never demo, never unverified). */
 const LEGACY_MEMBERS: PublishedMember[] = (peopleRaw as V9Any[])

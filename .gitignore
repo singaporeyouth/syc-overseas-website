@@ -23,3 +23,10 @@ Thumbs.db
 screenshots/
 shots-p1/
 *.log
+
+# local QA scripts
+v10_qa.mjs
+v10_shots_before.mjs
+v10_shots_after.mjs
+temp_*.mjs
+temp_qa.json

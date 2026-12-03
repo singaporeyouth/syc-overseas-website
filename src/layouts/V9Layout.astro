@@ -6,6 +6,7 @@
  */
 import '../styles/v9.css';
 import '../styles/v9-additions.css';
+import '../styles/v10.css';
 import SEO from '../components/SEO.astro';
 import V9Header from '../components/v9/V9Header.astro';
 import V9Footer from '../components/v9/V9Footer.astro';
@@ -47,6 +48,12 @@ const ui = v9Ui(content, 'skip');
   </head>
   <body>
     <a class="skip" href="#main">{ui}</a>
+    <div class="locale-notice" id="locale-notice" hidden>
+      <div class="wrap locale-notice-inner">
+        <p id="locale-notice-text"></p>
+        <button type="button" id="locale-notice-close" aria-label="Close">×</button>
+      </div>
+    </div>
     <V9Header lang={lang} path={Astro.url.pathname} />
     <main id="main">
       <Sections lang={lang} content={content} sections={page.sections} pageId={pageKey} />

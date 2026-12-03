@@ -1,6 +1,6 @@
 ---
 import { SITE, localizePath } from '../config/site';
-import { LANGS, LANG_META, type Lang } from '../i18n/ui';
+import { LANG_META, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -15,7 +15,10 @@ const is404 = pageId === '404';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 const pagePath = pageId === 'index' ? '' : pageId;
-const localeUrls = LANGS.map((l) => ({ lang: l, url: new URL(localizePath(l, pagePath), Astro.site).href }));
+// V10 locale policy: only en and zh are complete; fr/ja/ko/ru are not advertised to search
+// engines until they pass route + content parity (see src/content/v10/locale_notices.json).
+const ACTIVE_LANGS: Lang[] = ['en', 'zh'];
+const localeUrls = ACTIVE_LANGS.map((l) => ({ lang: l, url: new URL(localizePath(l, pagePath), Astro.site).href }));
 const enUrl = localeUrls.find((x) => x.lang === 'en')!.url;
 const orgJson = JSON.stringify(SITE.orgJsonLd);
 ---

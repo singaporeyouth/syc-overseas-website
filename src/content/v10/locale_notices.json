@@ -1,0 +1,31 @@
+{
+  "policy": "Use only EN and ZH as active locales until other language versions pass full route and content parity. For legacy language deep links, preserve path, query and fragment, temporarily show a localized notice before or on the English fallback. Do not overwrite validated translations.",
+  "ja": {
+    "notice": "日本語版は更新中です。現在は英語版をご覧いただけます。",
+    "continue": "英語で続ける",
+    "languageName": "日本語"
+  },
+  "ko": {
+    "notice": "한국어 페이지를 업데이트하고 있습니다. 현재 영어 버전을 이용하실 수 있습니다.",
+    "continue": "영어로 계속하기",
+    "languageName": "한국어"
+  },
+  "fr": {
+    "notice": "La version française est en cours de mise à jour. La version anglaise est actuellement disponible.",
+    "continue": "Continuer en anglais",
+    "languageName": "Français"
+  },
+  "ru": {
+    "notice": "Русская версия обновляется. Сейчас доступна английская версия.",
+    "continue": "Продолжить на английском",
+    "languageName": "Русский"
+  },
+  "en": {
+    "notice": "This language version is being updated. You are viewing the English version.",
+    "continue": "Continue in English"
+  },
+  "zh": {
+    "notice": "该语言版本正在更新，目前显示英文版本。",
+    "continue": "继续浏览英文版"
+  }
+}

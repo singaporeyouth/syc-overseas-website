@@ -1,0 +1,67 @@
+/* V10 additions — values taken from SYC_V10_Release_Pack/preview/preview.css.
+   Only new V10 components live here; V7–V9 visual system stays untouched. */
+
+/* ---------- Home: three participation pathways ---------- */
+.v10-participation{background:#eaf0ed}
+.v10-pathways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid #c5d5d1;background:#c5d5d1}
+.v10-path{min-width:0;display:flex;flex-direction:column;padding:30px;background:#fff;min-height:260px}
+.v10-path:nth-child(2){background:#f7f6f1}
+.v10-path:nth-child(3){background:#102f4b;color:#fff}
+.v10-path:nth-child(3) h3,.v10-path:nth-child(3) .eyebrow,.v10-path:nth-child(3) a{color:#fff}
+.v10-path:nth-child(3) p{color:#e2eae8}
+.v10-path-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a6bdb866;padding-bottom:20px;margin-bottom:24px}
+.v10-path-index{font-size:12px;letter-spacing:.12em;color:#226e70}
+.v10-path:nth-child(3) .v10-path-index{color:#e3c18a}
+.v10-path-glyph{font-size:28px;line-height:1;color:#226e70}
+.v10-path:nth-child(3) .v10-path-glyph{color:#e3c18a}
+.v10-path h3{font-size:clamp(24px,2.1vw,32px);margin:8px 0}
+.v10-path p{font-size:15px;line-height:1.6;margin:0 0 22px}
+.v10-path a{margin-top:auto;align-self:flex-start}
+.v10-path a:focus-visible,.v10-case-filter-btn:focus-visible{outline:2px solid #226e70;outline-offset:3px}
+
+/* ---------- Country cards with no published member ---------- */
+.v10-pendingcard{min-height:125px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);margin-top:6px}
+.v10-pendingcard strong{font-size:14px;font-weight:650;color:#102f4b}
+.v10-pendingcard .smallnote{margin:0;font-size:13px;line-height:1.5;color:#516575}
+
+/* ---------- Our Work: editorial case filter ---------- */
+.v10-case-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.v10-case-filter-btn{font:inherit;font-size:14px;padding:10px 14px;border:1px solid #bacac7;background:#fff;color:#102f4b;cursor:pointer;min-height:44px}
+.v10-case-filter-btn[aria-pressed='true']{background:#102f4b;color:#fff;border-color:#102f4b}
+.v10-case-list{display:grid;gap:18px}
+.v10-case{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:0;border:1px solid #c8d8d4;overflow:hidden;background:#fff;scroll-margin-top:115px}
+.v10-case[hidden]{display:none}
+.v10-case-body{display:flex;flex-direction:column;min-width:0;border-right:1px solid #d6e1de}
+.v10-case .case-art{height:100%;min-height:260px;aspect-ratio:auto;flex:1}
+.v10-case-meta{display:flex;flex-wrap:wrap;gap:6px 14px;padding:12px 16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#516575;background:#f7f6f1;border-top:1px solid #d6e1de}
+.v10-case-copy{padding:28px;min-width:0}
+.v10-case-copy h3{margin:4px 0 8px;font-size:clamp(24px,2.3vw,33px)}
+.v10-case-subtitle{font-weight:600;color:#102f4b;margin:0 0 10px}
+.v10-case-copy p{line-height:1.6;margin:8px 0 14px;overflow-wrap:anywhere}
+.v10-case-copy .tags{margin-bottom:6px}
+.v10-case-details{border-top:1px solid #d6e1de;margin-top:18px;padding-top:12px}
+.v10-case-details summary{font-weight:600;cursor:pointer;color:#226e70;min-height:32px;display:flex;align-items:center}
+.v10-case-field h4{font-size:14px;margin:14px 0 2px}
+.v10-case-field p{margin:0 0 6px}
+.v10-case-details .case-source{margin-top:16px}
+
+@media(max-width:1100px){
+  .v10-case-copy{padding:22px}
+}
+@media(max-width:800px){
+  .v10-pathways{grid-template-columns:1fr}
+  .v10-path{min-height:0;padding:24px}
+  .v10-case{grid-template-columns:1fr}
+  .v10-case-body{border-right:0;border-bottom:1px solid #d6e1de}
+  .v10-case .case-art{min-height:180px}
+  .v10-case-copy{padding:20px}
+  .v10-pendingcard{min-height:90px}
+}
+
+/* ---------- Legacy locale notice banner ---------- */
+.locale-notice{background:#102f4b;color:#fff;position:relative;z-index:60}
+.locale-notice[hidden]{display:none}
+.locale-notice-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+.locale-notice p{margin:0;font-size:13px;line-height:1.5;color:#e8efee}
+.locale-notice button{background:transparent;border:1px solid #ffffff55;color:#fff;width:32px;height:32px;line-height:1;font-size:16px;cursor:pointer;flex:none}
+.locale-notice button:hover{border-color:#fff}
