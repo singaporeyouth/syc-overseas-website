@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>SYC 官网 V10 全站发布与内容精修 · 修改前后对比</title>
+<style>
+  :root { --navy:#0f2438; --teal:#12655c; --paper:#f6f3ec; --ink:#1f2a33; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.6 -apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif; }
+  header { background:var(--navy); color:#fff; padding:40px 32px; }
+  header h1 { margin:0 0 10px; font-size:26px; letter-spacing:.02em; }
+  header p { margin:4px 0; color:#cfd9e0; font-size:14px; }
+  main { padding:28px 32px 64px; max-width:1560px; margin:0 auto; }
+  .pair { background:#fff; border:1px solid #e2ddd1; border-radius:10px; padding:20px 22px 24px; margin-bottom:22px; }
+  .pair h2 { margin:0 0 6px; font-size:19px; color:var(--navy); }
+  .note { margin:0 0 14px; color:#5a6b78; font-size:13.5px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  figure { margin:0; }
+  figcaption { font-size:12.5px; color:#7a8794; margin-bottom:6px; letter-spacing:.04em; text-transform:uppercase; }
+  img { width:100%; border:1px solid #e5e0d5; border-radius:6px; display:block; background:#fff; }
+  .warn { color:#a33; font-size:12.5px; }
+  footer { padding:0 32px 48px; color:#7a8794; font-size:12.5px; max-width:1560px; margin:0 auto; }
+  @media (max-width:900px) { .grid { grid-template-columns:1fr; } header,main,footer { padding-left:16px; padding-right:16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SYC 官网 V10 全站发布与内容精修 · 修改前后对比</h1>
+  <p>线上地址：<strong>https://www.singaporeyouth.com</strong>（裸域 301 至 www）</p>
+  <p>修改前：V9 线上版本（2026-12-03 采集）｜修改后：V10 线上版本</p>
+  <p>部署提交：a4913c2（主线 main）</p>
+</header>
+<main>
+  <section class="pair">
+    <h2>Home</h2>
+    <p class="note">新增三类全球参与入口（Explore opportunities / Connect locally / Build a collaboration）；国家团队卡不再显示演示姓名，改为本地联系卡。</p>
+    <div class="grid">
+      <figure><figcaption>修改前（V9 线上）</figcaption><img src="screenshots/v10-before/home.png" alt="Home 修改前" loading="lazy"></figure>
+      <figure><figcaption>修改后（V10 线上）</figcaption><img src="screenshots/v10-live/en-home-1440.png" alt="Home 修改后" loading="lazy"></figure>
+    </div>
+    
+  </section>
+  <section class="pair">
+    <h2>About</h2>
+    <p class="note">按 V10 文案精修，删除与他人页面重复的案例区块，保留机构叙事与时间线。</p>
+    <div class="grid">
+      <figure><figcaption>修改前（V9 线上）</figcaption><img src="screenshots/v10-before/about.png" alt="About 修改前" loading="lazy"></figure>
+      <figure><figcaption>修改后（V10 线上）</figcaption><img src="screenshots/v10-live/en-about-1440.png" alt="About 修改后" loading="lazy"></figure>
+    </div>
+    
+  </section>
+  <section class="pair">
+    <h2>Our Work</h2>
+    <p class="note">改为编辑式案例展示：左侧视觉、右侧完整叙事，新增 Announced / Engagement / Platform 筛选与 Read more 展开。</p>
+    <div class="grid">
+      <figure><figcaption>修改前（V9 线上）</figcaption><img src="screenshots/v10-before/work.png" alt="Our Work 修改前" loading="lazy"></figure>
+      <figure><figcaption>修改后（V10 线上）</figcaption><img src="screenshots/v10-live/en-work-1440.png" alt="Our Work 修改后" loading="lazy"></figure>
+    </div>
+    
+  </section>
+  <section class="pair">
+    <h2>Global Network</h2>
+    <p class="note">等高地图与国家详情（805×430 与 473×430，同一行 stretch），下方全宽国家目录 4 列，每页 12 国。</p>
+    <div class="grid">
+      <figure><figcaption>修改前（V9 线上）</figcaption><img src="screenshots/v10-before/network.png" alt="Global Network 修改前" loading="lazy"></figure>
+      <figure><figcaption>修改后（V10 线上）</figcaption><img src="screenshots/v10-live/en-network-1440.png" alt="Global Network 修改后" loading="lazy"></figure>
+    </div>
+    
+  </section>
+  <section class="pair">
+    <h2>Country Teams</h2>
+    <p class="note">108 条历史演示姓名全部下线，36 国显示“本地联系”卡；无头像，搜索/分页/country=ISO2 深链保留。</p>
+    <div class="grid">
+      <figure><figcaption>修改前（V9 线上）</figcaption><img src="screenshots/v10-before/teams.png" alt="Country Teams 修改前" loading="lazy"></figure>
+      <figure><figcaption>修改后（V10 线上）</figcaption><img src="screenshots/v10-live/en-teams-1440.png" alt="Country Teams 修改后" loading="lazy"></figure>
+    </div>
+    
+  </section>
+  <section class="pair">
+    <h2>Youth & AI</h2>
+    <p class="note">按 V10 文案去重，移除重复平台列表区块，保留 AI 框架、领域与实践案例。</p>
+    <div class="grid">
+      <figure><figcaption>修改前（V9 线上）</figcaption><img src="screenshots/v10-before/ai.png" alt="Youth & AI 修改前" loading="lazy"></figure>
+      <figure><figcaption>修改后（V10 线上）</figcaption><img src="screenshots/v10-live/en-ai-1440.png" alt="Youth & AI 修改后" loading="lazy"></figure>
+    </div>
+    
+  </section>
+  <section class="pair">
+    <h2>Partnerships</h2>
+    <p class="note">合作类型与路径按 V10 文案精修，未通过发布期核验的站外引用不再渲染为死链。</p>
+    <div class="grid">
+      <figure><figcaption>修改前（V9 线上）</figcaption><img src="screenshots/v10-before/partners.png" alt="Partnerships 修改前" loading="lazy"></figure>
+      <figure><figcaption>修改后（V10 线上）</figcaption><img src="screenshots/v10-live/en-partners-1440.png" alt="Partnerships 修改后" loading="lazy"></figure>
+    </div>
+    
+  </section>
+  <section class="pair">
+    <h2>Contact</h2>
+    <p class="note">topic / country / area 参数分流到 partner@ 与 contact@，主题自动带国家与领域，草稿可复制且不实际发送邮件。</p>
+    <div class="grid">
+      <figure><figcaption>修改前（V9 线上）</figcaption><img src="screenshots/v10-before/contact.png" alt="Contact 修改前" loading="lazy"></figure>
+      <figure><figcaption>修改后（V10 线上）</figcaption><img src="screenshots/v10-live/en-contact-1440.png" alt="Contact 修改后" loading="lazy"></figure>
+    </div>
+    
+  </section>
+  <section class="pair">
+    <h2>Mobile Home</h2>
+    <p class="note">390px 下移动布局单列，无横向溢出。</p>
+    <div class="grid">
+      <figure><figcaption>修改前（V9 线上）</figcaption><img src="screenshots/v10-before/home.png" alt="Mobile Home 修改前" loading="lazy"></figure>
+      <figure><figcaption>修改后（V10 线上）</figcaption><img src="screenshots/v10-live/mobile-home-390.png" alt="Mobile Home 修改后" loading="lazy"></figure>
+    </div>
+    
+  </section>
+  <section class="pair">
+    <h2>Mobile Network</h2>
+    <p class="note">移动端地图与详情堆叠，国家目录单列。</p>
+    <div class="grid">
+      <figure><figcaption>修改前（V9 线上）</figcaption><img src="screenshots/v10-before/network.png" alt="Mobile Network 修改前" loading="lazy"></figure>
+      <figure><figcaption>修改后（V10 线上）</figcaption><img src="screenshots/v10-live/mobile-network-390.png" alt="Mobile Network 修改后" loading="lazy"></figure>
+    </div>
+    
+  </section></main>
+<footer>截图分别为 1440×1000 桌面全页与 390×844 移动全页；未做任何图片修饰。</footer>
+</body>
+</html>
