@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>SYC 海外官网 V12 · 修改前后对比</title>
+<style>
+  :root{--ink:#0f172a;--muted:#5b6678;--line:#e2e8f0;--bg:#f6f8fb;--teal:#0f766e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{padding:34px 40px 18px;background:#fff;border-bottom:1px solid var(--line)}
+  h1{margin:0 0 8px;font-size:22px;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:13px;line-height:1.7}
+  h2{margin:38px 40px 6px;font-size:16px}
+  .note{margin:0 40px 14px;color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 40px 10px}
+  .grid img{width:100%;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .cap{font-size:12px;color:var(--muted);margin:6px 0 0;text-align:center}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 40px 20px}
+  .pane{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .pane .hd{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .pane .hd b{color:var(--ink);font-weight:600}
+  .scroller{height:640px;overflow:auto}
+  .scroller img{width:100%;display:block}
+  .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 40px 30px}
+  .mods figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .mods img{width:100%;display:block}
+  .mods figcaption{padding:9px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+  footer{margin:30px 40px 50px;color:var(--muted);font-size:12px;line-height:1.8;border-top:1px solid var(--line);padding-top:14px}
+  code{background:#eef2f7;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>SYC 海外官网 V12 · 视觉增强与多语言优化对比</h1>
+  <div class="sub">
+    线上地址 <b>https://www.singaporeyouth.com</b>　新增语言 <code>/fr/</code> <code>/de/</code> <code>/ru/</code>　
+    对比口径：1440 宽、同滚动加载策略、全页长图　提交 <code>4777b25</code>
+  </div>
+</header>
+
+<h2>一、五语言首页（改版后线上）</h2>
+<p class="note">EN / 中文 / Français / Deutsch / Русский 同一布局、同一模块顺序，仅文案与排版语言不同。</p>
+<div class="grid">
+  <div><a href="screenshots/v12-live/home-en.png" target="_blank"><img src="screenshots/v12-live/home-en.png" alt="EN home"></a><p class="cap">EN · 5629px</p></div>
+  <div><a href="screenshots/v12-live/home-zh.png" target="_blank"><img src="screenshots/v12-live/home-zh.png" alt="ZH home"></a><p class="cap">中文 · 5501px</p></div>
+  <div><a href="screenshots/v12-live/home-fr.png" target="_blank"><img src="screenshots/v12-live/home-fr.png" alt="FR home"></a><p class="cap">Français · 5661px</p></div>
+  <div><a href="screenshots/v12-live/home-de.png" target="_blank"><img src="screenshots/v12-live/home-de.png" alt="DE home"></a><p class="cap">Deutsch · 5661px</p></div>
+  <div><a href="screenshots/v12-live/home-ru.png" target="_blank"><img src="screenshots/v12-live/home-ru.png" alt="RU home"></a><p class="cap">Русский · 5661px</p></div>
+</div>
+
+<h2>二、About 页 改版前 / 改版后</h2>
+<p class="note">左：线上 V11 版本（4209px）　右：V12（4301px）。新增主图裁切、四步关系图连接线、时间轴节点与卡片化排版。</p>
+<div class="pair">
+  <div class="pane"><div class="hd"><b>改版前</b><span>2026-12-06 抓取</span></div><div class="scroller"><img src="screenshots/v12-before/about.png" alt="about before"></div></div>
+  <div class="pane"><div class="hd"><b>改版后</b><span>V12 线上</span></div><div class="scroller"><img src="screenshots/v12-live/about.png" alt="about after"></div></div>
+</div>
+
+<h2>三、Global Network 页 改版前 / 改版后</h2>
+<p class="note">左：V11（1857px）　右：V12（1870px）。地图 + 国家详情 + 分页目录三段结构保留，目录卡视觉统一、详情卡描边与阴影收敛。</p>
+<div class="pair">
+  <div class="pane"><div class="hd"><b>改版前</b><span>2026-12-06 抓取</span></div><div class="scroller"><img src="screenshots/v12-before/network.png" alt="network before"></div></div>
+  <div class="pane"><div class="hd"><b>改版后</b><span>V12 线上</span></div><div class="scroller"><img src="screenshots/v12-live/network.png" alt="network after"></div></div>
+</div>
+
+<h2>四、Our Work 页 改版前 / 改版后</h2>
+<p class="note">左：V11（4296px）　右：V12（4415px）。案例统一为图片卡 + 地点/类型标签，筛选 chip 与卡片留白重排，减少纯文字列表。</p>
+<div class="pair">
+  <div class="pane"><div class="hd"><b>改版前</b><span>2026-12-06 抓取</span></div><div class="scroller"><img src="screenshots/v12-before/work.png" alt="work before"></div></div>
+  <div class="pane"><div class="hd"><b>改版后</b><span>V12 线上</span></div><div class="scroller"><img src="screenshots/v12-live/work.png" alt="work after"></div></div>
+</div>
+
+<h2>五、法语内页（路由与同构验证）</h2>
+<p class="note"><code>/fr/about/</code> 4220px · <code>/fr/network/</code> 1870px · <code>/fr/impact/</code> 4387px，与英文页同布局、同模块顺序。</p>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)">
+  <div><a href="screenshots/v12-live/fr-about.png" target="_blank"><img src="screenshots/v12-live/fr-about.png" alt="fr about"></a><p class="cap">/fr/about/</p></div>
+  <div><a href="screenshots/v12-live/fr-network.png" target="_blank"><img src="screenshots/v12-live/fr-network.png" alt="fr network"></a><p class="cap">/fr/network/</p></div>
+  <div><a href="screenshots/v12-live/fr-work.png" target="_blank"><img src="screenshots/v12-live/fr-work.png" alt="fr work"></a><p class="cap">/fr/impact/</p></div>
+</div>
+
+<h2>六、新增 / 强化的设计化模块</h2>
+<p class="note">元素级截图，直接从线上页面截取，用于核对模块本身的视觉实现。</p>
+<div class="mods">
+  <figure><img src="screenshots/v12-modules/01-logo-trust-strip.png" alt="logo strip"><figcaption>Logo trust strip · 首页（4 张卡片，hover 描边）</figcaption></figure>
+  <figure><img src="screenshots/v12-modules/02-participation-cards.png" alt="pathways"><figcaption>参与路径 · 三列大图卡（编号 / 图标 / CTA）</figcaption></figure>
+  <figure><img src="screenshots/v12-modules/03-action-case-cards.png" alt="action cases"><figcaption>SYC in Action · 案例大图卡</figcaption></figure>
+  <figure><img src="screenshots/v12-modules/05-how-we-work-flow.png" alt="flow"><figcaption>How We Work · 四步关系图（连接线 + 箭头）</figcaption></figure>
+  <figure><img src="screenshots/v12-modules/06-about-timeline.png" alt="timeline"><figcaption>Our Journey · 时间轴（中轴 + 节点）</figcaption></figure>
+  <figure><img src="screenshots/v12-modules/07-ai-topic-cards.png" alt="ai cards"><figcaption>Youth & AI · 六大方向卡片（标题 + 关键词 + 说明）</figcaption></figure>
+  <figure><img src="screenshots/v12-modules/08-partnerships-logos.png" alt="partners logos"><figcaption>Partnerships · 机构 Logo 条带</figcaption></figure>
+  <figure><img src="screenshots/v12-modules/09-contact-faq.png" alt="faq"><figcaption>Contact · FAQ 手风琴（默认闭合）</figcaption></figure>
+  <figure><img src="screenshots/v12-modules/10-network-explorer.png" alt="network explorer"><figcaption>Global Network · 地图 + 详情 + 分页目录</figcaption></figure>
+  <figure><img src="screenshots/v12-modules/11-work-case-cards.png" alt="work cases"><figcaption>Our Work · 图片案例卡 + 标签</figcaption></figure>
+  <figure><img src="screenshots/v12-modules/04-teams-preview.png" alt="teams preview"><figcaption>Country Teams 预览 · 6 国卡</figcaption></figure>
+</div>
+
+<footer>
+  说明：<br>
+  1. 截图目录 <code>screenshots/</code> 已在 <code>.gitignore</code> 中，仅作为本地验收证据，不进入仓库与线上构建。<br>
+  2. 改版前截图取的是 V12 发布前线上仍运行的 V11 版本，与改版后同宽、同滚动策略，可直接逐屏对照。<br>
+  3. 法语 / 德语 / 俄语正文严格来自交付包 06/07，未覆盖到的二级标题回退英文，详见 <code>V12_验收报告.md</code> 的「待补素材与已知边界」。<br>
+  4. 本次未改品牌方向与整体基调，改动集中在文字密度降低、视觉模块增强与语言层扩展。
+</footer>
+</body>
+</html>
