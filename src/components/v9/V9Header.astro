@@ -45,14 +45,25 @@ const langOptions = [
 
 const menuLabel = shared.ui?.menu || 'Menu';
 
+/* V13: brand lockup — the emblem keeps its true square aspect ratio and the
+   wordmark splits into a small kicker line + the main name, so the header reads
+   as an institutional masthead instead of a small logo next to 12px text. */
+const brandFull: string = shared.brand.name;
+const brandParts = brandFull.trim().split(/\s+/);
+const brandKicker = brandParts.length > 1 ? brandParts[0] : '';
+const brandMain = brandParts.length > 1 ? brandParts.slice(1).join(' ') : brandFull;
+
 const bare = path.replace(/^\/(zh|fr|de|ru|ja|ko)(?=\/|$)/, '') || '/';
 ---
 
 <header class="header">
   <div class="navwrap">
-    <a class="brand" href={v9Href(lang, '/')} aria-label={shared.brand.name}>
-      <img class="brand-logo" src="/assets/syc-logo.png" alt={shared.brand.name} width="132" height="40" />
-      <div class="brandname">{shared.brand.name}</div>
+    <a class="brand" href={v9Href(lang, '/')} aria-label={brandFull}>
+      <img class="brand-logo" src="/assets/syc-logo.png" alt={brandFull} width="42" height="38" />
+      <span class="brandname">
+        {brandKicker ? <span class="brandname-top">{brandKicker}</span> : null}
+        <span class="brandname-main">{brandMain}</span>
+      </span>
     </a>
     <button
       class="menutoggle"
