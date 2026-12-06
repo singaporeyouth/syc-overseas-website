@@ -22,7 +22,15 @@ const KEEP = [
   'Europe Forum', 'AI', 'EN', 'ZH', 'FR', 'DE', 'RU', 'English', '中文', 'Français', 'Deutsch', 'Русский',
   'SINGAPORE', 'Global Youth Summit', 'Youth X', 'United Nations', 'UN', 'SDG', 'ESG', 'FAQ', 'Email',
   'contact@singaporeyouth.com', 'partnerships@singaporeyouth.com', '© Singapore Youth Community.',
+  // Words spelled the same in the target language, and entity names kept in
+  // Latin script on purpose: correct output, not English fallback.
+  'Menu', 'Contribution', 'Organisation', 'Message', 'Zhejiang Zhongshu Engine',
+  'Kenya', 'Canada', 'Nigeria', 'Ghana', 'India', 'Indonesia', 'Malaysia',
 ];
+
+// Country chips render as "KEKenya3" (ISO code + local name + member count);
+// the concatenation defeats both the word lists above, so skip that shape.
+const isChipArtifact = (line) => /^[A-Z]{2}\p{Lu}.*\d$/u.test(line);
 
 // Country and role names that are spelled identically in several languages
 // (Canada, Menu, Japan ...) are correct translations, not fallbacks.
@@ -105,6 +113,7 @@ for (const [lang] of LANGS.filter(([l]) => l !== 'en')) {
     if (!en || !tr || !tr.lines) continue;
     const enSet = new Set(en.lines);
     for (const line of tr.lines) {
+      if (isChipArtifact(line)) continue;
       total += 1;
       const kept = KEEP.some((k) => line === k || line.includes(k)) || labelVocab.has(line);
       if (enSet.has(line) && !kept) {
@@ -118,9 +127,9 @@ for (const [lang] of LANGS.filter(([l]) => l !== 'en')) {
 
 // mobile pass on the deployed build
 const mobile = [];
-for (const [lang] of LANGS) {
+for (const [lang, prefix] of LANGS) {
   for (const page of ['', 'network/', 'ai/']) {
-    const url = `${ORIGIN}/${lang}${page}`.replace(/([^:])\/{2,}/g, '$1/');
+    const url = ORIGIN + `${prefix}/${page}`.replace(/\/+/g, '/');
     const tab = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     try {
       await tab.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
