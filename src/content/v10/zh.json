@@ -339,14 +339,6 @@
           "dataSource": "metrics"
         },
         {
-          "id": "home-logos",
-          "kind": "logo-strip",
-          "eyebrow": "生态体系",
-          "title": "连接更广阔的青年生态。",
-          "lead": "与 SYC 相连的平台与项目。",
-          "dataSource": "platforms"
-        },
-        {
           "id": "participation-pathways",
           "kind": "pathways",
           "eyebrow": "参与方式",
@@ -406,7 +398,7 @@
         },
         {
           "id": "home-teams",
-          "kind": "teams-preview",
+          "kind": "teams-band",
           "eyebrow": "03 / 团队成员",
           "title": "各国团队，已经就位。",
           "lead": "先认识网络背后的成员。",
@@ -453,6 +445,12 @@
             "href": "/ai/",
             "style": "light"
           }
+        },
+        {
+          "id": "home-logos",
+          "kind": "ecosystem-strip",
+          "eyebrow": "生态体系",
+          "dataSource": "platforms"
         },
         {
           "id": "closing",
@@ -508,7 +506,7 @@
         },
         {
           "id": "about-mission",
-          "kind": "cards",
+          "kind": "duo",
           "eyebrow": "使命与愿景",
           "title": "让机会跨越边界。",
           "lead": "",
@@ -527,7 +525,7 @@
         },
         {
           "id": "about-values",
-          "kind": "cards",
+          "kind": "principles-bar",
           "eyebrow": "我们的价值理念",
           "title": "三项理念指引我们的行动。",
           "lead": "",
@@ -580,7 +578,7 @@
         },
         {
           "id": "about-ai-native",
-          "kind": "cards",
+          "kind": "notes-row",
           "eyebrow": "我们的方式",
           "title": "SYC 的 AI 原生理念。",
           "lead": "AI 服务于组织使命，而青年及其建立的合作关系始终是核心。",
@@ -760,7 +758,20 @@
             "href": "/ai/#ai-areas",
             "style": "light"
           },
-          "dataSource": "aiAreas"
+          "dataSource": "aiAreas",
+          "labels": [
+            "能力接入",
+            "学习",
+            "研究",
+            "创业",
+            "交流",
+            "社区"
+          ],
+          "ringCenter": [
+            "青年",
+            "始终为核心"
+          ],
+          "ariaLabel": "以青年为中心的六大 AI 方向"
         },
         {
           "id": "ai-visual",
@@ -772,7 +783,7 @@
         },
         {
           "id": "ai-areas",
-          "kind": "ai-areas",
+          "kind": "ai-lab",
           "eyebrow": "SYC AI Lab",
           "title": "六大方向，一个共同愿景。",
           "lead": "以下是组织重点探索与合作方向，具体活动将在具备实施条件时另行公布。",
@@ -867,15 +878,9 @@
                 "style": "text"
               }
             }
-          ]
-        },
-        {
-          "id": "ai-pathway",
-          "kind": "flow",
-          "eyebrow": "从潜力到行动",
-          "title": "连接资源、人才与真实需求。",
-          "lead": "",
-          "items": [
+          ],
+          "centre": "全球青年协作",
+          "steps": [
             {
               "id": "resources",
               "title": "资源与能力",
@@ -901,11 +906,12 @@
               "title": "地方行动",
               "body": "从真实应用和社区需求中积累经验。"
             }
-          ]
+          ],
+          "stepsEyebrow": "从潜力到行动"
         },
         {
           "id": "ai-responsible",
-          "kind": "cards",
+          "kind": "principles-bar",
           "eyebrow": "负责任与包容的 AI",
           "title": "始终以人为中心。",
           "lead": "我们的协作原则将人的自主性与负责任参与置于首位。",

@@ -30,3 +30,13 @@ v10_shots_before.mjs
 v10_shots_after.mjs
 temp_*.mjs
 temp_qa.json
+
+# V12.1 scratch: local audit scripts and machine-readable QA dumps
+temp/
+temp_*.json
+m_*.mjs
+v1*_qa*.mjs
+v1*_shots*.mjs
+V12.1_未命中翻译清单.json
+temp_urls.txt
+*.qalog

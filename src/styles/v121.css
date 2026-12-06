@@ -1,0 +1,554 @@
+/* ==========================================================================
+   V12.1 — 国际化收尾与品牌精修
+   Additive layer only. It does not touch the approved V9–V12 brand: the deep
+   navy headings, warm paper background, 1200–1280px container, map and country
+   directory are all inherited. What changes here is density: repeated text cards
+   collapse into bands, rows and one expandable detail panel, so a page reads in
+   less vertical space while carrying the same information.
+   ========================================================================== */
+
+:root {
+  --v121-line: rgba(16, 46, 71, 0.14);
+  --v121-line-soft: rgba(16, 46, 71, 0.08);
+  --v121-muted: #55697a;
+  --v121-radius: 14px;
+  --v121-tap: 44px;
+}
+
+/* ---------------------------------------------------------------- eco strip
+   Six platform links in one row, no logo cards. */
+.v121-eco {
+  padding: 26px 0;
+  background: var(--white, #fff);
+  border-top: 1px solid var(--v121-line-soft);
+  border-bottom: 1px solid var(--v121-line-soft);
+}
+.v121-eco-inner {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  gap: 18px 34px;
+  align-items: center;
+}
+.v121-eco-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 6px 0 0;
+  color: var(--ink, #102e47);
+}
+.v121-eco-label .smallnote {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--v121-muted);
+  max-width: 300px;
+}
+.v121-eco-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.v121-eco-list li > a,
+.v121-eco-list li > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  min-height: var(--v121-tap);
+  padding: 10px 15px;
+  border: 1px solid var(--v121-line);
+  border-radius: 999px;
+  color: var(--ink, #102e47);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.v121-eco-list li > a:hover {
+  border-color: var(--teal, #226e70);
+  background: rgba(34, 110, 112, 0.05);
+}
+.v121-eco-list strong {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.v121-eco-list small {
+  font-size: 11px;
+  color: var(--v121-muted);
+}
+
+/* --------------------------------------------------------------- teams band
+   Six countries as hairline rows instead of six member cards. */
+.v121-band {
+  padding-top: clamp(34px, 4.4vw, 58px);
+  padding-bottom: clamp(34px, 4.4vw, 58px);
+}
+.v121-band-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 28px;
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--v121-line);
+}
+.v121-band-row > li {
+  border-bottom: 1px solid var(--v121-line-soft);
+}
+.v121-band-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 0;
+  color: var(--ink, #102e47);
+}
+.v121-band-item:hover .v121-band-name {
+  color: var(--teal, #226e70);
+}
+.v121-band-iso {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--v121-muted);
+  min-width: 24px;
+}
+.v121-band-name {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+.v121-band-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--v121-muted);
+  border: 1px solid var(--v121-line);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.v121-band-note {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  color: var(--v121-muted);
+  max-width: 70ch;
+}
+
+/* ------------------------------------------------------------------ AI lab
+   One diagram (centre + six nodes) on the left, one detail panel on the
+   right. Exactly one panel is visible at a time. */
+.v121-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+  margin-top: 22px;
+}
+.v121-lab-diagram {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--v121-line);
+  border-radius: var(--v121-radius);
+}
+.v121-lab-centre {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 74px;
+  padding: 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #102f4b, #1d5670);
+  color: #fff;
+}
+.v121-lab-centre strong {
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+.v121-lab-node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  min-height: var(--v121-tap);
+  padding: 11px 12px;
+  border: 1px solid var(--v121-line);
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+  color: var(--ink, #102e47);
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.v121-lab-node:hover {
+  border-color: var(--teal, #226e70);
+}
+.v121-lab-node[aria-selected='true'] {
+  background: #102f4b;
+  border-color: #102f4b;
+  color: #fff;
+}
+.v121-lab-no {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--v121-muted);
+}
+.v121-lab-node[aria-selected='true'] .v121-lab-no {
+  color: rgba(255, 255, 255, 0.65);
+}
+.v121-lab-name {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.v121-lab-detail {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--v121-line);
+  border-radius: var(--v121-radius);
+  padding: clamp(18px, 2.4vw, 26px);
+  min-height: 340px;
+}
+.v121-lab-panel h3 {
+  margin: 6px 0 10px;
+  font-size: clamp(18px, 2.1vw, 22px);
+  line-height: 1.25;
+}
+.v121-lab-panel p {
+  margin: 0 0 12px;
+  color: var(--v121-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.v121-lab-panel .tags {
+  margin: 0 0 16px;
+}
+.v121-lab-panel .textlink,
+.v121-lab-panel .btn {
+  margin-top: 4px;
+}
+.v121-lab-dots {
+  display: none;
+}
+.v121-lab-panel[hidden] {
+  display: none;
+}
+/* the pathway row: five steps, one hairline, no separate cards */
+.v121-lab-steps {
+  margin-top: clamp(22px, 3vw, 34px);
+  border-top: 2px solid var(--ink, #102e47);
+  padding-top: 16px;
+}
+.v121-lab-steps ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.v121-lab-steps li {
+  padding-right: 14px;
+  border-right: 1px solid var(--v121-line-soft);
+}
+.v121-lab-steps li:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+.v121-lab-stepno {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--v121-muted);
+  margin-bottom: 4px;
+}
+.v121-lab-steps strong {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.v121-lab-steps p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--v121-muted);
+}
+
+/* -------------------------------------------------------- principles / notes
+   Plain hairline bars. No card background, no shadow. */
+.v121-principles {
+  padding-top: clamp(34px, 4.4vw, 58px);
+  padding-bottom: clamp(34px, 4.4vw, 58px);
+}
+.v121-principles.white {
+  background: #fff;
+}
+.v121-principles-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  border-top: 2px solid var(--ink, #102e47);
+}
+.v121-principles-row li {
+  padding: 16px 24px 6px 0;
+  border-right: 1px solid var(--v121-line-soft);
+}
+.v121-principles-row li:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+.v121-principles-row li + li {
+  padding-left: 24px;
+}
+.v121-principles-no {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--v121-muted);
+  margin-bottom: 6px;
+}
+.v121-principles-row h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.v121-principles-row p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--v121-muted);
+}
+
+/* -------------------------------------------------------------------- duo
+   Mission / Vision side by side, one rule between them. */
+.v121-duo {
+  padding-top: clamp(30px, 3.8vw, 50px);
+  padding-bottom: clamp(30px, 3.8vw, 50px);
+}
+.v121-duo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px);
+  margin-top: 18px;
+}
+.v121-duo-grid article {
+  padding-left: 20px;
+  border-left: 2px solid var(--v121-line);
+}
+.v121-duo-grid h3 {
+  margin: 6px 0 8px;
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.3;
+}
+.v121-duo-grid p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--v121-muted);
+}
+
+/* --------------------------------------------------------------- notes row
+   Three short definitions, small type, no decoration. */
+.v121-notes {
+  padding-top: clamp(26px, 3.4vw, 44px);
+  padding-bottom: clamp(26px, 3.4vw, 44px);
+}
+.v121-notes-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 32px);
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--v121-line-soft);
+}
+.v121-notes-row h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.v121-notes-row p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--v121-muted);
+}
+
+/* --------------------------------------------------------------- responsive */
+@media (max-width: 1024px) {
+  .v121-lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v121-lab-detail {
+    min-height: 0;
+  }
+  .v121-lab-steps ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+  .v121-lab-steps li:nth-child(3n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .v121-eco-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .v121-eco-label .smallnote {
+    max-width: none;
+  }
+  .v121-band-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+  .v121-principles-row,
+  .v121-notes-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v121-principles-row li {
+    padding: 14px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--v121-line-soft);
+  }
+  .v121-principles-row li + li {
+    padding-left: 0;
+  }
+  .v121-principles-row li:last-child {
+    border-bottom: 0;
+  }
+  .v121-duo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v121-notes-row li + li {
+    padding-top: 12px;
+    border-top: 1px solid var(--v121-line-soft);
+  }
+}
+
+@media (max-width: 700px) {
+  /* diagram becomes a compact 2-column node grid with the centre on top */
+  .v121-lab-diagram {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px;
+    gap: 7px;
+  }
+  .v121-lab-centre {
+    grid-row: 1;
+    min-height: 62px;
+    padding: 12px;
+  }
+  .v121-lab-node {
+    padding: 9px 10px;
+  }
+  .v121-lab-name {
+    font-size: 12.5px;
+  }
+  /* the detail panel becomes a swipe-free carousel driven by dots */
+  .v121-lab-detail {
+    padding: 16px;
+  }
+  .v121-lab-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .v121-lab-dots button {
+    width: 26px;
+    height: 3px;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: var(--v121-line);
+  }
+  .v121-lab-dots button.is-active {
+    background: var(--ink, #102e47);
+  }
+  .v121-lab-steps ol {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .v121-lab-steps li {
+    border-right: 0;
+    border-bottom: 1px solid var(--v121-line-soft);
+    padding: 10px 0;
+  }
+  .v121-lab-steps li:last-child {
+    border-bottom: 0;
+  }
+  .v121-band-row {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 14px;
+  }
+  .v121-band-item {
+    min-height: 50px;
+  }
+  .v121-eco-list {
+    gap: 6px;
+  }
+  .v121-eco-list li > a,
+  .v121-eco-list li > span {
+    padding: 9px 12px;
+  }
+  .v121-eco-list strong {
+    font-size: 12.5px;
+  }
+}
+
+/* Reduced motion: nothing here animates, but keep the promise explicit. */
+@media (prefers-reduced-motion: reduce) {
+  .v121-lab-node,
+  .v121-eco-list li > a,
+  .v121-band-name {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   V12.1 mobile density
+   The 390/360 layouts were spending too much vertical space on air rather than
+   content: tall card padding, wide gaps between stacked blocks and generous
+   figure captions. Everything below only tightens spacing on small screens; no
+   copy is removed and no image is cropped.
+--------------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  .v10-path { padding: 20px 18px; min-height: 0; }
+  .v10-path-top { padding-bottom: 12px; margin-bottom: 14px; }
+  .v10-pathways { border-width: 1px; }
+  .flow { gap: 10px; }
+  .flow-item { padding: 12px 8px 10px 0; }
+  .v11-figure figcaption { margin-top: 8px; font-size: 12px; line-height: 1.45; }
+  .v121-band { padding-block: 26px; }
+  .v121-eco { padding-block: 22px; }
+  .v121-duo, .v121-notes { gap: 18px; }
+  .v121-principles { gap: 14px; }
+}
+
+/* Small phones: a two-up action grid leaves ~160px columns, which Russian and
+   German compound words cannot wrap inside. Stack the cards and allow soft
+   hyphenation instead of shrinking the type. */
+@media (max-width: 560px) {
+  .v11-action-grid { grid-template-columns: 1fr; }
+  .v11-action-card h3,
+  .v11-action-card p,
+  .v10-path h3,
+  .v10-path p {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+}

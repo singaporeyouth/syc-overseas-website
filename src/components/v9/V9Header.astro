@@ -43,6 +43,8 @@ const langOptions = [
   { code: 'ru', label: 'Русский', path: '/ru' },
 ];
 
+const menuLabel = shared.ui?.menu || 'Menu';
+
 const bare = path.replace(/^\/(zh|fr|de|ru|ja|ko)(?=\/|$)/, '') || '/';
 ---
 
@@ -58,9 +60,9 @@ const bare = path.replace(/^\/(zh|fr|de|ru|ja|ko)(?=\/|$)/, '') || '/';
       type="button"
       aria-expanded="false"
       aria-controls="primarynav"
-      aria-label="Menu"
+      aria-label={menuLabel}
     >
-      Menu
+      {menuLabel}
     </button>
     <nav id="primarynav" aria-label={shared.brand.name}>
       {navLinks.map((link: any) =>

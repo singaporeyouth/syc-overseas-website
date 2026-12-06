@@ -66,6 +66,18 @@ const ui = (key: string) => v9Ui(content, key);
 const href = (url?: string | null) => v9Href(lang, url);
 const esc = (value: unknown) => String(value ?? '');
 
+/**
+ * V12.1 responsive photography.
+ * Each photograph ships at 800w / 1200w / 1600w so phones never download the
+ * 1600w original. imgSet builds the src set so phones never fetch the largest
+ * file; intrinsic sizing stays with the stylesheet so cards keep their ratio.
+ */
+const imgSet = (file: string) => {
+  const base = String(file).replace(/\.jpe?g$/i, '');
+  return `/assets/v11/${base}-800.jpg 800w, /assets/v11/${base}-1200.jpg 1200w, /assets/v11/${file} 1600w`;
+};
+const IMG_SIZES = '(max-width: 700px) 92vw, (max-width: 1100px) 48vw, 620px';
+
 function ctaLink(cta: V9Any, styleOverride?: string) {
   const style = styleOverride || cta.style || 'primary';
   const dead = !sourceIsLive(cta.href);
@@ -79,7 +91,11 @@ function ctaLink(cta: V9Any, styleOverride?: string) {
 }
 
 const sectionClass = (section: V9Any, index: number, extra = '') =>
-  ['section', extra, section.kind === 'cards' || section.kind === 'ai-areas' ? (index % 2 ? 'white' : '') : '']
+  [
+    'section',
+    extra,
+    section.kind === 'cards' || section.kind === 'ai-areas' || section.kind === 'ai-lab' ? (index % 2 ? 'white' : '') : '',
+  ]
     .filter(Boolean)
     .join(' ');
 
@@ -550,6 +566,8 @@ const rosterCountries = homeCountries(8);
               <figure class="v11-figure">
                 <img
                   src={`/assets/v11/${section.image}`}
+                  srcset={imgSet(section.image)}
+                  sizes={IMG_SIZES}
                   alt={section.alt || ''}
                   loading="lazy"
                   decoding="async"
@@ -559,6 +577,95 @@ const rosterCountries = homeCountries(8);
             </div>
           </section>
         );
+
+      case 'ecosystem-strip': {
+        /* V12.1: the platform set renders as one compact row instead of six logo cards. */
+        const platforms: V9Any[] = dataFor(content, section) ?? [];
+        return (
+          <section class="v121-eco" id={section.id}>
+            <div class="wrap v121-eco-inner">
+              <div class="v121-eco-label">
+                {section.eyebrow ? <div class="eyebrow">{section.eyebrow}</div> : null}
+                {section.title ? <h2 class="v121-eco-title">{section.title}</h2> : null}
+                <p class="smallnote">{ui('logoStripNote')}</p>
+              </div>
+              <ul class="v121-eco-list">
+                {platforms.map((platform) => {
+                  const live = sourceIsLive(platform.url);
+                  return (
+                    <li>
+                      {live ? (
+                        <a
+                          href={href(platform.url)}
+                          target={isExternal(platform.url) ? '_blank' : undefined}
+                          rel={isExternal(platform.url) ? 'noopener noreferrer' : undefined}
+                        >
+                          <strong>{platform.title}</strong>
+                          {platform.tag ? <small>{platform.tag}</small> : null}
+                        </a>
+                      ) : (
+                        <span>
+                          <strong>{platform.title}</strong>
+                          {platform.tag ? <small>{platform.tag}</small> : null}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </section>
+        );
+      }
+
+      case 'teams-band': {
+        /* V12.1: six-country band, one row per three countries, no member cards. */
+        const limit = Number(section.limit ?? 6);
+        const band = homeCountries(limit);
+        return (
+          <section class={`section v121-band${index % 2 ? ' white' : ''}`} id={section.id}>
+            <div class="wrap">
+              <div class="section-top">
+                <div>
+                  {section.eyebrow ? <div class="eyebrow">{section.eyebrow}</div> : null}
+                  {section.title ? <h2>{section.title}</h2> : null}
+                </div>
+                {section.cta ? (
+                  <a
+                    href={ctaLink(section.cta).href}
+                    class={ctaLink(section.cta).cls}
+                    target={ctaLink(section.cta).external ? '_blank' : undefined}
+                    rel={ctaLink(section.cta).external ? 'noopener noreferrer' : undefined}
+                  >
+                    {ctaLink(section.cta).label} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
+              </div>
+              {section.lead ? <p class="lead">{section.lead}</p> : null}
+              <ul class="v121-band-row">
+                {band.map((country) => {
+                  const count = membersFor(country).length;
+                  return (
+                    <li>
+                      <a class="v121-band-item" href={href(`/people/?country=${country.iso2}`)}>
+                        <span class="v121-band-iso">{country.iso2}</span>
+                        <span class="v121-band-name">{countryName(country, lang)}</span>
+                        <span
+                          class="v121-band-count"
+                          aria-label={count ? interpolate(ui('memberCount'), { count }) : ui('profilesPending')}
+                        >
+                          {count || '—'}
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+              {previewRosterActive ? <p class="smallnote v121-band-note">{ui('previewNote')}</p> : null}
+            </div>
+          </section>
+        );
+      }
 
       case 'logo-strip': {
         const platforms: V9Any[] = dataFor(content, section) ?? [];
@@ -618,6 +725,8 @@ const rosterCountries = homeCountries(8);
                       <div class="v11-action-art">
                         <img
                           src={`/assets/v11/${item.image}`}
+                          srcset={imgSet(item.image)}
+                          sizes={IMG_SIZES}
                           alt={item.imageAlt || ''}
                           loading="lazy"
                           decoding="async"
@@ -667,6 +776,8 @@ const rosterCountries = homeCountries(8);
               <div class="v11-ai-art">
                 <img
                   src={`/assets/v11/${section.image}`}
+                  srcset={imgSet(section.image)}
+                  sizes={IMG_SIZES}
                   alt={section.imageAlt || ''}
                   loading="lazy"
                   decoding="async"
@@ -690,6 +801,8 @@ const rosterCountries = homeCountries(8);
                         <div class="v10-path-photo">
                           <img
                             src={`/assets/v11/${item.image}`}
+                            srcset={imgSet(item.image)}
+                            sizes={IMG_SIZES}
                             alt={item.title}
                             loading="lazy"
                             decoding="async"
@@ -734,6 +847,8 @@ const rosterCountries = homeCountries(8);
                     {item.image ? (
                       <img
                         src={`/assets/v11/${item.image}`}
+                        srcset={imgSet(item.image)}
+                        sizes={IMG_SIZES}
                         alt={item.title}
                         loading="lazy"
                         decoding="async"
@@ -808,9 +923,10 @@ const rosterCountries = homeCountries(8);
                   viewBox="0 0 520 420"
                   role="img"
                   aria-label={
-                    lang === 'zh'
+                    section.ariaLabel ||
+                    (lang === 'zh'
                       ? '以青年为中心的六大AI方向'
-                      : 'Youth at the centre of six AI priorities'
+                      : 'Youth at the centre of six AI priorities')
                   }
                 >
                   <circle cx="260" cy="210" r="173" fill="none" stroke="#a8c4bf" opacity=".32" stroke-dasharray="2 7" />
@@ -874,6 +990,93 @@ const rosterCountries = homeCountries(8);
           </section>
         );
 
+      case 'ai-lab': {
+        /* V12.1: six AI directions become one diagram + one expandable detail panel,
+         * followed by the five-step pathway as a single compact row. */
+        const steps: V9Any[] = section.steps ?? [];
+        return (
+          <section class={sectionClass(section, index)} id={section.id} data-ai-lab>
+            <div class="wrap">
+              {head}
+              <div class="v121-lab">
+                <div class="v121-lab-diagram">
+                  <div class="v121-lab-centre">
+                    <strong>{section.centre || section.title}</strong>
+                  </div>
+                  {items.map((item, n) => (
+                    <button
+                      class="v121-lab-node"
+                      type="button"
+                      data-ai-node={n}
+                      aria-selected={n === 0 ? 'true' : 'false'}
+                      aria-controls={`${section.id}-panel-${n}`}
+                    >
+                      <span class="v121-lab-no">{String(n + 1).padStart(2, '0')}</span>
+                      <span class="v121-lab-name">{item.title}</span>
+                    </button>
+                  ))}
+                </div>
+                <div class="v121-lab-detail">
+                  {items.map((item, n) => (
+                    <article
+                      class="v121-lab-panel"
+                      id={`${section.id}-panel-${n}`}
+                      data-ai-panel={n}
+                      hidden={n !== 0}
+                    >
+                      <div class="eyebrow">{String(n + 1).padStart(2, '0')}</div>
+                      <h3>{item.title}</h3>
+                      {item.body ? <p>{item.body}</p> : null}
+                      {item.topics?.length ? (
+                        <div class="tags">
+                          {item.topics.map((topic: string) => (
+                            <span class="tag">{topic}</span>
+                          ))}
+                        </div>
+                      ) : null}
+                      {item.cta ? (
+                        <a
+                          href={ctaLink(item.cta).href}
+                          class={ctaLink(item.cta).cls}
+                          target={ctaLink(item.cta).external ? '_blank' : undefined}
+                          rel={ctaLink(item.cta).external ? 'noopener noreferrer' : undefined}
+                        >
+                          {ctaLink(item.cta).label} <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : null}
+                    </article>
+                  ))}
+                  <div class="v121-lab-dots" role="presentation">
+                    {items.map((_item, n) => (
+                      <button
+                        type="button"
+                        class={n === 0 ? 'is-active' : undefined}
+                        data-ai-dot={n}
+                        aria-label={`${String(n + 1).padStart(2, '0')}`}
+                      ></button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              {steps.length ? (
+                <div class="v121-lab-steps">
+                  {section.stepsEyebrow ? <div class="eyebrow">{section.stepsEyebrow}</div> : null}
+                  <ol>
+                    {steps.map((step, n) => (
+                      <li>
+                        <span class="v121-lab-stepno">{String(n + 1).padStart(2, '0')}</span>
+                        <strong>{step.title}</strong>
+                        {step.body ? <p>{step.body}</p> : null}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ) : null}
+            </div>
+          </section>
+        );
+      }
+
       case 'cards':
       case 'ai-areas':
         return (
@@ -910,6 +1113,59 @@ const rosterCountries = homeCountries(8);
                   </article>
                 ))}
               </div>
+            </div>
+          </section>
+        );
+
+      case 'principles-bar':
+        return (
+          <section class={`v121-principles${index % 2 ? ' white' : ''}`} id={section.id}>
+            <div class="wrap">
+              {head}
+              <ul class="v121-principles-row">
+                {items.map((item, n) => (
+                  <li>
+                    <span class="v121-principles-no">{String(n + 1).padStart(2, '0')}</span>
+                    <h3>{item.title}</h3>
+                    {item.body ? <p>{item.body}</p> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        );
+
+      case 'duo':
+        return (
+          <section class="v121-duo" id={section.id}>
+            <div class="wrap">
+              {head}
+              <div class="v121-duo-grid">
+                {items.map((item) => (
+                  <article>
+                    {item.eyebrow ? <div class="eyebrow">{item.eyebrow}</div> : null}
+                    <h3>{item.title}</h3>
+                    {item.body ? <p>{item.body}</p> : null}
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'notes-row':
+        return (
+          <section class="v121-notes" id={section.id}>
+            <div class="wrap">
+              {head}
+              <ul class="v121-notes-row">
+                {items.map((item) => (
+                  <li>
+                    <h3>{item.title}</h3>
+                    {item.body ? <p>{item.body}</p> : null}
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         );
@@ -1006,6 +1262,8 @@ const rosterCountries = homeCountries(8);
                           {item.image ? (
                             <img
                               src={`/assets/v11/${item.image}`}
+                              srcset={imgSet(item.image)}
+                              sizes={IMG_SIZES}
                               alt={item.imageAlt || ''}
                               loading="lazy"
                               decoding="async"
@@ -1079,6 +1337,8 @@ const rosterCountries = homeCountries(8);
                           {item.image ? (
                             <img
                               src={`/assets/v11/${item.image}`}
+                              srcset={imgSet(item.image)}
+                              sizes={IMG_SIZES}
                               alt={item.imageAlt || ''}
                               loading="lazy"
                               decoding="async"
@@ -1136,6 +1396,8 @@ const rosterCountries = homeCountries(8);
                           {item.image ? (
                             <img
                               src={`/assets/v11/${item.image}`}
+                              srcset={imgSet(item.image)}
+                              sizes={IMG_SIZES}
                               alt={item.imageAlt || ''}
                               loading="lazy"
                               decoding="async"
@@ -1410,3 +1672,32 @@ const rosterCountries = homeCountries(8);
     }
   })
 }
+
+<script>
+  /* V12.1 AI lab: one diagram, one detail panel. Without JS the first panel stays
+     visible and the rest stay hidden, so the section still reads in full. */
+  document.querySelectorAll<HTMLElement>('[data-ai-lab]').forEach((lab) => {
+    const nodes = lab.querySelectorAll<HTMLButtonElement>('[data-ai-node]');
+    const dots = lab.querySelectorAll<HTMLButtonElement>('[data-ai-dot]');
+    const panels = lab.querySelectorAll<HTMLElement>('[data-ai-panel]');
+    const show = (index: number) => {
+      nodes.forEach((node, i) => node.setAttribute('aria-selected', i === index ? 'true' : 'false'));
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== index;
+      });
+    };
+    nodes.forEach((node, i) => node.addEventListener('click', () => show(i)));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+    nodes.forEach((node, i) => {
+      node.addEventListener('keydown', (event: KeyboardEvent) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const step = event.key === 'ArrowRight' ? 1 : -1;
+        const next = (i + step + nodes.length) % nodes.length;
+        show(next);
+        nodes[next].focus();
+      });
+    });
+  });
+</script>

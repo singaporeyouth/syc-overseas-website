@@ -1,0 +1,77 @@
+{
+ "Country Director": {
+  "fr": "Responsable pays",
+  "de": "Länderleitung",
+  "ru": "Руководитель страны"
+ },
+ "Country Representative": {
+  "fr": "Représentant pays",
+  "de": "Ländervertretung",
+  "ru": "Представитель страны"
+ },
+ "Country Coordinator": {
+  "fr": "Coordinateur pays",
+  "de": "Länderkoordination",
+  "ru": "Координатор страны"
+ },
+ "Partnerships Lead": {
+  "fr": "Responsable partenariats",
+  "de": "Leitung Partnerschaften",
+  "ru": "Руководитель партнёрств"
+ },
+ "Partnerships Coordinator": {
+  "fr": "Coordinateur partenariats",
+  "de": "Koordination Partnerschaften",
+  "ru": "Координатор партнёрств"
+ },
+ "Youth Engagement Lead": {
+  "fr": "Responsable engagement des jeunes",
+  "de": "Leitung Jugendbeteiligung",
+  "ru": "Руководитель вовлечения молодёжи"
+ },
+ "Youth Engagement Coordinator": {
+  "fr": "Coordinateur engagement des jeunes",
+  "de": "Koordination Jugendbeteiligung",
+  "ru": "Координатор вовлечения молодёжи"
+ },
+ "Youth Programmes Lead": {
+  "fr": "Responsable programmes jeunesse",
+  "de": "Leitung Jugendprogramme",
+  "ru": "Руководитель молодёжных программ"
+ },
+ "Programmes Coordinator": {
+  "fr": "Coordinateur de programmes",
+  "de": "Koordination Programme",
+  "ru": "Координатор программ"
+ },
+ "Community Lead": {
+  "fr": "Responsable communautaire",
+  "de": "Leitung Community",
+  "ru": "Руководитель сообщества"
+ },
+ "Community Coordinator": {
+  "fr": "Coordinateur communautaire",
+  "de": "Koordination Community",
+  "ru": "Координатор сообщества"
+ },
+ "Community Engagement Lead": {
+  "fr": "Responsable engagement communautaire",
+  "de": "Leitung Community-Engagement",
+  "ru": "Руководитель работы с сообществом"
+ },
+ "AI & Innovation Coordinator": {
+  "fr": "Coordinateur IA et innovation",
+  "de": "Koordination KI & Innovation",
+  "ru": "Координатор по ИИ и инновациям"
+ },
+ "International Cooperation Officer": {
+  "fr": "Chargé de coopération internationale",
+  "de": "Referent internationale Zusammenarbeit",
+  "ru": "Специалист по международному сотрудничеству"
+ },
+ "International Cooperation Lead": {
+  "fr": "Responsable coopération internationale",
+  "de": "Leitung internationale Zusammenarbeit",
+  "ru": "Руководитель международного сотрудничества"
+ }
+}

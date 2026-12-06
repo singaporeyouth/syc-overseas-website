@@ -339,14 +339,6 @@
           "dataSource": "metrics"
         },
         {
-          "id": "home-logos",
-          "kind": "logo-strip",
-          "eyebrow": "Ecosystem",
-          "title": "Part of a wider youth ecosystem.",
-          "lead": "Platforms and programmes connected to SYC.",
-          "dataSource": "platforms"
-        },
-        {
           "id": "participation-pathways",
           "kind": "pathways",
           "eyebrow": "WAYS TO GET INVOLVED",
@@ -406,7 +398,7 @@
         },
         {
           "id": "home-teams",
-          "kind": "teams-preview",
+          "kind": "teams-band",
           "eyebrow": "03 / Our people",
           "title": "Country teams, in place.",
           "lead": "A first look at the people behind the network.",
@@ -453,6 +445,12 @@
             "href": "/ai/",
             "style": "light"
           }
+        },
+        {
+          "id": "home-logos",
+          "kind": "ecosystem-strip",
+          "eyebrow": "Ecosystem",
+          "dataSource": "platforms"
         },
         {
           "id": "closing",
@@ -508,7 +506,7 @@
         },
         {
           "id": "about-mission",
-          "kind": "cards",
+          "kind": "duo",
           "eyebrow": "Our mission & vision",
           "title": "Opportunity should know no borders.",
           "lead": "",
@@ -527,7 +525,7 @@
         },
         {
           "id": "about-values",
-          "kind": "cards",
+          "kind": "principles-bar",
           "eyebrow": "What we stand for",
           "title": "Three ideas guide our work.",
           "lead": "",
@@ -580,7 +578,7 @@
         },
         {
           "id": "about-ai-native",
-          "kind": "cards",
+          "kind": "notes-row",
           "eyebrow": "Our approach",
           "title": "What AI-native means to SYC.",
           "lead": "AI supports our mission; the people and relationships behind that mission remain central.",
@@ -760,7 +758,20 @@
             "href": "/ai/#ai-areas",
             "style": "light"
           },
-          "dataSource": "aiAreas"
+          "dataSource": "aiAreas",
+          "labels": [
+            "Access",
+            "Learning",
+            "Research",
+            "Entrepreneurship",
+            "Exchange",
+            "Community"
+          ],
+          "ringCenter": [
+            "Youth",
+            "at the centre."
+          ],
+          "ariaLabel": "Youth at the centre of six AI priorities"
         },
         {
           "id": "ai-visual",
@@ -772,7 +783,7 @@
         },
         {
           "id": "ai-areas",
-          "kind": "ai-areas",
+          "kind": "ai-lab",
           "eyebrow": "SYC AI Lab",
           "title": "Six directions. One shared purpose.",
           "lead": "These are priority areas for collaboration and exploration. Individual activities are announced when they are available.",
@@ -867,15 +878,9 @@
                 "style": "text"
               }
             }
-          ]
-        },
-        {
-          "id": "ai-pathway",
-          "kind": "flow",
-          "eyebrow": "From potential to impact",
-          "title": "Connecting resources, talent and real needs.",
-          "lead": "",
-          "items": [
+          ],
+          "centre": "Global youth collaboration",
+          "steps": [
             {
               "id": "resources",
               "title": "Resources & access",
@@ -901,11 +906,12 @@
               "title": "Local impact",
               "body": "Learn from real applications and community needs."
             }
-          ]
+          ],
+          "stepsEyebrow": "From potential to impact"
         },
         {
           "id": "ai-responsible",
-          "kind": "cards",
+          "kind": "principles-bar",
           "eyebrow": "Responsible & inclusive AI",
           "title": "Technology with people at the centre.",
           "lead": "Our proposed collaboration principles put human agency and responsible participation first.",

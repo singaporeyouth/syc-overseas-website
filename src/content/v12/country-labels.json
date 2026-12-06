@@ -1,0 +1,254 @@
+{
+  "SG": {
+    "en": "Singapore",
+    "zh": "新加坡",
+    "fr": "Singapour",
+    "de": "Singapur",
+    "ru": "Сингапур"
+  },
+  "JP": {
+    "en": "Japan",
+    "zh": "日本",
+    "fr": "Japon",
+    "de": "Japan",
+    "ru": "Япония"
+  },
+  "CN": {
+    "en": "China",
+    "zh": "中国",
+    "fr": "Chine",
+    "de": "China",
+    "ru": "Китай"
+  },
+  "KR": {
+    "en": "South Korea",
+    "zh": "韩国",
+    "fr": "Corée du Sud",
+    "de": "Südkorea",
+    "ru": "Республика Корея"
+  },
+  "IN": {
+    "en": "India",
+    "zh": "印度",
+    "fr": "Inde",
+    "de": "Indien",
+    "ru": "Индия"
+  },
+  "ID": {
+    "en": "Indonesia",
+    "zh": "印度尼西亚",
+    "fr": "Indonésie",
+    "de": "Indonesien",
+    "ru": "Индонезия"
+  },
+  "MY": {
+    "en": "Malaysia",
+    "zh": "马来西亚",
+    "fr": "Malaisie",
+    "de": "Malaysia",
+    "ru": "Малайзия"
+  },
+  "TH": {
+    "en": "Thailand",
+    "zh": "泰国",
+    "fr": "Thaïlande",
+    "de": "Thailand",
+    "ru": "Таиланд"
+  },
+  "VN": {
+    "en": "Vietnam",
+    "zh": "越南",
+    "fr": "Viêt Nam",
+    "de": "Vietnam",
+    "ru": "Вьетнам"
+  },
+  "PH": {
+    "en": "Philippines",
+    "zh": "菲律宾",
+    "fr": "Philippines",
+    "de": "Philippinen",
+    "ru": "Филиппины"
+  },
+  "GB": {
+    "en": "United Kingdom",
+    "zh": "英国",
+    "fr": "Royaume-Uni",
+    "de": "Vereinigtes Königreich",
+    "ru": "Великобритания"
+  },
+  "DE": {
+    "en": "Germany",
+    "zh": "德国",
+    "fr": "Allemagne",
+    "de": "Deutschland",
+    "ru": "Германия"
+  },
+  "FR": {
+    "en": "France",
+    "zh": "法国",
+    "fr": "France",
+    "de": "Frankreich",
+    "ru": "Франция"
+  },
+  "IT": {
+    "en": "Italy",
+    "zh": "意大利",
+    "fr": "Italie",
+    "de": "Italien",
+    "ru": "Италия"
+  },
+  "ES": {
+    "en": "Spain",
+    "zh": "西班牙",
+    "fr": "Espagne",
+    "de": "Spanien",
+    "ru": "Испания"
+  },
+  "NL": {
+    "en": "Netherlands",
+    "zh": "荷兰",
+    "fr": "Pays-Bas",
+    "de": "Niederlande",
+    "ru": "Нидерланды"
+  },
+  "SE": {
+    "en": "Sweden",
+    "zh": "瑞典",
+    "fr": "Suède",
+    "de": "Schweden",
+    "ru": "Швеция"
+  },
+  "CH": {
+    "en": "Switzerland",
+    "zh": "瑞士",
+    "fr": "Suisse",
+    "de": "Schweiz",
+    "ru": "Швейцария"
+  },
+  "PL": {
+    "en": "Poland",
+    "zh": "波兰",
+    "fr": "Pologne",
+    "de": "Polen",
+    "ru": "Польша"
+  },
+  "US": {
+    "en": "United States",
+    "zh": "美国",
+    "fr": "États-Unis",
+    "de": "Vereinigte Staaten",
+    "ru": "Соединенные Штаты"
+  },
+  "CA": {
+    "en": "Canada",
+    "zh": "加拿大",
+    "fr": "Canada",
+    "de": "Kanada",
+    "ru": "Канада"
+  },
+  "BR": {
+    "en": "Brazil",
+    "zh": "巴西",
+    "fr": "Brésil",
+    "de": "Brasilien",
+    "ru": "Бразилия"
+  },
+  "MX": {
+    "en": "Mexico",
+    "zh": "墨西哥",
+    "fr": "Mexique",
+    "de": "Mexiko",
+    "ru": "Мексика"
+  },
+  "AR": {
+    "en": "Argentina",
+    "zh": "阿根廷",
+    "fr": "Argentine",
+    "de": "Argentinien",
+    "ru": "Аргентина"
+  },
+  "CL": {
+    "en": "Chile",
+    "zh": "智利",
+    "fr": "Chili",
+    "de": "Chile",
+    "ru": "Чили"
+  },
+  "CO": {
+    "en": "Colombia",
+    "zh": "哥伦比亚",
+    "fr": "Colombie",
+    "de": "Kolumbien",
+    "ru": "Колумбия"
+  },
+  "KE": {
+    "en": "Kenya",
+    "zh": "肯尼亚",
+    "fr": "Kenya",
+    "de": "Kenia",
+    "ru": "Кения"
+  },
+  "NG": {
+    "en": "Nigeria",
+    "zh": "尼日利亚",
+    "fr": "Nigeria",
+    "de": "Nigeria",
+    "ru": "Нигерия"
+  },
+  "ZA": {
+    "en": "South Africa",
+    "zh": "南非",
+    "fr": "Afrique du Sud",
+    "de": "Südafrika",
+    "ru": "Южно-Африканская Республика"
+  },
+  "EG": {
+    "en": "Egypt",
+    "zh": "埃及",
+    "fr": "Égypte",
+    "de": "Ägypten",
+    "ru": "Египет"
+  },
+  "GH": {
+    "en": "Ghana",
+    "zh": "加纳",
+    "fr": "Ghana",
+    "de": "Ghana",
+    "ru": "Гана"
+  },
+  "AU": {
+    "en": "Australia",
+    "zh": "澳大利亚",
+    "fr": "Australie",
+    "de": "Australien",
+    "ru": "Австралия"
+  },
+  "NZ": {
+    "en": "New Zealand",
+    "zh": "新西兰",
+    "fr": "Nouvelle-Zélande",
+    "de": "Neuseeland",
+    "ru": "Новая Зеландия"
+  },
+  "AE": {
+    "en": "United Arab Emirates",
+    "zh": "阿联酋",
+    "fr": "Émirats arabes unis",
+    "de": "Vereinigte Arabische Emirate",
+    "ru": "ОАЭ"
+  },
+  "SA": {
+    "en": "Saudi Arabia",
+    "zh": "沙特阿拉伯",
+    "fr": "Arabie saoudite",
+    "de": "Saudi-Arabien",
+    "ru": "Саудовская Аравия"
+  },
+  "IL": {
+    "en": "Israel",
+    "zh": "以色列",
+    "fr": "Israël",
+    "de": "Israel",
+    "ru": "Израиль"
+  }
+}
