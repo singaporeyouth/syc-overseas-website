@@ -22,7 +22,7 @@ export default defineConfig({
       // fr/ja/ko/ru still resolve through the localized English fallback page, but they are
       // noindex stubs and must stay out of the sitemap so search engines keep one canonical
       // URL per page.
-      filter: (page) => !/\/(fr|ja|ko|ru)(\/|$)/.test(new URL(page).pathname),
+      filter: (page) => !/\/(ja|ko)(\/|$)/.test(new URL(page).pathname),
     }),
   ],
 });

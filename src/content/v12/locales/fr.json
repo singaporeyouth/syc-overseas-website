@@ -1,0 +1,206 @@
+{
+  "lang": "fr",
+  "label": "Français",
+  "htmlLang": "fr",
+  "nav": {
+    "about": "À propos",
+    "network": "Réseau",
+    "opportunities": "Opportunités",
+    "initiatives": "Initiatives",
+    "partners": "Partenariats",
+    "contact": "Contact",
+    "networkGlobal": "Réseau mondial",
+    "networkTeams": "Équipes pays",
+    "initiativesWork": "Nos actions",
+    "initiativesAi": "Jeunesse & IA"
+  },
+  "navCta": "Collaborer avec nous",
+  "menuLabel": "Menu",
+  "pages": {
+    "home": {
+      "seo": {
+        "title": "Une génération sans frontières | Singapore Youth Community",
+        "description": "Nous relions des jeunes et des institutions à travers le monde pour construire un avenir commun à l’ère de l’IA."
+      },
+      "sections": {
+        "home-hero": {
+          "eyebrow": "ORGANISATION INTERNATIONALE DE JEUNESSE",
+          "title": "Une génération sans frontières.",
+          "titleLines": [
+            "Une génération",
+            "sans frontières."
+          ],
+          "lead": "Nous relions des jeunes et des institutions à travers le monde pour construire un avenir commun à l’ère de l’IA."
+        },
+        "home-logos": {
+          "title": "Avec le soutien de",
+          "lead": ""
+        },
+        "participation-pathways": {
+          "eyebrow": "COMMENT PARTICIPER",
+          "title": "Trouvez votre place dans notre communauté mondiale.",
+          "lead": "",
+          "items": [
+            {
+              "eyebrow": "Pour les jeunes",
+              "title": "Découvrez des opportunités internationales et préparez votre prochaine étape.",
+              "body": "",
+              "cta": {
+                "label": "Explorer les opportunités"
+              }
+            },
+            {
+              "eyebrow": "Pour les équipes locales",
+              "title": "Rejoignez les communautés locales et découvrez comment contribuer.",
+              "body": "",
+              "cta": {
+                "label": "Voir l'équipe du pays"
+              }
+            },
+            {
+              "eyebrow": "Pour les institutions",
+              "title": "Proposez un défi, une ressource ou une idée de collaboration.",
+              "body": "",
+              "cta": {
+                "label": "Collaborer avec nous"
+              }
+            }
+          ]
+        },
+        "home-network": {
+          "eyebrow": "01 / Réseau mondial",
+          "title": "Réseau mondial",
+          "lead": "Portée mondiale. Connexions locales."
+        },
+        "home-teams": {
+          "eyebrow": "03 / Équipes pays",
+          "title": "Équipes pays",
+          "lead": "Des relais locaux au service d’une communauté mondiale."
+        },
+        "home-action": {
+          "eyebrow": "04 / SYC en action",
+          "title": "Nos actions",
+          "lead": "Des idées à l’action partagée."
+        },
+        "home-ai": {
+          "eyebrow": "05 / Jeunesse & IA",
+          "title": "Jeunesse & IA",
+          "lead": "Une coopération mondiale portée par les jeunes autour de l’accès, de la création et des connexions."
+        },
+        "closing": {
+          "ctas": [
+            {
+              "label": "Collaborer avec nous"
+            },
+            {
+              "label": "Contact"
+            }
+          ]
+        }
+      }
+    },
+    "about": {
+      "seo": {
+        "title": "À propos de SYC | Singapore Youth Community",
+        "description": "Singapore Youth Community est une organisation internationale de jeunesse qui relie les jeunes, les institutions et la collaboration transfrontalière à l’ère de l’IA."
+      },
+      "sections": {
+        "about-hero": {
+          "eyebrow": "À propos",
+          "title": "À propos de SYC",
+          "lead": "Singapore Youth Community est une organisation internationale de jeunesse qui relie les jeunes, les institutions et la collaboration transfrontalière à l’ère de l’IA."
+        },
+        "about-mission": {
+          "eyebrow": "Notre mission"
+        },
+        "about-journey": {
+          "eyebrow": "Notre parcours"
+        },
+        "about-method": {
+          "eyebrow": "Notre approche"
+        },
+        "about-recognition": {
+          "eyebrow": "Reconnaissance et engagement"
+        }
+      }
+    },
+    "network": {
+      "seo": {
+        "title": "Réseau mondial | Singapore Youth Community",
+        "description": "Portée mondiale. Connexions locales."
+      },
+      "sections": {
+        "network-hero": {
+          "eyebrow": "Réseau",
+          "title": "Réseau mondial",
+          "lead": "Portée mondiale. Connexions locales."
+        }
+      }
+    },
+    "teams": {
+      "seo": {
+        "title": "Équipes pays | Singapore Youth Community",
+        "description": "Des relais locaux au service d’une communauté mondiale."
+      },
+      "sections": {
+        "teams-hero": {
+          "eyebrow": "Réseau",
+          "title": "Équipes pays",
+          "lead": "Des relais locaux au service d’une communauté mondiale."
+        }
+      }
+    },
+    "ai": {
+      "seo": {
+        "title": "Jeunesse & IA | Singapore Youth Community",
+        "description": "Une coopération mondiale portée par les jeunes autour de l’accès, de la création et des connexions."
+      },
+      "sections": {
+        "ai-hero": {
+          "eyebrow": "Jeunesse & IA",
+          "title": "Jeunesse & IA",
+          "lead": "Une coopération mondiale portée par les jeunes autour de l’accès, de la création et des connexions."
+        }
+      }
+    },
+    "work": {
+      "seo": {
+        "title": "Nos actions | Singapore Youth Community",
+        "description": "Des idées à l’action partagée."
+      },
+      "sections": {
+        "work-hero": {
+          "eyebrow": "Initiatives",
+          "title": "Nos actions",
+          "lead": "Des idées à l’action partagée."
+        }
+      }
+    },
+    "partners": {
+      "seo": {
+        "title": "Partenariats | Singapore Youth Community",
+        "description": "Construire des collaborations internationales utiles pour les jeunes et les territoires."
+      },
+      "sections": {
+        "partners-hero": {
+          "eyebrow": "Partenariats",
+          "title": "Partenariats",
+          "lead": "Construire des collaborations internationales utiles pour les jeunes et les territoires."
+        }
+      }
+    },
+    "contact": {
+      "seo": {
+        "title": "Contact | Singapore Youth Community",
+        "description": "Contactez-nous pour les opportunités, les équipes pays et les collaborations."
+      },
+      "sections": {
+        "contact-hero": {
+          "eyebrow": "Contact",
+          "title": "Contact",
+          "lead": "Contactez-nous pour les opportunités, les équipes pays et les collaborations."
+        }
+      }
+    }
+  }
+}

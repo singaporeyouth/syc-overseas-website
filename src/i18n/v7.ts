@@ -850,7 +850,8 @@ const ko: Record<string, string> = {
   "contact.subjectPartnership": "파트너십 문의",
 };
 
-const dicts: Record<Lang, Record<string, string>> = { en, zh, fr, ru, ja, ko };
+// V12: German has no authored legacy dictionary in this generation, so it falls back to English.
+const dicts: Record<Lang, Record<string, string>> = { en, zh, fr, de: en, ru, ja, ko };
 
 export function v7(lang: Lang, key: string): string {
   return (dicts[lang] && dicts[lang][key]) || en[key] || key;

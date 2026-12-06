@@ -765,10 +765,14 @@ const rosterCountries = homeCountries(8);
 
       case 'ai-feature':
       case 'ai-hero': {
-        const labels =
-          lang === 'en'
-            ? ['ACCESS', 'LEARNING', 'RESEARCH', 'ENTREPRENEURSHIP', 'EXCHANGE', 'COMMUNITY']
-            : ['能力接入', '学习', '研究', '创业', '交流', '社区'];
+        /* Chinese has an authored label set; every other locale falls back to the
+         * English ring labels rather than leaking Chinese copy into fr/de/ru pages. */
+        const AI_LABELS_EN = ['ACCESS', 'LEARNING', 'RESEARCH', 'ENTREPRENEURSHIP', 'EXCHANGE', 'COMMUNITY'];
+        const AI_LABELS_ZH = ['能力接入', '学习', '研究', '创业', '交流', '社区'];
+        const labels: string[] =
+          section.labels ?? (lang === 'zh' ? AI_LABELS_ZH : AI_LABELS_EN);
+        const ringCenter: [string, string] =
+          section.ringCenter ?? (lang === 'zh' ? ['青年', '始终为核心'] : ['Youth', 'at the centre.']);
         const points = [
           [260, 33],
           [448, 119],
@@ -803,7 +807,11 @@ const rosterCountries = homeCountries(8);
                 <svg
                   viewBox="0 0 520 420"
                   role="img"
-                  aria-label={lang === 'en' ? 'Youth at the centre of six AI priorities' : '以青年为中心的六大AI方向'}
+                  aria-label={
+                    lang === 'zh'
+                      ? '以青年为中心的六大AI方向'
+                      : 'Youth at the centre of six AI priorities'
+                  }
                 >
                   <circle cx="260" cy="210" r="173" fill="none" stroke="#a8c4bf" opacity=".32" stroke-dasharray="2 7" />
                   <circle cx="260" cy="210" r="138" fill="none" stroke="#a8c4bf" opacity=".24" />
@@ -828,10 +836,10 @@ const rosterCountries = homeCountries(8);
                     </>
                   ))}
                   <text x="260" y="204" fill="white" font-size="29" text-anchor="middle" font-family="Georgia,serif">
-                    {lang === 'en' ? 'Youth' : '青年'}
+                    {ringCenter[0]}
                   </text>
                   <text x="260" y="235" fill="white" font-size="21" text-anchor="middle" font-family="Georgia,serif">
-                    {lang === 'en' ? 'at the centre.' : '始终为核心'}
+                    {ringCenter[1]}
                   </text>
                 </svg>
               </div>

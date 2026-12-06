@@ -1,0 +1,437 @@
+/* ==========================================================================
+   V12 — Visual refinement & design-over-text layer
+   Loaded after v9.css / v9-additions.css / v10.css / v11.css.
+   Scope: lower text density, raise visual density. No brand re-skin, no
+   structural rewrites — only spacing, rhythm, card design and diagram styling
+   for modules that already exist in the v9/v10/v11 renderer set.
+   ========================================================================== */
+
+:root {
+  --v12-radius: 18px;
+  --v12-radius-sm: 12px;
+  --v12-hairline: 1px solid var(--line, #e3ecf2);
+  --v12-shadow: 0 1px 2px rgba(9, 32, 51, .04), 0 10px 30px -18px rgba(9, 32, 51, .22);
+  --v12-shadow-lift: 0 2px 6px rgba(9, 32, 51, .06), 0 22px 48px -24px rgba(9, 32, 51, .30);
+  --v12-ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* ---------- 1. Text density: reading measure, rhythm, breathing room ------- */
+
+.section { padding-block: clamp(56px, 6vw, 96px); }
+.section.soft, .section.tint { padding-block: clamp(52px, 5.4vw, 88px); }
+
+.wrap { max-width: 1200px; }
+.wrap > p,
+.lead,
+.statement p,
+.topic p,
+.agenda-card p,
+.partner-card p,
+.v10-case p {
+  max-width: 68ch;
+  line-height: 1.75;
+}
+.lead { font-size: clamp(1.02rem, 1.15vw, 1.12rem); }
+
+.wrap .eyebrow,
+.v10-path .eyebrow {
+  letter-spacing: .16em;
+  font-size: .68rem;
+}
+
+/* Section heads: tighter title block, more space before the grid. */
+.section .wrap > h2,
+.section .wrap > .sectionhead h2 { margin-bottom: .55em; }
+.section .wrap > .sectionhead { margin-bottom: clamp(26px, 3vw, 40px); }
+
+/* Long-form prose blocks (About identity / Teams participation) read as
+   short editorial columns instead of wall-of-text paragraphs. */
+.splitstatement { gap: clamp(24px, 4vw, 64px); align-items: start; }
+.splitstatement p:only-of-type { max-width: 58ch; }
+
+/* ---------- 2. Logo trust strip: carded strip, not a text line ------------- */
+
+.v11-logos-row {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+.v11-logos-row li {
+  border: var(--v12-hairline);
+  border-radius: var(--v12-radius-sm);
+  background: var(--white, #fff);
+  padding: 16px 18px;
+  transition: border-color .25s var(--v12-ease), box-shadow .25s var(--v12-ease), transform .25s var(--v12-ease);
+}
+.v11-logos-row li:hover {
+  border-color: var(--cyan, #26b4cf);
+  box-shadow: var(--v12-shadow);
+  transform: translateY(-2px);
+}
+.v11-logos-row strong { display: block; font-size: .95rem; letter-spacing: -.01em; }
+.v11-logos-row small { display: block; margin-top: 4px; color: var(--muted, #5b6b7a); font-size: .76rem; }
+
+/* ---------- 3. Home pathways: three large image cards ---------------------- */
+
+.v10-pathways {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: clamp(24px, 3vw, 38px);
+}
+.v10-path {
+  display: flex;
+  flex-direction: column;
+  border: var(--v12-hairline);
+  border-radius: var(--v12-radius);
+  background: var(--white, #fff);
+  padding: 0 0 22px;
+  overflow: hidden;
+  box-shadow: var(--v12-shadow);
+  transition: transform .3s var(--v12-ease), box-shadow .3s var(--v12-ease);
+}
+.v10-path:hover { transform: translateY(-4px); box-shadow: var(--v12-shadow-lift); }
+.v10-path-photo {
+  position: relative;
+  order: -1;
+  margin: 0 0 18px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.v10-path-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s var(--v12-ease);
+}
+.v10-path:hover .v10-path-photo img { transform: scale(1.04); }
+.v10-path-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 32, 51, 0) 45%, rgba(9, 32, 51, .38));
+}
+.v10-path-top,
+.v10-path .eyebrow,
+.v10-path h3,
+.v10-path p,
+.v10-path a { padding-inline: 22px; }
+.v10-path-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.v10-path-index {
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--teal, #0e7490);
+}
+.v10-path-glyph {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #e3ecf2);
+  color: var(--teal, #0e7490);
+  font-size: .9rem;
+  background: #f5fbfd;
+}
+.v10-path h3 { font-size: clamp(1.05rem, 1.2vw, 1.22rem); margin: 6px 0 8px; }
+.v10-path p { font-size: .92rem; color: var(--muted, #5b6b7a); }
+.v10-path a { margin-top: auto; padding-top: 14px; }
+
+/* ---------- 4. SYC in action: two image-led case cards --------------------- */
+
+.v11-action-grid { gap: 22px; }
+.v11-action-card {
+  border: var(--v12-hairline);
+  border-radius: var(--v12-radius);
+  overflow: hidden;
+  background: var(--white, #fff);
+  box-shadow: var(--v12-shadow);
+  transition: transform .3s var(--v12-ease), box-shadow .3s var(--v12-ease);
+}
+.v11-action-card:hover { transform: translateY(-4px); box-shadow: var(--v12-shadow-lift); }
+.v11-action-art { aspect-ratio: 16 / 10; }
+.v11-action-art img { height: 100%; width: 100%; object-fit: cover; transition: transform .6s var(--v12-ease); }
+.v11-action-card:hover .v11-action-art img { transform: scale(1.04); }
+.v11-action-body { padding: 20px 22px 24px; }
+.v11-action-body h3 { font-size: clamp(1.05rem, 1.2vw, 1.2rem); }
+.v11-action-body p { max-width: 52ch; }
+
+/* ---------- 5. Flow → four-step relationship diagram ---------------------- */
+
+.flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+.flow-item {
+  position: relative;
+  border: var(--v12-hairline);
+  border-radius: var(--v12-radius);
+  background: var(--white, #fff);
+  padding: 22px 20px 20px;
+  box-shadow: var(--v12-shadow);
+}
+.flow-item .index {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #26b4cf, #0e7490);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  margin-bottom: 14px;
+}
+.flow-item h3 { font-size: 1rem; margin: 0 0 8px; }
+.flow-item p { font-size: .88rem; color: var(--muted, #5b6b7a); margin: 0; }
+/* connector arrow between steps (desktop only) */
+@media (min-width: 901px) {
+  .flow-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 39px;
+    right: -18px;
+    width: 18px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--cyan, #26b4cf), rgba(38, 180, 207, .1));
+  }
+  .flow-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 35px;
+    right: -18px;
+    border: 4px solid transparent;
+    border-left-color: var(--cyan, #26b4cf);
+  }
+}
+
+/* ---------- 6. Timeline → centred axis with nodes ------------------------- */
+
+.timeline { position: relative; padding-left: 26px; margin-top: 26px; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--cyan, #26b4cf), rgba(38, 180, 207, .15));
+}
+.timeline-item {
+  position: relative;
+  padding: 0 0 26px 0;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--cyan, #26b4cf);
+  box-shadow: 0 0 0 4px rgba(38, 180, 207, .12);
+}
+.timeline-item .eyebrow { margin-bottom: 4px; }
+.timeline-item h3 { font-size: 1rem; margin: 0 0 6px; }
+.timeline-item p { font-size: .9rem; color: var(--muted, #5b6b7a); max-width: 62ch; margin: 0; }
+
+/* ---------- 7. AI areas / topic grids: graphic cards ---------------------- */
+
+/* v7 draws .topic-grid as a ruled table (border-left/top on the grid, borders
+   on each cell). The card treatment replaces it — clear the outer rules so the
+   section does not read as a double-framed table. */
+.topic-grid { gap: 18px; border: 0 !important; }
+.topic {
+  border: var(--v12-hairline);
+  border-radius: var(--v12-radius);
+  background: var(--white, #fff);
+  padding: 24px 22px 22px;
+  box-shadow: var(--v12-shadow);
+  transition: transform .25s var(--v12-ease), box-shadow .25s var(--v12-ease), border-color .25s var(--v12-ease);
+}
+.topic:hover { transform: translateY(-3px); border-color: var(--cyan, #26b4cf); box-shadow: var(--v12-shadow-lift); }
+.topic .index {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--teal, #0e7490);
+  background: none;
+  padding: 0;
+  height: auto;
+  min-width: 0;
+  border-radius: 0;
+  margin: 0 0 12px;
+  display: block;
+}
+.topic .index::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, var(--cyan, #26b4cf), rgba(38, 180, 207, 0));
+}
+.topic h3 { font-size: 1rem; margin: 0 0 8px; }
+.topic p { font-size: .9rem; color: var(--muted, #5b6b7a); margin: 0 0 12px; }
+.topic .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.topic .tag {
+  border: 1px solid #d6ebf2;
+  background: #f5fbfd;
+  color: var(--teal, #0e7490);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: .72rem;
+  font-weight: 700;
+}
+.ai-area-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.ai-area-grid .topic { min-height: 100%; }
+
+/* ---------- 8. Partners: logo strip + iconised type matrix ---------------- */
+
+.partner-grid { gap: 16px; }
+.partner-card {
+  border: var(--v12-hairline);
+  border-radius: var(--v12-radius);
+  background: var(--white, #fff);
+  padding: 20px;
+  box-shadow: var(--v12-shadow);
+  transition: transform .25s var(--v12-ease), box-shadow .25s var(--v12-ease);
+}
+.partner-card:hover { transform: translateY(-3px); box-shadow: var(--v12-shadow-lift); }
+
+/* ---------- 9. Global network: directory cards with a lead column -------- */
+
+.v9-directory-head { align-items: baseline; }
+.v9-roster .v9-country {
+  border: var(--v12-hairline);
+  border-radius: var(--v12-radius-sm);
+  background: var(--white, #fff);
+  padding: 16px 18px;
+  transition: border-color .25s var(--v12-ease), box-shadow .25s var(--v12-ease);
+}
+.v9-roster .v9-country:hover { border-color: var(--cyan, #26b4cf); box-shadow: var(--v12-shadow); }
+.v9-roster .v9-country small { letter-spacing: .1em; text-transform: uppercase; font-size: .68rem; }
+
+/* ---------- 10. Contact: light illustration, no heavy imagery ------------ */
+
+.contactlayout { gap: clamp(24px, 4vw, 56px); }
+.contactbox {
+  border: var(--v12-hairline);
+  border-radius: var(--v12-radius);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(38, 180, 207, .10), rgba(38, 180, 207, 0) 60%),
+    var(--white, #fff);
+  padding: clamp(22px, 3vw, 34px);
+  box-shadow: var(--v12-shadow);
+}
+/* dotted-grid watermark for the contact column — abstract texture, not a
+   claim about coverage detail. Anchored to the section, never to the copy
+   button rows. */
+#contact-main { position: relative; overflow: hidden; }
+#contact-main::before {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: 40px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background-image:
+    radial-gradient(rgba(14, 116, 144, .18) 1px, transparent 1px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 72%);
+  pointer-events: none;
+}
+#contact-main .wrap { position: relative; z-index: 1; }
+
+/* ---------- 11. FAQ accordion ------------------------------------------- */
+
+.faq-grid { gap: 12px; }
+.faq-grid details,
+.faq-grid .faq {
+  border: var(--v12-hairline);
+  border-radius: var(--v12-radius-sm);
+  background: var(--white, #fff);
+  padding: 16px 18px;
+}
+
+/* ---------- 11b. Page furniture: figures, agenda, network cards ---------- */
+
+/* Full-bleed feature images (About / Teams / Our Work / Partnerships). */
+.v11-figure { border-radius: var(--v12-radius); overflow: hidden; box-shadow: var(--v12-shadow); }
+.v11-figure img { display: block; }
+
+/* Hero copy: keep the lead to a single comfortable measure. */
+.hero-copy p { max-width: 44ch; font-size: clamp(1rem, 1.1vw, 1.1rem); line-height: 1.7; }
+
+/* "Selected initiatives" agenda rows read as data cards, not paragraphs. */
+.agenda-grid { gap: 16px; }
+.agenda-card {
+  border: var(--v12-hairline);
+  border-radius: var(--v12-radius-sm);
+  background: var(--white, #fff);
+  padding: 20px;
+  box-shadow: var(--v12-shadow);
+}
+
+/* Global Network directory tiles — unify with the Teams country cards. */
+.v9-net-card { border-radius: var(--v12-radius-sm); transition: border-color .2s var(--v12-ease), box-shadow .2s var(--v12-ease), background .2s var(--v12-ease); }
+.v9-net-card:hover, .v9-net-card.active { border-color: var(--teal, #0e7490); box-shadow: var(--v12-shadow); }
+
+/* Case cards on Our Work: image first, quiet meta row. */
+.v10-case { border: var(--v12-hairline); border-radius: var(--v12-radius); background: var(--white, #fff); overflow: hidden; box-shadow: var(--v12-shadow); transition: transform .3s var(--v12-ease), box-shadow .3s var(--v12-ease); }
+.v10-case:hover { transform: translateY(-3px); box-shadow: var(--v12-shadow-lift); }
+.v10-case .case-art { aspect-ratio: 16 / 10; overflow: hidden; }
+.v10-case .case-art img { width: 100%; height: 100%; object-fit: cover; }
+.v10-case-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* FAQ: native accordion, styled summary with a quiet chevron. */
+.faq-grid details > summary,
+.faq-grid .faq h3 {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.faq-grid details > summary::-webkit-details-marker { display: none; }
+.faq-grid details > summary::after {
+  content: "+";
+  flex: none;
+  color: var(--teal, #0e7490);
+  font-weight: 700;
+}
+.faq-grid details[open] > summary::after { content: "–"; }
+.faq-grid details > p { margin: 10px 0 0; max-width: 62ch; color: var(--muted, #5b6b7a); }
+
+/* ---------- 12. Responsive ---------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .v10-pathways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 760px) {
+  .v10-pathways { grid-template-columns: 1fr; }
+  .ai-area-grid { grid-template-columns: 1fr !important; }
+  .v11-logos-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow-item::before, .flow-item::after { display: none !important; }
+  .v10-path { border-radius: 14px; }
+  .section { padding-block: 44px; }
+}

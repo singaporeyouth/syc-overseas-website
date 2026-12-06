@@ -8,6 +8,7 @@ import '../styles/v9.css';
 import '../styles/v9-additions.css';
 import '../styles/v10.css';
 import '../styles/v11.css';
+import '../styles/v12.css';
 import SEO from '../components/SEO.astro';
 import V9Header from '../components/v9/V9Header.astro';
 import V9Footer from '../components/v9/V9Footer.astro';
@@ -21,6 +22,13 @@ interface Props {
 }
 
 const { lang, pageKey, pageId } = Astro.props;
+const HTML_LANG: Record<V9Lang, string> = {
+  en: 'en',
+  zh: 'zh-CN',
+  fr: 'fr',
+  de: 'de',
+  ru: 'ru',
+};
 const content = getV9(lang);
 const page = content.pages[pageKey];
 const seo = page.seo ?? {};
@@ -28,7 +36,7 @@ const ui = v9Ui(content, 'skip');
 ---
 
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+<html lang={HTML_LANG[lang] ?? 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

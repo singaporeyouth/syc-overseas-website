@@ -17,7 +17,8 @@ const ogImage = new URL(image, Astro.site).href;
 const pagePath = pageId === 'index' ? '' : pageId;
 // V10 locale policy: only en and zh are complete; fr/ja/ko/ru are not advertised to search
 // engines until they pass route + content parity (see src/content/v10/locale_notices.json).
-const ACTIVE_LANGS: Lang[] = ['en', 'zh'];
+// V12: French, German and Russian are fully routable, indexable locales.
+const ACTIVE_LANGS: Lang[] = ['en', 'zh', 'fr', 'de', 'ru'];
 const localeUrls = ACTIVE_LANGS.map((l) => ({ lang: l, url: new URL(localizePath(l, pagePath), Astro.site).href }));
 const enUrl = localeUrls.find((x) => x.lang === 'en')!.url;
 const orgJson = JSON.stringify(SITE.orgJsonLd);

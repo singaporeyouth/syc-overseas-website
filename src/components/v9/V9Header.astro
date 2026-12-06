@@ -34,12 +34,16 @@ const navCta = shared.navCta;
 const ctaHref = v9Href(lang, navCta.href);
 
 // V9 content pack ships en + zh only; the older ja/ko/fr/ru pages remain online unchanged.
+/* V12: EN / 中文 / FR / DE / RU — the switcher keeps the current page path. */
 const langOptions = [
   { code: 'en', label: 'English', path: null },
-  { code: 'zh', label: '简体中文', path: '/zh' },
+  { code: 'zh', label: '中文', path: '/zh' },
+  { code: 'fr', label: 'Français', path: '/fr' },
+  { code: 'de', label: 'Deutsch', path: '/de' },
+  { code: 'ru', label: 'Русский', path: '/ru' },
 ];
 
-const bare = path.replace(/^\/(zh|ja|ko|fr|ru)(?=\/|$)/, '') || '/';
+const bare = path.replace(/^\/(zh|fr|de|ru|ja|ko)(?=\/|$)/, '') || '/';
 ---
 
 <header class="header">

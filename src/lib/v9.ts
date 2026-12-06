@@ -19,6 +19,9 @@
  */
 import enContent from '../content/v10/en.json';
 import zhContent from '../content/v10/zh.json';
+import frOverlay from '../content/v12/locales/fr.json';
+import deOverlay from '../content/v12/locales/de.json';
+import ruOverlay from '../content/v12/locales/ru.json';
 import countriesRaw from '../content/v9/countries.json';
 import rosterRaw from '../content/v9/roster.json';
 import previewRosterRaw from '../content/v11/roster.preview.json';
@@ -39,15 +42,97 @@ export interface V9Content {
   datasets: V9Any;
 }
 
-export type V9Lang = 'en' | 'zh';
+export type V9Lang = 'en' | 'zh' | 'fr' | 'de' | 'ru';
+
+/* ---------------------------------------------------------------- V12 locales
+ * V12 adds Français / Deutsch / Русский. The three locale packs
+ * (src/content/v12/locales/*.json) only carry the copy supplied in the V12
+ * delivery pack (06_法德俄核心内容包.json + 07_页面级多语言文案.md). Nothing is
+ * machine-authored here: the overlay merges supplied strings onto the English
+ * content tree, and every key the pack does not translate stays English (the
+ * documented fallback rule) — no key names are ever rendered.
+ */
+function deepClone<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
+function mergeNode(target: V9Any, patch: V9Any): void {
+  if (!target || typeof target !== 'object') return;
+  for (const [key, value] of Object.entries(patch)) {
+    if (value === undefined || value === null) continue;
+    const current = target[key];
+    if (Array.isArray(value) && Array.isArray(current)) {
+      value.forEach((child, index) => {
+        if (typeof child === 'object' && child !== null && current[index] && typeof current[index] === 'object') {
+          mergeNode(current[index], child);
+        } else if (child !== undefined) {
+          current[index] = child;
+        }
+      });
+    } else if (
+      typeof value === 'object' &&
+      !Array.isArray(value) &&
+      current &&
+      typeof current === 'object'
+    ) {
+      mergeNode(current, value);
+    } else {
+      target[key] = value;
+    }
+  }
+}
+
+function applyLocaleOverlay(base: V9Content, overlay: V9Any): V9Content {
+  const out = deepClone(base);
+  const nav = overlay.nav ?? {};
+
+  for (const item of out.shared.nav ?? []) {
+    const label = nav[item.id];
+    if (label) item.label = label;
+    for (const child of item.children ?? []) {
+      const childLabel =
+        child.href === '/network/'
+          ? nav.networkGlobal
+          : child.href === '/people/'
+            ? nav.networkTeams
+            : child.href === '/impact/'
+              ? nav.initiativesWork
+              : child.href === '/ai/'
+                ? nav.initiativesAi
+                : null;
+      if (childLabel) child.label = childLabel;
+    }
+  }
+  if (overlay.navCta && out.shared.navCta) out.shared.navCta.label = overlay.navCta;
+
+  for (const [pageKey, pagePatch] of Object.entries(overlay.pages ?? {})) {
+    const page = out.pages[pageKey];
+    if (!page) continue;
+    const patch = pagePatch as V9Any;
+    if (patch.seo && page.seo) {
+      if (patch.seo.title) page.seo.title = patch.seo.title;
+      if (patch.seo.description) page.seo.description = patch.seo.description;
+    }
+    for (const [sectionId, sectionPatch] of Object.entries(patch.sections ?? {})) {
+      const section = (page.sections ?? []).find((item: V9Any) => item.id === sectionId);
+      if (section) mergeNode(section, sectionPatch);
+    }
+  }
+  return out;
+}
 
 const CONTENT: Record<V9Lang, V9Content> = {
   en: enContent as unknown as V9Content,
   zh: zhContent as unknown as V9Content,
+  fr: applyLocaleOverlay(enContent as unknown as V9Content, frOverlay),
+  de: applyLocaleOverlay(enContent as unknown as V9Content, deOverlay),
+  ru: applyLocaleOverlay(enContent as unknown as V9Content, ruOverlay),
 };
 
+export const V9_LANGS: V9Lang[] = ['en', 'zh', 'fr', 'de', 'ru'];
+
 export function isV9Lang(lang: Lang): lang is V9Lang {
-  return lang === 'en' || lang === 'zh';
+  return (V9_LANGS as string[]).includes(lang);
 }
 
 export function getV9(lang: V9Lang): V9Content {
