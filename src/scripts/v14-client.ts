@@ -10,6 +10,8 @@
  * immediately in that case (and in browsers without IntersectionObserver).
  */
 
+export {};
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* --------------------------------------------------------------- reveal */
