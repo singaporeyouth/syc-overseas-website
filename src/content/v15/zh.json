@@ -1,0 +1,1724 @@
+{
+  "version": "15.0-design-reference",
+  "authoredAt": "2026-12-03",
+  "locales": [
+    "en",
+    "zh",
+    "fr",
+    "de",
+    "ru"
+  ],
+  "shared": {
+    "brand": {
+      "name": "Singapore Youth Community",
+      "short": "SYC",
+      "name_zh": "新加坡青年联盟",
+      "positioning": "国际青年组织",
+      "strapline": "立足新加坡，连接世界。",
+      "copyright": "© 新加坡青年联盟。"
+    },
+    "nav": [
+      {
+        "id": "about",
+        "label": "关于 SYC",
+        "href": "/about/"
+      },
+      {
+        "id": "work",
+        "label": "我们的行动",
+        "href": "/impact/"
+      },
+      {
+        "id": "network",
+        "label": "全球网络",
+        "href": "/network/"
+      },
+      {
+        "id": "teams",
+        "label": "各国团队",
+        "href": "/people/"
+      },
+      {
+        "id": "ai",
+        "label": "青年与 AI",
+        "href": "/ai/"
+      },
+      {
+        "id": "partners",
+        "label": "国际合作",
+        "href": "/partnerships/"
+      }
+    ],
+    "navCta": {
+      "label": "合作联系",
+      "href": "/contact/?topic=partnership",
+      "style": "primary"
+    },
+    "footer": {
+      "explore": "探索",
+      "connect": "联系",
+      "ecosystem": "组织生态",
+      "general": "一般咨询",
+      "partnership": "机构合作",
+      "privacy": "隐私政策",
+      "terms": "使用条款",
+      "disclaimer": "各国团队职位为 SYC 社区内部角色，并非政府任命。"
+    },
+    "regions": [
+      {
+        "id": "asia",
+        "label": "亚洲"
+      },
+      {
+        "id": "europe",
+        "label": "欧洲"
+      },
+      {
+        "id": "africa",
+        "label": "非洲"
+      },
+      {
+        "id": "north-america",
+        "label": "北美洲"
+      },
+      {
+        "id": "south-america",
+        "label": "南美洲"
+      },
+      {
+        "id": "oceania",
+        "label": "大洋洲"
+      },
+      {
+        "id": "middle-east",
+        "label": "中东"
+      }
+    ],
+    "roles": [
+      {
+        "id": "representative",
+        "label": "国家团队代表"
+      },
+      {
+        "id": "coordinator",
+        "label": "国家团队协调员"
+      },
+      {
+        "id": "partnerships",
+        "label": "合作负责人"
+      },
+      {
+        "id": "international",
+        "label": "国际合作协调员"
+      },
+      {
+        "id": "engagement",
+        "label": "青年参与负责人"
+      },
+      {
+        "id": "ai",
+        "label": "AI 与创新协调员"
+      },
+      {
+        "id": "programmes",
+        "label": "项目协调员"
+      },
+      {
+        "id": "community",
+        "label": "社区参与负责人"
+      }
+    ],
+    "ui": {
+      "home": "首页",
+      "menu": "菜单",
+      "close": "关闭",
+      "skip": "跳至主要内容",
+      "backToTop": "返回顶部",
+      "allRegions": "全部地区",
+      "searchTeam": "搜索国家、姓名或职位",
+      "searchCountry": "搜索国家或地区",
+      "clear": "清除筛选",
+      "loadMore": "查看更多国家",
+      "collapse": "收起部分国家",
+      "teamResult": "显示 {shown} 个／共 {total} 个国家",
+      "networkResult": "{count} 个国家连接",
+      "memberCount": "{count} 位已公开成员",
+      "emptySearchTitle": "没有匹配结果",
+      "emptySearch": "请尝试其他搜索词或清除筛选。",
+      "noTeamsTitle": "团队资料正在更新。",
+      "noTeamsBody": "如需了解本地连接和参与方式，请联系 SYC。",
+      "countryTeamPending": "联系 SYC，了解本地连接与团队参与方式。",
+      "networkPending": "国家网络资料正在更新。",
+      "noNetworkTitle": "国家网络名录正在更新。",
+      "noNetworkBody": "如需了解本地连接或咨询，请联系 SYC。",
+      "viewTeam": "查看国家团队",
+      "enquireCountry": "咨询该国连接",
+      "contactSyc": "联系 SYC",
+      "publishedTeam": "已公开团队",
+      "networkConnection": "网络连接",
+      "selectCountry": "选择{country}",
+      "mapAlt": "国家连接世界地图示意",
+      "mapLegend": "国家连接 · 地理示意",
+      "mapPlaceholder": "选择国家查看已公开信息。",
+      "source": "来源",
+      "readMore": "了解更多",
+      "readSource": "阅读公告",
+      "date": "日期",
+      "location": "地点",
+      "status": "阶段",
+      "context": "背景",
+      "role": "SYC 的角色",
+      "next": "后续方向",
+      "partner": "合作关系",
+      "linkUnavailable": "联系 SYC 了解更多",
+      "visualAlt": "视觉示意，非活动现场照片",
+      "illustration": "示意图",
+      "updated": "最近更新：{date}",
+      "noResults": "暂无可展示记录",
+      "previewNotice": "V10 设计参考 · 选择名录展示状态",
+      "demoNotice": "仅供设计审阅的示例姓名与职位，不代表真实任命。",
+      "metricSource": "网络规模口径",
+      "openMenu": "展开导航",
+      "language": "语言",
+      "expand": "展开详情",
+      "hide": "收起详情",
+      "external": "打开外部网站",
+      "english": "English",
+      "chinese": "简体中文",
+      "demoLabel": "演示名录",
+      "networkNotice": "地图点位为地理示意，并非当地办公室。",
+      "resultRange": "第 {start}–{end} 项，共 {total} 项",
+      "nextPage": "下一页",
+      "prevPage": "上一页",
+      "pageOf": "第 {page} 页／共 {pages} 页",
+      "allCountries": "国家目录",
+      "selectedCountry": "当前选中国家",
+      "selectAnother": "选择地图或国家目录中的任一国家。",
+      "rolesPreview": "示例成员 · 非真实任命",
+      "backToMap": "查看地图",
+      "memberInfo": "已公开成员",
+      "teamsTotal": "{count} 个国家",
+      "homeMapNote": "地图为国家连接的示意，选择国家查看信息。",
+      "networkNote": "地图点位为地理示意，并非当地办公室。",
+      "productionNote": "成员资料经确认后发布。本地连接与参与事宜请联系 SYC。",
+      "publicNotice": "公开版布局预览：未提供已确认成员名录；国家连接仅供布局参考。",
+      "localConnection": "本地连接",
+      "pendingAction": "咨询该国连接",
+      "toggleSafe": "公开版布局",
+      "toggleDemo": "演示名录",
+      "countryEmpty": "团队咨询",
+      "caseFilterAll": "全部实践",
+      "caseFilterAnnounced": "已宣布合作",
+      "caseFilterEngagement": "国际交流",
+      "caseFilterPlatform": "公开平台",
+      "caseFilterLabel": "按类型筛选",
+      "caseRead": "了解项目"
+    },
+    "contactForm": {
+      "title": "准备邮件",
+      "topic": "选择咨询方向",
+      "general": "一般咨询",
+      "partnership": "机构合作",
+      "to": "收件人",
+      "name": "你的姓名",
+      "namePlaceholder": "请输入姓名",
+      "organisation": "机构名称（选填）",
+      "organisationPlaceholder": "请输入机构名称",
+      "email": "你的邮箱（选填）",
+      "emailPlaceholder": "name@example.com",
+      "subject": "主题",
+      "subjectPlaceholder": "希望探讨什么？",
+      "message": "邮件正文",
+      "messagePlaceholder": "请介绍你感兴趣的方向或合作提案。",
+      "openDraft": "打开邮件草稿",
+      "copyDraft": "复制邮件草稿",
+      "copyEmail": "复制邮箱地址",
+      "note": "此表单会在你的邮件应用中准备草稿，不会自动发送邮件。",
+      "privacyNote": "初次联系请勿附上密码、身份证件或其他敏感信息。",
+      "copySuccess": "邮件草稿已复制。",
+      "copyEmailSuccess": "邮箱地址已复制。",
+      "copyError": "无法自动复制，请选中下方草稿并手动复制。",
+      "required": "请填写此项。",
+      "invalidEmail": "请输入有效邮箱，或留空。",
+      "subjectGeneral": "一般咨询 — 新加坡青年联盟",
+      "subjectPartnership": "机构合作咨询 — 新加坡青年联盟",
+      "countrySubject": "国家团队咨询 — {country}",
+      "subjectArea": "机构合作咨询 — {area}",
+      "subjectAreaGeneral": "咨询 — {area}",
+      "draftText": "邮件草稿"
+    },
+    "contactRoutes": {
+      "general": "contact@singaporeyouth.com",
+      "partnership": "partner@singaporeyouth.com"
+    },
+    "contactAreas": {
+      "access": "AI 基础设施与能力接入",
+      "talent": "人才培养与学习",
+      "research": "研究与共创",
+      "venture": "创业与创新",
+      "mobility": "全球交流与流动",
+      "regional": "社区与区域创新",
+      "university": "高校与研究机构",
+      "community": "社区合作",
+      "industry": "科技与产业伙伴",
+      "city": "城市与地方机构",
+      "youth": "青年参与",
+      "country-team": "各国团队参与",
+      "institution": "机构合作"
+    },
+    "metricNote": "网络规模为机构报告的广义生态网络估计值，并非注册会员数或独立审计数据。"
+  },
+  "pages": {
+    "home": {
+      "id": "home",
+      "route": "/",
+      "seo": {
+        "title": "无国界的一代｜新加坡青年联盟",
+        "description": "新加坡青年联盟连接全球青年与机构，推动青年发展、国际协作与 AI 时代的共同议程。"
+      },
+      "sections": [
+        {
+          "id": "home-hero",
+          "kind": "hero",
+          "eyebrow": "新加坡 · 国际青年组织",
+          "title": "无国界的一代。",
+          "lead": "立足新加坡，连接全球青年、社区与机构，共同探索 AI 时代的未来。",
+          "titleLines": [
+            "无国界的",
+            "一代。"
+          ],
+          "artCaption": "同一个世界，共同的愿景",
+          "artAlt": "地球与跨国连接示意图",
+          "ctas": [
+            {
+              "label": "探索全球网络",
+              "href": "/network/",
+              "style": "primary"
+            },
+            {
+              "label": "了解我们的行动",
+              "href": "/impact/",
+              "style": "secondary"
+            }
+          ],
+          "asset": "globe.svg"
+        },
+        {
+          "id": "home-metrics",
+          "kind": "metrics",
+          "eyebrow": "",
+          "title": "",
+          "lead": "",
+          "dataSource": "metrics"
+        },
+        {
+          "id": "home-network",
+          "kind": "map",
+          "eyebrow": "01 / 全球网络",
+          "title": "全球视野，本地连接。",
+          "lead": "连接不同地域、青年与多元视角。",
+          "cta": {
+            "label": "查看全球网络",
+            "href": "/network/",
+            "style": "text"
+          },
+          "dataSource": "countries"
+        },
+        {
+          "id": "home-teams",
+          "kind": "roster",
+          "eyebrow": "02 / 各国团队",
+          "title": "全球社区，从本地开始。",
+          "lead": "探索各地连接与已公开团队信息。",
+          "cta": {
+            "label": "认识各国团队",
+            "href": "/people/",
+            "style": "text"
+          },
+          "dataSource": "publishedCountryTeams",
+          "limit": 6
+        },
+        {
+          "id": "home-agenda",
+          "kind": "agenda",
+          "eyebrow": "03 / 共同议程",
+          "title": "面向下一代的共同议程。",
+          "lead": "",
+          "items": [
+            {
+              "id": "exchange",
+              "title": "国际青年交流",
+              "body": "以跨文化对话、共同学习与真实交流连接各地青年。",
+              "asset": "agenda-exchange.svg",
+              "cta": {
+                "label": "探索青年交流",
+                "href": "/impact/#exchange",
+                "style": "text"
+              }
+            },
+            {
+              "id": "learning",
+              "title": "学习与创新",
+              "body": "为青年提供学习技能、探索新技术和共创新想法的空间。",
+              "asset": "agenda-learning.svg",
+              "cta": {
+                "label": "探索青年创新",
+                "href": "/impact/#learning",
+                "style": "text"
+              }
+            },
+            {
+              "id": "community",
+              "title": "社区与国际合作",
+              "body": "连接地方社区与合作机构，探索可共同参与的发展机会。",
+              "asset": "agenda-community.svg",
+              "cta": {
+                "label": "探索社区合作",
+                "href": "/impact/#community",
+                "style": "text"
+              }
+            }
+          ]
+        },
+        {
+          "id": "participation-pathways",
+          "kind": "pathways",
+          "eyebrow": "参与方式",
+          "title": "在全球青年社区找到自己的位置。",
+          "lead": "选择适合你的参与入口。",
+          "items": [
+            {
+              "eyebrow": "面向青年",
+              "title": "探索国际机会",
+              "body": "发现国际机会、了解申请条件，为下一步行动做好准备。",
+              "cta": {
+                "label": "探索 YOUTH UNI",
+                "href": "https://www.youthuni.com/",
+                "style": "text"
+              },
+              "icon": "youth"
+            },
+            {
+              "eyebrow": "面向各地团队",
+              "title": "连接本地社区",
+              "body": "介绍自己、所在国家和希望参与的方向。",
+              "cta": {
+                "label": "连接国家团队",
+                "href": "/people/",
+                "style": "text"
+              },
+              "icon": "local"
+            },
+            {
+              "eyebrow": "面向机构",
+              "title": "共建国际合作",
+              "body": "分享挑战、资源或合作提案，探索青年共创。",
+              "cta": {
+                "label": "探讨机构合作",
+                "href": "/contact/?topic=partnership&area=institution",
+                "style": "text"
+              },
+              "icon": "partner"
+            }
+          ]
+        },
+        {
+          "id": "home-ai",
+          "kind": "ai-feature",
+          "eyebrow": "04 / 青年与 AI",
+          "title": "携手青年，共创 AI 时代。",
+          "lead": "从能力接入、人才培养，到研究、创业与社区创新，让 AI 成为共同的发展机会。",
+          "cta": {
+            "label": "探索青年与 AI",
+            "href": "/ai/",
+            "style": "light"
+          },
+          "dataSource": "aiAreas"
+        },
+        {
+          "id": "home-action",
+          "kind": "cases",
+          "eyebrow": "05 / SYC 行动",
+          "title": "让共同愿景走向行动。",
+          "lead": "",
+          "dataSource": "cases",
+          "ids": [
+            "qiandao",
+            "brussels"
+          ],
+          "mode": "featured",
+          "cta": {
+            "label": "查看全部行动",
+            "href": "/impact/",
+            "style": "text"
+          }
+        },
+        {
+          "id": "home-partners",
+          "kind": "partners",
+          "eyebrow": "06 / 全球合作",
+          "title": "共同愿景，共同进步。",
+          "lead": "了解已宣布的合作，并探索新的共同工作方式。",
+          "dataSource": "partners",
+          "mode": "compact",
+          "cta": {
+            "label": "了解合作方式",
+            "href": "/partnerships/",
+            "style": "text"
+          }
+        },
+        {
+          "id": "closing",
+          "kind": "cta",
+          "eyebrow": "连接 SYC",
+          "title": "让连接跨越国界。",
+          "lead": "联系 SYC，或探索适合你的国际机会。",
+          "ctas": [
+            {
+              "label": "与我们合作",
+              "href": "/contact/?topic=partnership",
+              "style": "primary"
+            },
+            {
+              "label": "联系我们",
+              "href": "/contact/?topic=general",
+              "style": "secondary"
+            }
+          ]
+        }
+      ]
+    },
+    "about": {
+      "id": "about",
+      "route": "/about/",
+      "seo": {
+        "title": "关于 SYC｜新加坡青年联盟",
+        "description": "了解新加坡青年联盟的使命、全球青年网络、AI 原生协作方式与发展历程。"
+      },
+      "sections": [
+        {
+          "id": "about-hero",
+          "kind": "page-head",
+          "eyebrow": "关于 SYC",
+          "title": "立足新加坡，连接世界。",
+          "lead": "连接全球青年、机构和机会，共同探索 AI 时代的国际青年组织。"
+        },
+        {
+          "id": "about-identity",
+          "kind": "statement",
+          "eyebrow": "我们是谁",
+          "title": "全球社区，本地根基。",
+          "lead": "新加坡青年联盟（SYC）连接不同文化背景的青年与合作伙伴。我们将青年发展、国际交流与创新协作相结合，以 AI 为核心战略议题及推动合作的实践方式。",
+          "secondaryLead": "我们相信，青年应有更多机会了解世界、服务社区，并参与塑造身边的变化。"
+        },
+        {
+          "id": "about-mission",
+          "kind": "cards",
+          "eyebrow": "使命与愿景",
+          "title": "让机会跨越边界。",
+          "lead": "",
+          "items": [
+            {
+              "id": "mission",
+              "title": "我们的使命",
+              "body": "拓展各国青年之间有意义的连接、发展机会与协作路径。"
+            },
+            {
+              "id": "vision",
+              "title": "我们的愿景",
+              "body": "建设更加互联、包容的世界，让青年参与塑造科技与社会的未来。"
+            }
+          ]
+        },
+        {
+          "id": "about-values",
+          "kind": "cards",
+          "eyebrow": "我们的价值理念",
+          "title": "三项理念指引我们的行动。",
+          "lead": "",
+          "items": [
+            {
+              "id": "opportunity",
+              "title": "机会",
+              "body": "让有价值的信息与发展路径更容易被发现。"
+            },
+            {
+              "id": "connection",
+              "title": "连接",
+              "body": "建立跨文化、跨学科、跨机构的连接。"
+            },
+            {
+              "id": "contribution",
+              "title": "贡献",
+              "body": "鼓励青年参与与地方需求相结合的实际行动。"
+            }
+          ]
+        },
+        {
+          "id": "about-method",
+          "kind": "flow",
+          "eyebrow": "我们的工作方式",
+          "title": "从全球连接到本地行动。",
+          "lead": "",
+          "items": [
+            {
+              "id": "people",
+              "title": "全球青年网络",
+              "body": "连接不同地域的青年与多元视角。"
+            },
+            {
+              "id": "institutions",
+              "title": "机构合作",
+              "body": "连接相关机构与资源能力。"
+            },
+            {
+              "id": "intelligence",
+              "title": "AI 赋能协作",
+              "body": "探索更有效的信息发现、资源匹配和协作方式。"
+            },
+            {
+              "id": "action",
+              "title": "本地行动",
+              "body": "围绕社区实际需求发展行动方案。"
+            }
+          ]
+        },
+        {
+          "id": "about-ai-native",
+          "kind": "cards",
+          "eyebrow": "我们的方式",
+          "title": "SYC 的 AI 原生理念。",
+          "lead": "AI 服务于组织使命，而青年及其建立的合作关系始终是核心。",
+          "items": [
+            {
+              "id": "knowledge",
+              "title": "知识与发现",
+              "body": "探索新工具，帮助青年获取信息、发现可能。"
+            },
+            {
+              "id": "matching",
+              "title": "人才与能力",
+              "body": "连接互补技能、创意和机构资源。"
+            },
+            {
+              "id": "coordination",
+              "title": "协作与协调",
+              "body": "探索跨语言、跨领域、跨国协作的新方式。"
+            }
+          ],
+          "cta": {
+            "label": "探索 AI 战略议程",
+            "href": "/ai/",
+            "style": "text"
+          }
+        },
+        {
+          "id": "about-journey",
+          "kind": "timeline",
+          "eyebrow": "发展历程",
+          "title": "代表性发展节点。",
+          "lead": "了解公开发布的项目与国际交流节点。",
+          "dataSource": "journey"
+        },
+        {
+          "id": "about-recognition",
+          "kind": "recognition",
+          "eyebrow": "国际认可",
+          "title": "项目层面的国际认可。",
+          "lead": "",
+          "dataSource": "approvedRecognition",
+          "hideWhenEmpty": true
+        },
+        {
+          "id": "closing",
+          "kind": "cta",
+          "eyebrow": "连接 SYC",
+          "title": "让连接跨越国界。",
+          "lead": "联系 SYC，或探索适合你的国际机会。",
+          "ctas": [
+            {
+              "label": "与我们合作",
+              "href": "/contact/?topic=partnership",
+              "style": "primary"
+            },
+            {
+              "label": "联系我们",
+              "href": "/contact/?topic=general",
+              "style": "secondary"
+            }
+          ]
+        }
+      ]
+    },
+    "network": {
+      "id": "network",
+      "route": "/network/",
+      "seo": {
+        "title": "全球网络｜新加坡青年联盟",
+        "description": "探索全球青年合作网络、国家连接与各国团队入口。"
+      },
+      "sections": [
+        {
+          "id": "network-hero",
+          "kind": "page-head",
+          "eyebrow": "全球网络",
+          "title": "连接世界，扎根本地。",
+          "lead": "选择国家，了解本地连接及团队信息。"
+        },
+        {
+          "id": "network-explorer",
+          "kind": "network-explorer",
+          "eyebrow": "探索全球网络",
+          "title": "探索全球网络",
+          "lead": "选择地图上的国家，或在下方目录中搜索。",
+          "dataSource": "countries",
+          "layout": "map-and-detail_then-full-width-directory",
+          "pageSize": 12,
+          "compactHeader": true
+        },
+        {
+          "id": "closing",
+          "kind": "cta",
+          "eyebrow": "连接 SYC",
+          "title": "让连接跨越国界。",
+          "lead": "联系 SYC，或探索适合你的国际机会。",
+          "ctas": [
+            {
+              "label": "与我们合作",
+              "href": "/contact/?topic=partnership",
+              "style": "primary"
+            },
+            {
+              "label": "联系我们",
+              "href": "/contact/?topic=general",
+              "style": "secondary"
+            }
+          ]
+        }
+      ]
+    },
+    "teams": {
+      "id": "teams",
+      "route": "/people/",
+      "seo": {
+        "title": "各国团队｜新加坡青年联盟",
+        "description": "认识已公开的各国青年团队成员，探索本地青年连接。"
+      },
+      "sections": [
+        {
+          "id": "teams-hero",
+          "kind": "page-head",
+          "eyebrow": "各国团队",
+          "title": "各国青年团队",
+          "lead": "探索本地连接、已公开团队信息与参与方式。"
+        },
+        {
+          "id": "teams-directory",
+          "kind": "directory",
+          "eyebrow": "国家团队名录",
+          "title": "国家团队名录",
+          "lead": "按国家、地区、成员姓名或职位浏览各国团队。",
+          "dataSource": "publishedCountryTeams",
+          "pageSize": 12
+        },
+        {
+          "id": "teams-participation",
+          "kind": "statement",
+          "eyebrow": "参与其中",
+          "title": "让本地视角融入全球社区。",
+          "lead": "关注青年交流、社区项目或跨境协作？欢迎告诉我们你所在的地区，以及希望参与或贡献的方向。",
+          "cta": {
+            "label": "联系 SYC",
+            "href": "/contact/?topic=general&area=country-team",
+            "style": "primary"
+          }
+        }
+      ]
+    },
+    "ai": {
+      "id": "ai",
+      "route": "/ai/",
+      "seo": {
+        "title": "青年与 AI｜新加坡青年联盟",
+        "description": "探索 SYC 以青年为中心的 AI 议程：能力接入、学习、研究、创业、国际交流与社区创新。"
+      },
+      "sections": [
+        {
+          "id": "ai-hero",
+          "kind": "ai-hero",
+          "eyebrow": "青年与 AI · 共同未来",
+          "title": "让 AI 服务于共同未来。",
+          "lead": "连接青年与机构，共同探索 AI、提升能力与开展共创。",
+          "cta": {
+            "label": "了解战略议程",
+            "href": "/ai/#ai-areas",
+            "style": "light"
+          },
+          "dataSource": "aiAreas"
+        },
+        {
+          "id": "ai-areas",
+          "kind": "ai-areas",
+          "eyebrow": "SYC AI Lab",
+          "title": "六大方向，一个共同愿景。",
+          "lead": "以下是组织重点探索与合作方向，具体活动将在具备实施条件时另行公布。",
+          "items": [
+            {
+              "id": "access",
+              "title": "AI 基础设施与能力接入",
+              "body": "拓展青年获取和探索 AI 能力与资源的路径。",
+              "topics": [
+                "算力、模型与工具",
+                "共享实验资源",
+                "技术伙伴协作"
+              ],
+              "cta": {
+                "label": "探讨合作方向",
+                "href": "/contact/?topic=partnership&area=access",
+                "style": "text"
+              }
+            },
+            {
+              "id": "talent",
+              "title": "人才培养与学习",
+              "body": "帮助青年培养实用能力与审慎使用 AI 的判断力。",
+              "topics": [
+                "学习路径",
+                "导师与工作坊",
+                "数字与 AI 素养"
+              ],
+              "cta": {
+                "label": "探讨合作方向",
+                "href": "/contact/?topic=partnership&area=talent",
+                "style": "text"
+              }
+            },
+            {
+              "id": "research",
+              "title": "研究与共创",
+              "body": "连接不同国家与学科，共同探索值得解决的问题。",
+              "topics": [
+                "研究交流",
+                "开放挑战与原型",
+                "跨境项目团队"
+              ],
+              "cta": {
+                "label": "探讨合作方向",
+                "href": "/contact/?topic=partnership&area=research",
+                "style": "text"
+              }
+            },
+            {
+              "id": "venture",
+              "title": "创业与创新",
+              "body": "支持青年将创新想法逐步转化为可实践的项目。",
+              "topics": [
+                "创意发展",
+                "产业与导师连接",
+                "试点与市场探索"
+              ],
+              "cta": {
+                "label": "探讨合作方向",
+                "href": "/contact/?topic=partnership&area=venture",
+                "style": "text"
+              }
+            },
+            {
+              "id": "mobility",
+              "title": "全球交流与流动",
+              "body": "推动跨国学习、创新协作与文化交流相互连接。",
+              "topics": [
+                "学习访问与交流",
+                "创新驻留",
+                "国际共创"
+              ],
+              "cta": {
+                "label": "探讨合作方向",
+                "href": "/contact/?topic=partnership&area=mobility",
+                "style": "text"
+              }
+            },
+            {
+              "id": "regional",
+              "title": "社区与区域创新",
+              "body": "探索回应地方需求、让本地社区共同参与的 AI 应用。",
+              "topics": [
+                "社区共创议题",
+                "城市与乡村试点",
+                "文化与地方发展"
+              ],
+              "cta": {
+                "label": "探讨合作方向",
+                "href": "/contact/?topic=partnership&area=regional",
+                "style": "text"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ai-pathway",
+          "kind": "flow",
+          "eyebrow": "从潜力到行动",
+          "title": "连接资源、人才与真实需求。",
+          "lead": "",
+          "items": [
+            {
+              "id": "resources",
+              "title": "资源与能力",
+              "body": "连接相关技术资源与学习机会。"
+            },
+            {
+              "id": "talent",
+              "title": "青年与人才",
+              "body": "连接兴趣与技能互补的青年。"
+            },
+            {
+              "id": "build",
+              "title": "研究与创新创业",
+              "body": "通过共创与实践实验探索创意。"
+            },
+            {
+              "id": "collaborate",
+              "title": "国际协作",
+              "body": "与相关机构及社区共同发展行动方案。"
+            },
+            {
+              "id": "local",
+              "title": "地方行动",
+              "body": "从真实应用和社区需求中积累经验。"
+            }
+          ]
+        },
+        {
+          "id": "ai-responsible",
+          "kind": "cards",
+          "eyebrow": "负责任与包容的 AI",
+          "title": "始终以人为中心。",
+          "lead": "我们的协作原则将人的自主性与负责任参与置于首位。",
+          "items": [
+            {
+              "id": "access",
+              "title": "包容的机会",
+              "body": "努力拓展不同背景、不同地区青年的参与机会。"
+            },
+            {
+              "id": "agency",
+              "title": "人的自主性",
+              "body": "鼓励批判性思考、知情决策与人工监督。"
+            },
+            {
+              "id": "trust",
+              "title": "负责任使用",
+              "body": "尊重隐私、知识产权及各项合作的规则。"
+            }
+          ]
+        },
+        {
+          "id": "ai-participate",
+          "kind": "cards",
+          "eyebrow": "参与路径",
+          "title": "让你的视角参与其中。",
+          "lead": "",
+          "items": [
+            {
+              "id": "youth",
+              "title": "面向青年",
+              "body": "探索学习、交流与青年创新路径。",
+              "cta": {
+                "label": "联系我们",
+                "href": "/contact/?topic=general&area=youth",
+                "style": "text"
+              }
+            },
+            {
+              "id": "research",
+              "title": "面向机构与产业",
+              "body": "探索联合议题、相关资源与知识交流。",
+              "cta": {
+                "label": "探讨合作",
+                "href": "/contact/?topic=partnership&area=institution",
+                "style": "text"
+              }
+            },
+            {
+              "id": "city",
+              "title": "面向城市与社区",
+              "body": "围绕地方问题与社区需求探索实践试点。",
+              "cta": {
+                "label": "探讨地方试点",
+                "href": "/contact/?topic=partnership&area=regional",
+                "style": "text"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ai-practice",
+          "kind": "cases",
+          "eyebrow": "代表性实践",
+          "title": "战略议程的实践探索。",
+          "lead": "",
+          "dataSource": "cases",
+          "ids": [
+            "qiandao",
+            "opportunities"
+          ],
+          "mode": "compact",
+          "cta": {
+            "label": "查看我们的行动",
+            "href": "/impact/",
+            "style": "text"
+          }
+        },
+        {
+          "id": "ai-ecosystem",
+          "kind": "statement",
+          "eyebrow": "组织生态",
+          "title": "数字实践服务组织使命。",
+          "lead": "探索机会发现、社区连接与跨国协作等数字实践。",
+          "cta": {
+            "label": "了解组织生态",
+            "href": "/impact/#ecosystem",
+            "style": "primary"
+          }
+        },
+        {
+          "id": "closing",
+          "kind": "cta",
+          "eyebrow": "连接 SYC",
+          "title": "让连接跨越国界。",
+          "lead": "联系 SYC，或探索适合你的国际机会。",
+          "ctas": [
+            {
+              "label": "与我们合作",
+              "href": "/contact/?topic=partnership",
+              "style": "primary"
+            },
+            {
+              "label": "联系我们",
+              "href": "/contact/?topic=general",
+              "style": "secondary"
+            }
+          ]
+        }
+      ]
+    },
+    "work": {
+      "id": "work",
+      "route": "/impact/",
+      "seo": {
+        "title": "我们的行动｜新加坡青年联盟",
+        "description": "探索新加坡青年联盟的代表性青年项目、国际交流与数字生态。"
+      },
+      "sections": [
+        {
+          "id": "work-hero",
+          "kind": "page-head",
+          "eyebrow": "我们的行动",
+          "title": "让共同愿景走向行动。",
+          "lead": "通过青年项目与地方连接，推动青年发展、创新和国际合作。"
+        },
+        {
+          "id": "work-agenda",
+          "kind": "agenda",
+          "eyebrow": "行动方向",
+          "title": "三个相互连接的行动方向。",
+          "lead": "",
+          "items": [
+            {
+              "id": "exchange",
+              "title": "国际青年交流",
+              "body": "探索跨文化学习、国际交流与对话机会。",
+              "asset": "agenda-exchange.svg",
+              "cta": {
+                "label": "探索国际机会",
+                "href": "https://www.youthuni.com/",
+                "style": "text"
+              }
+            },
+            {
+              "id": "learning",
+              "title": "学习与创新",
+              "body": "围绕实际议题连接青年、知识与新兴技术。",
+              "asset": "agenda-learning.svg",
+              "cta": {
+                "label": "探索青年与 AI",
+                "href": "/ai/",
+                "style": "text"
+              }
+            },
+            {
+              "id": "community",
+              "title": "社区与国际合作",
+              "body": "与地方社区和相关机构共同探索合作创意。",
+              "asset": "agenda-community.svg",
+              "cta": {
+                "label": "探讨机构合作",
+                "href": "/contact/?topic=partnership&area=community",
+                "style": "text"
+              }
+            }
+          ]
+        },
+        {
+          "id": "selected-initiatives",
+          "kind": "cases",
+          "eyebrow": "代表性项目与交流",
+          "title": "合作实践与国际交流",
+          "lead": "了解已宣布的合作、国际交流和数字平台实践。",
+          "dataSource": "cases",
+          "mode": "editorial-filter"
+        },
+        {
+          "id": "ecosystem",
+          "kind": "platforms",
+          "eyebrow": "组织生态",
+          "title": "不同实践，共同的青年使命。",
+          "lead": "SYC 连接国际青年与机构关系；各平台支持组织使命的不同环节。",
+          "dataSource": "platforms",
+          "mode": "full"
+        },
+        {
+          "id": "closing",
+          "kind": "cta",
+          "eyebrow": "连接 SYC",
+          "title": "让连接跨越国界。",
+          "lead": "联系 SYC，或探索适合你的国际机会。",
+          "ctas": [
+            {
+              "label": "与我们合作",
+              "href": "/contact/?topic=partnership",
+              "style": "primary"
+            },
+            {
+              "label": "联系我们",
+              "href": "/contact/?topic=general",
+              "style": "secondary"
+            }
+          ]
+        }
+      ]
+    },
+    "partners": {
+      "id": "partners",
+      "route": "/partnerships/",
+      "seo": {
+        "title": "国际合作｜新加坡青年联盟",
+        "description": "了解已公开宣布的合作，以及青年组织、机构、企业和地方社区如何与 SYC 合作。"
+      },
+      "sections": [
+        {
+          "id": "partners-hero",
+          "kind": "page-head",
+          "eyebrow": "国际合作",
+          "title": "共同目标，共同行动。",
+          "lead": "我们期待与希望为全球青年创造有意义机会的机构开展合作。"
+        },
+        {
+          "id": "partners-confirmed",
+          "kind": "partners",
+          "eyebrow": "代表性合作",
+          "title": "构建跨国合作关系。",
+          "lead": "了解 SYC 已公开宣布的合作。每项合作关系以相应项目说明为准。",
+          "dataSource": "partners",
+          "mode": "full"
+        },
+        {
+          "id": "partners-types",
+          "kind": "cards",
+          "eyebrow": "合作对象",
+          "title": "让不同能力共同参与。",
+          "lead": "我们欢迎围绕以下方向开展交流。这些是潜在合作路径，而非现有合作机构名单。",
+          "items": [
+            {
+              "id": "university",
+              "title": "高校与研究机构",
+              "body": "探索共同学习、研究交流与青年共创。",
+              "topics": [
+                "学习与研究交流",
+                "联合议题"
+              ],
+              "cta": {
+                "label": "探讨合作",
+                "href": "/contact/?topic=partnership&area=university",
+                "style": "text"
+              }
+            },
+            {
+              "id": "community",
+              "title": "青年组织与社区",
+              "body": "连接本地青年网络，探索有意义的参与机会。",
+              "topics": [
+                "社区连接",
+                "青年交流"
+              ],
+              "cta": {
+                "label": "探讨合作",
+                "href": "/contact/?topic=partnership&area=community",
+                "style": "text"
+              }
+            },
+            {
+              "id": "industry",
+              "title": "科技与产业伙伴",
+              "body": "探索技术能力、知识资源与实践创新议题的连接。",
+              "topics": [
+                "技能与技术资源",
+                "应用创新"
+              ],
+              "cta": {
+                "label": "探讨合作",
+                "href": "/contact/?topic=partnership&area=industry",
+                "style": "text"
+              }
+            },
+            {
+              "id": "city",
+              "title": "城市与地方机构",
+              "body": "探索贴合地方需求的试点、文化交流与社区创新。",
+              "topics": [
+                "地方议题",
+                "青年与社区发展"
+              ],
+              "cta": {
+                "label": "探讨合作",
+                "href": "/contact/?topic=partnership&area=city",
+                "style": "text"
+              }
+            }
+          ]
+        },
+        {
+          "id": "partners-process",
+          "kind": "flow",
+          "eyebrow": "合作方式",
+          "title": "从交流走向共同方案。",
+          "lead": "",
+          "items": [
+            {
+              "id": "connect",
+              "title": "初步连接",
+              "body": "介绍目标、背景及可提供的资源。"
+            },
+            {
+              "id": "explore",
+              "title": "共同探索",
+              "body": "梳理共同机会及潜在合作方向。"
+            },
+            {
+              "id": "plan",
+              "title": "形成方案",
+              "body": "讨论合作范围、分工、保障措施与可行的下一步。"
+            }
+          ]
+        },
+        {
+          "id": "partners-cta",
+          "kind": "cta",
+          "eyebrow": "机构合作",
+          "title": "共同探索可以实现的合作。",
+          "lead": "欢迎介绍贵机构以及希望探索的合作方向。",
+          "ctas": [
+            {
+              "label": "与我们合作",
+              "href": "/contact/?topic=partnership",
+              "style": "primary"
+            },
+            {
+              "label": "发送合作邮件",
+              "href": "mailto:partner@singaporeyouth.com",
+              "style": "secondary"
+            }
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "id": "contact",
+      "route": "/contact/",
+      "seo": {
+        "title": "联系我们｜新加坡青年联盟",
+        "description": "联系新加坡青年联盟，咨询青年参与、各国团队及机构合作。"
+      },
+      "sections": [
+        {
+          "id": "contact-hero",
+          "kind": "page-head",
+          "eyebrow": "联系我们",
+          "title": "让合作从一次对话开始。",
+          "lead": "选择最适合你的联系渠道。"
+        },
+        {
+          "id": "contact-main",
+          "kind": "contact-form",
+          "eyebrow": "联系 SYC",
+          "title": "建立联系。",
+          "lead": "",
+          "items": [
+            {
+              "id": "general",
+              "title": "一般咨询",
+              "body": "青年参与、各国团队、机会及其他一般咨询。",
+              "email": "contact@singaporeyouth.com"
+            },
+            {
+              "id": "partnership",
+              "title": "机构合作",
+              "body": "联合项目、机构协作与合作提案。",
+              "email": "partner@singaporeyouth.com"
+            }
+          ]
+        },
+        {
+          "id": "contact-faq",
+          "kind": "faq",
+          "eyebrow": "常见问题",
+          "title": "联系前的常见问题。",
+          "lead": "",
+          "items": [
+            {
+              "id": "join",
+              "question": "如何与 SYC 建立联系？",
+              "answer": "可通过一般咨询邮箱介绍自己、所在国家及感兴趣的方向。如需了解国际机会，可访问 YOUTH UNI。",
+              "cta": {
+                "label": "访问 YOUTH UNI",
+                "href": "https://www.youthuni.com/",
+                "style": "text"
+              }
+            },
+            {
+              "id": "team",
+              "question": "如何查找各国团队？",
+              "answer": "通过各国团队名录查看已公开的成员与职位。如相关资料尚未发布，请联系 SYC 咨询。",
+              "cta": {
+                "label": "查看各国团队",
+                "href": "/people/",
+                "style": "text"
+              }
+            },
+            {
+              "id": "collab",
+              "question": "机构如何提出合作？",
+              "answer": "请向合作邮箱发送机构简介、所在地、拟合作目标及能够提供的资源或合作方信息。"
+            },
+            {
+              "id": "opps",
+              "question": "SYC 是否保证项目入选？",
+              "answer": "不保证。项目主办方独立作出遴选决定；信息与申请支持旨在帮助做好准备，不保证入选、资助或签证结果。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "datasets": {
+    "metrics": [
+      {
+        "id": "countries",
+        "value": "36+",
+        "label": "国家及地区合作网络",
+        "sourceIds": [
+          "s01",
+          "s05"
+        ],
+        "publish": "organisation_reported"
+      },
+      {
+        "id": "reach",
+        "value": "430万+",
+        "label": "青年生态网络触达",
+        "sourceIds": [
+          "s01",
+          "s05"
+        ],
+        "publish": "organisation_reported"
+      },
+      {
+        "id": "roots",
+        "value": "新加坡",
+        "label": "立足本地，连接全球。",
+        "publish": "brand_position"
+      }
+    ],
+    "cases": [
+      {
+        "id": "qiandao",
+        "kind": "initiative",
+        "stage": "announced_partnership",
+        "title": "国际青年 AI＋文旅合作",
+        "subtitle": "从目的地访客，到地方发展的共创者。",
+        "location": "中国浙江·千岛湖",
+        "date": "2026-08-15",
+        "dateLabel": "2026年8月15日",
+        "statusLabel": "已宣布合作",
+        "summary": "SYC 在千岛湖宣布战略合作，探索以青年共创推动文旅、文化与地方发展的创新路径。",
+        "context": "文旅目的地可以成为青年学习、创作与地方社区协作的真实场景。项目希望在短期访问之外，探索更深入的青年流动与共创模式。",
+        "role": "SYC 宣布与千岛湖阿尔法城全球青年小镇发展中心开展合作，拟通过国际青年网络与相关创新资源支持项目。",
+        "next": "双方宣布的合作方向包括梳理地方需求、设计试点概念和探索青年共创机会。具体项目安排及成果以进一步推进情况为准。",
+        "themes": [
+          "青年流动",
+          "AI 与文旅",
+          "地方创新"
+        ],
+        "sourceIds": [
+          "s02"
+        ],
+        "partnerIds": [
+          "alpha"
+        ],
+        "visual": "editorial_typographic",
+        "cta": {
+          "label": "了解项目",
+          "href": "/impact/#qiandao",
+          "style": "text"
+        },
+        "sourceLabel": "阅读 SYC 合作公告",
+        "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/from-visitors-to-co-creators-launching",
+        "publish": "first_party_reported"
+      },
+      {
+        "id": "brussels",
+        "kind": "engagement",
+        "stage": "reported_participation",
+        "title": "全球 AI 合作中的青年视角",
+        "subtitle": "连接青年创新与国际对话。",
+        "location": "比利时·布鲁塞尔",
+        "date": "2026-06-24",
+        "dateLabel": "2026年6月24日",
+        "statusLabel": "国际交流",
+        "summary": "SYC 发布参与第十二届欧洲论坛的交流记录，探讨青年在跨境 AI 合作中的角色。",
+        "context": "论坛围绕中欧 AI 合作机会展开讨论，汇集政策、产业及研究领域的不同视角。",
+        "role": "根据组织公开记录，SYC 代表参与了相关交流，在国际合作背景下探讨青年创新。",
+        "next": "SYC 持续探索青年参与、能力发展和负责任 AI 如何服务跨境协作。参会经历不代表与论坛或参会机构建立合作关系。",
+        "themes": [
+          "国际对话",
+          "青年与 AI",
+          "跨境协作"
+        ],
+        "sourceIds": [
+          "s03",
+          "s06"
+        ],
+        "partnerIds": [],
+        "visual": "editorial_typographic",
+        "cta": {
+          "label": "了解交流",
+          "href": "/impact/#brussels",
+          "style": "text"
+        },
+        "sourceLabel": "阅读 SYC 论坛记录",
+        "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/from-brussels-ai-youth-and-the-future",
+        "publish": "first_party_reported"
+      },
+      {
+        "id": "opportunities",
+        "kind": "platform",
+        "stage": "live_public_service",
+        "title": "连接全球机会",
+        "subtitle": "帮助青年迈出下一步。",
+        "location": "数字项目·全球",
+        "date": "",
+        "dateLabel": "持续运营的平台",
+        "statusLabel": "公开平台",
+        "summary": "YOUTH UNI 帮助青年探索国际机会、了解基础条件并做好下一步准备。",
+        "context": "跨国机会信息往往分散在不同机构与渠道。更清晰的发现与申请准备路径有助于降低信息门槛。",
+        "role": "YOUTH UNI 是 SYC 生态的一部分。其公开网站提供机会浏览、官方申请入口与基础条件核对，并提供可选申请准备支持。",
+        "next": "平台支持青年作出更有依据的选择。申请者仍需核对官方要求，平台不保证入选、资助或签证结果。",
+        "themes": [
+          "机会获取",
+          "青年发展",
+          "申请准备"
+        ],
+        "sourceIds": [
+          "s05"
+        ],
+        "partnerIds": [],
+        "visual": "editorial_typographic",
+        "cta": {
+          "label": "了解项目",
+          "href": "/impact/#opportunities",
+          "style": "text"
+        },
+        "sourceLabel": "访问 YOUTH UNI",
+        "sourceUrl": "https://www.youthuni.com/",
+        "publish": "public_site_reviewed"
+      }
+    ],
+    "partners": [
+      {
+        "id": "alpha",
+        "name": "千岛湖阿尔法城全球青年小镇发展中心",
+        "relationship": "已宣布战略合作",
+        "summary": "探索国际青年参与 AI、文旅与地方创新。",
+        "sourceIds": [
+          "s02"
+        ],
+        "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/from-visitors-to-co-creators-launching",
+        "date": "2026-08-15",
+        "logo": null,
+        "logoApproved": false,
+        "caseId": "qiandao",
+        "publish": "first_party_reported",
+        "cta": {
+          "label": "了解合作",
+          "href": "/impact/#qiandao",
+          "style": "text"
+        }
+      },
+      {
+        "id": "zhongshu",
+        "name": "浙江中数引擎科技有限公司",
+        "relationship": "已宣布联合研发",
+        "summary": "根据 SYC 公开公告，共同推进面向青年的 AI 协作框架研发。",
+        "sourceIds": [
+          "s04"
+        ],
+        "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/china-singapore-joint-ai-ecosystem",
+        "date": "2026-04-06",
+        "logo": null,
+        "logoApproved": false,
+        "caseId": null,
+        "publish": "first_party_reported",
+        "cta": {
+          "label": "阅读合作公告",
+          "href": "https://singaporeyouthcommunity.substack.com/p/china-singapore-joint-ai-ecosystem",
+          "style": "text"
+        }
+      }
+    ],
+    "journey": [
+      {
+        "id": "2026-04-06",
+        "date": "2026-04-06",
+        "label": "2026年4月",
+        "title": "联合创新框架",
+        "body": "SYC 宣布与浙江中数引擎共同研发面向青年发展的 AI 生态框架。",
+        "sourceId": "s04",
+        "url": "https://singaporeyouthcommunity.substack.com/p/china-singapore-joint-ai-ecosystem"
+      },
+      {
+        "id": "2026-04-09",
+        "date": "2026-04-09",
+        "label": "2026年4月",
+        "title": "公开青年发展议程",
+        "body": "SYC 通过公开通讯介绍全球青年网络及连接国际机会的使命。",
+        "sourceId": "s01",
+        "url": "https://singaporeyouthcommunity.substack.com/p/hello-from-singapore-youth-community"
+      },
+      {
+        "id": "2026-06-24",
+        "date": "2026-06-24",
+        "label": "2026年6月",
+        "title": "布鲁塞尔国际交流",
+        "body": "SYC 发布参与第十二届欧洲论坛、交流 AI 合作议题的记录。",
+        "sourceId": "s03",
+        "url": "https://singaporeyouthcommunity.substack.com/p/from-brussels-ai-youth-and-the-future"
+      },
+      {
+        "id": "2026-08-15",
+        "date": "2026-08-15",
+        "label": "2026年8月",
+        "title": "全球共创的地方场景",
+        "body": "SYC 在千岛湖宣布聚焦青年、AI 与文旅的战略合作。",
+        "sourceId": "s02",
+        "url": "https://singaporeyouthcommunity.substack.com/p/from-visitors-to-co-creators-launching"
+      }
+    ],
+    "platforms": [
+      {
+        "id": "youth-uni",
+        "title": "YOUTH UNI",
+        "body": "发现国际机会，核对基础申请条件，并更有条理地准备申请。",
+        "tag": "发现全球机会",
+        "url": "https://www.youthuni.com/",
+        "status": "public_site_reviewed",
+        "sourceIds": [
+          "s05"
+        ],
+        "cta": {
+          "label": "访问 YOUTH UNI",
+          "href": "https://www.youthuni.com/",
+          "style": "text"
+        }
+      },
+      {
+        "id": "youth-x-uni",
+        "title": "YOUTH X UNI",
+        "body": "面向全球青年社区的连接计划，聚焦本地网络、共享空间与跨地域社区生活。",
+        "tag": "连接青年社区",
+        "url": "https://www.youthxuni.com/",
+        "status": "positioning_link_check",
+        "sourceIds": [
+          "s02",
+          "s05"
+        ],
+        "cta": {
+          "label": "访问 YOUTH X UNI",
+          "href": "https://www.youthxuni.com/",
+          "style": "text"
+        }
+      },
+      {
+        "id": "youth-x",
+        "title": "YOUTH X",
+        "body": "连接机构与青年创新者，围绕地方需求探索 AI 试点与合作的路径。",
+        "tag": "连接合作需求",
+        "url": "https://www.youthx.uno/",
+        "status": "positioning_link_check",
+        "sourceIds": [
+          "s02"
+        ],
+        "cta": {
+          "label": "访问 YOUTH X",
+          "href": "https://www.youthx.uno/",
+          "style": "text"
+        }
+      },
+      {
+        "id": "youth-ai-os",
+        "title": "YOUTH AI OS",
+        "body": "连接知识、人才、机会和协作项目的智能能力框架。",
+        "tag": "支撑智能协作",
+        "url": "https://www.youthaios.xyz/",
+        "status": "positioning_link_check",
+        "sourceIds": [
+          "s02",
+          "s04"
+        ],
+        "cta": {
+          "label": "访问 YOUTH AI OS",
+          "href": "https://www.youthaios.xyz/",
+          "style": "text"
+        }
+      }
+    ],
+    "aiAreas": [
+      {
+        "id": "access",
+        "title": "AI 基础设施与能力接入",
+        "body": "拓展青年获取和探索 AI 能力与资源的路径。",
+        "topics": [
+          "算力、模型与工具",
+          "共享实验资源",
+          "技术伙伴协作"
+        ],
+        "cta": {
+          "label": "探讨合作方向",
+          "href": "/contact/?topic=partnership&area=access",
+          "style": "text"
+        }
+      },
+      {
+        "id": "talent",
+        "title": "人才培养与学习",
+        "body": "帮助青年培养实用能力与审慎使用 AI 的判断力。",
+        "topics": [
+          "学习路径",
+          "导师与工作坊",
+          "数字与 AI 素养"
+        ],
+        "cta": {
+          "label": "探讨合作方向",
+          "href": "/contact/?topic=partnership&area=talent",
+          "style": "text"
+        }
+      },
+      {
+        "id": "research",
+        "title": "研究与共创",
+        "body": "连接不同国家与学科，共同探索值得解决的问题。",
+        "topics": [
+          "研究交流",
+          "开放挑战与原型",
+          "跨境项目团队"
+        ],
+        "cta": {
+          "label": "探讨合作方向",
+          "href": "/contact/?topic=partnership&area=research",
+          "style": "text"
+        }
+      },
+      {
+        "id": "venture",
+        "title": "创业与创新",
+        "body": "支持青年将创新想法逐步转化为可实践的项目。",
+        "topics": [
+          "创意发展",
+          "产业与导师连接",
+          "试点与市场探索"
+        ],
+        "cta": {
+          "label": "探讨合作方向",
+          "href": "/contact/?topic=partnership&area=venture",
+          "style": "text"
+        }
+      },
+      {
+        "id": "mobility",
+        "title": "全球交流与流动",
+        "body": "推动跨国学习、创新协作与文化交流相互连接。",
+        "topics": [
+          "学习访问与交流",
+          "创新驻留",
+          "国际共创"
+        ],
+        "cta": {
+          "label": "探讨合作方向",
+          "href": "/contact/?topic=partnership&area=mobility",
+          "style": "text"
+        }
+      },
+      {
+        "id": "regional",
+        "title": "社区与区域创新",
+        "body": "探索回应地方需求、让本地社区共同参与的 AI 应用。",
+        "topics": [
+          "社区共创议题",
+          "城市与乡村试点",
+          "文化与地方发展"
+        ],
+        "cta": {
+          "label": "探讨合作方向",
+          "href": "/contact/?topic=partnership&area=regional",
+          "style": "text"
+        }
+      }
+    ],
+    "approvedRecognition": []
+  },
+  "v15": {
+    "community": "全球社区动态",
+    "storyHeadline": "从交流走向行动。",
+    "selectedStories": "精选故事",
+    "storySub": "青年携手，跨越国界。",
+    "connections": "国家与地区连接",
+    "exploreNetwork": "探索全球网络",
+    "purpose": "共同使命",
+    "aiHeading": "青年与人工智能",
+    "aiHeadline": "共同塑造未来。",
+    "agendaCTA": "了解战略议程",
+    "join": "加入交流",
+    "conceptCaption": "概念示意图，非活动实拍",
+    "editorialCaption": "编辑式插画，非实拍照片",
+    "logoCaption": "设计参考，非正式品牌原件",
+    "demoCaption": "设计演示：示例姓名并非正式任命。",
+    "draftStatus": "审阅稿，发布前须确认",
+    "draftTitle": "人工智能国际合作的产业交流",
+    "draftBody": "应中国电信邀请，SYC 参加了一次围绕跨境人工智能合作的产业交流。",
+    "draftPhotoNote": "活动照片由组织代表提供；发布前须核实活动信息及使用权限。",
+    "storiesCTA": "浏览故事",
+    "together": "携手合作",
+    "globalStories": "全球故事",
+    "morePaths": "更多参与方式",
+    "institutions": "面向机构",
+    "allTeams": "查看全部国家团队",
+    "missingRoster": "本参考稿未取得已批准的正式名录。",
+    "preview": "设计预览",
+    "safe": "公开版布局",
+    "demo": "示例名录",
+    "languages": "语言",
+    "concept": "概念示意图",
+    "initiativesCTA": "了解我们的行动",
+    "communityMotion": "活跃的全球社区"
+  }
+}

@@ -1,0 +1,105 @@
+---
+import { asV15Lang, getV15, ui, sect, ctaLink } from '../../../lib/v15';
+import {
+  networkCountries,
+  countryName,
+  regionLabel,
+  activeRegions,
+  confirmedMembersFor,
+  memberName,
+  memberRole,
+} from '../../../lib/v9';
+import PageHead from '../PageHead.astro';
+import { directoryPageHtml } from '../../../lib/v15-cards';
+
+const code = asV15Lang(Astro.props.lang);
+const content = getV15(code);
+const hero = sect(content, 'teams', 'teams-hero');
+const closing = sect(content, 'teams', 'teams-participation');
+const closeCta = ctaLink(code, closing.cta);
+
+// Teams are published only from the approved roster; nothing is inferred from the preview fixture.
+const rows = networkCountries.map((country: any) => ({
+  iso2: country.iso2,
+  name: countryName(country, code),
+  nameEn: country.nameEn,
+  regionId: country.regionId,
+  region: regionLabel(content, country.regionId),
+  members: confirmedMembersFor(country).map((member: any) => ({
+    name: memberName(member, code),
+    role: memberRole(member, code),
+  })),
+}));
+const regions = activeRegions(content);
+
+const PAGE_SIZE = 12;
+
+const directoryStrings = {
+  searchTeam: ui(content, 'searchTeam'),
+  allRegions: ui(content, 'allRegions'),
+  clear: ui(content, 'clear'),
+  teamResult: ui(content, 'teamResult'),
+  prevPage: ui(content, 'prevPage'),
+  nextPage: ui(content, 'nextPage'),
+  pageOf: ui(content, 'pageOf'),
+  emptySearchTitle: ui(content, 'emptySearchTitle'),
+  emptySearch: ui(content, 'emptySearch'),
+  countryTeamPending: ui(content, 'countryTeamPending'),
+  networkConnection: ui(content, 'networkConnection'),
+  enquireCountry: ui(content, 'enquireCountry'),
+};
+
+// Build-time first page: published roster rows render without JS and the client script
+// takes over for searching, region filtering and pagination.
+const firstPage = directoryPageHtml(rows, {
+  team: true,
+  pageSize: PAGE_SIZE,
+  strings: directoryStrings,
+});
+---
+
+<PageHead eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead} />
+
+<section class="band lightarea compact">
+  <div class="wrap">
+    <div class="mode-note">
+      <span>{ui(content, 'productionNote')}</span>
+    </div>
+    <div class="filters">
+      <label class="field search">
+        <span>{ui(content, 'searchTeam')}</span>
+        <input id="search" type="search" placeholder={ui(content, 'searchTeam')} autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>{ui(content, 'allRegions')}</span>
+        <select id="region">
+          <option value="">{ui(content, 'allRegions')}</option>
+          {regions.map((region: any) => <option value={region.id}>{region.label}</option>)}
+        </select>
+      </label>
+      <button class="button secondary" id="clear" type="button">{ui(content, 'clear')}</button>
+    </div>
+    <p class="small" id="count" aria-live="polite">{firstPage.count}</p>
+    <div class="teamgrid" id="directory" set:html={firstPage.grid}></div>
+    <div class="pager" id="pager" set:html={firstPage.pager}></div>
+  </div>
+</section>
+
+<section class="band closing compact">
+  <div class="wrap">
+    <div class="closing-inner">
+      <div>
+        <span class="overline">{closing.eyebrow}</span>
+        <h2>{closing.title}</h2>
+        {closing.lead && <p>{closing.lead}</p>}
+      </div>
+      {closeCta && <div class="actions"><a class="button" href={closeCta.href}>{closeCta.label}</a></div>}
+    </div>
+  </div>
+</section>
+
+<script
+  type="application/json"
+  id="v15-directory-data"
+  set:html={JSON.stringify({ team: true, pageSize: PAGE_SIZE, rows, strings: directoryStrings })}
+/>

@@ -1,0 +1,119 @@
+---
+import { asV15Lang, getV15, ui, sect, ctaLink } from '../../../lib/v15';
+import PageHead from '../PageHead.astro';
+import SectionHead from '../SectionHead.astro';
+
+const code = asV15Lang(Astro.props.lang);
+const content = getV15(code);
+const hero = sect(content, 'contact', 'contact-hero');
+const main = sect(content, 'contact', 'contact-main');
+const faq = sect(content, 'contact', 'contact-faq');
+const form = content.shared.contactForm;
+const routes = content.shared.contactRoutes;
+
+const formStrings = {
+  ...form,
+  ...routes,
+  generalRoute: routes.general,
+  partnershipRoute: routes.partnership,
+};
+---
+
+<PageHead eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead} />
+
+<section class="band lightarea compact">
+  <div class="wrap">
+    <div class="contact-layout">
+      <div>
+        <span class="overline">{main.eyebrow}</span>
+        <h2>{main.title}</h2>
+        <div style="margin-top:25px">
+          {
+            (main.items ?? []).map((item: any) => (
+              <article class="email-channel">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+                <a class="textlink" href={`mailto:${item.email}`}>
+                  {item.email}
+                </a>
+              </article>
+            ))
+          }
+        </div>
+        <p class="small" style="margin-top:26px">{ui(content, 'networkNotice')}</p>
+      </div>
+      <form class="form" id="contactForm" novalidate>
+        <h2>{form.title}</h2>
+        <label for="topic">{form.topic}</label>
+        <select id="topic">
+          <option value="general">{form.general}</option>
+          <option value="partnership">{form.partnership}</option>
+        </select>
+        <div id="recipient" aria-live="polite" class="small"></div>
+        <div class="row">
+          <div>
+            <label for="name">{form.name}</label>
+            <input id="name" placeholder={form.namePlaceholder} required />
+          </div>
+          <div>
+            <label for="organisation">{form.organisation}</label>
+            <input id="organisation" placeholder={form.organisationPlaceholder} />
+          </div>
+        </div>
+        <label for="email">{form.email}</label>
+        <input type="email" id="email" placeholder={form.emailPlaceholder} />
+        <label for="subject">{form.subject}</label>
+        <input id="subject" required />
+        <label for="message">{form.message}</label>
+        <textarea id="message" required placeholder={form.messagePlaceholder}></textarea>
+        <p class="small">{form.note} {form.privacyNote}</p>
+        <div class="actions">
+          <button type="submit" class="button">{form.openDraft}</button>
+          <button type="button" id="copyDraft" class="button secondary">{form.copyDraft}</button>
+        </div>
+        <p class="small" id="formStatus" aria-live="polite"></p>
+        <pre id="plainDraft" class="hidden"></pre>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="faq">
+      <SectionHead eyebrow={faq.eyebrow} title={faq.title} />
+      {
+        (faq.items ?? []).map((item: any) => {
+          const cta = ctaLink(code, item.cta);
+          return (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+              {cta && (
+                <a
+                  class="textlink"
+                  href={cta.href}
+                  target={cta.external ? '_blank' : undefined}
+                  rel={cta.external ? 'noopener' : undefined}
+                >
+                  {cta.label}
+                </a>
+              )}
+            </details>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+{(
+  <script
+    type="application/json"
+    id="v15-contact-data"
+    set:html={JSON.stringify({
+      strings: formStrings,
+      areas: content.shared.contactAreas ?? {},
+    })}
+  />
+)}

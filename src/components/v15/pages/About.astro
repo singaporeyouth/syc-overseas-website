@@ -1,0 +1,142 @@
+---
+import { asV15Lang, getV15, ui, v15, v15Href, sect, dataset, ctaLink } from '../../../lib/v15';
+import SectionHead from '../SectionHead.astro';
+
+const code = asV15Lang(Astro.props.lang);
+const content = getV15(code);
+
+const hero = sect(content, 'about', 'about-hero');
+const identity = sect(content, 'about', 'about-identity');
+const mission = sect(content, 'about', 'about-mission');
+const values = sect(content, 'about', 'about-values');
+const flow = sect(content, 'about', 'about-method');
+const journey = sect(content, 'about', 'about-journey');
+const recognition = sect(content, 'about', 'about-recognition');
+const closing = sect(content, 'about', 'closing');
+
+const journeyRows: any[] = dataset(content, 'journey') ?? [];
+const recognitionRows: any[] = dataset(content, 'approvedRecognition') ?? [];
+const missionBody = (mission.items ?? [])[0]?.body ?? '';
+const closeCtas = (closing.ctas ?? []).map((c: any) => ctaLink(code, c)).filter(Boolean) as any[];
+---
+
+<section class="band lightarea">
+  <div class="wrap">
+    <div class="aboutlead">
+      <div>
+        <span class="overline">{hero.eyebrow}</span>
+        <h1>{hero.title}</h1>
+        <p>{identity.lead}</p>
+      </div>
+      <figure class="about-photo">
+        <img src="/assets/v15/about-concept.webp" alt={v15(content, 'conceptCaption')} loading="lazy" />
+        <div class="photo-credit">{v15(content, 'conceptCaption')}</div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="purpose">
+      <div>
+        <span class="overline">{v15(content, 'purpose')}</span>
+        <h2>{mission.title}</h2>
+        <p style="margin-top:18px">{missionBody}</p>
+      </div>
+      <div>
+        {
+          (values.items ?? []).map((item: any, i: number) => (
+            <article class="value">
+              <strong>{String(i + 1).padStart(2, '0')}</strong>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band mapband">
+  <div class="wrap">
+    <SectionHead eyebrow={flow.eyebrow} title={flow.title} />
+    <div class="flow">
+      {
+        (flow.items ?? []).map((item: any, i: number) => (
+          <article>
+            <span class="number">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band lightarea">
+  <div class="wrap">
+    <SectionHead eyebrow={journey.eyebrow} title={journey.title} />
+    <div class="journey">
+      {
+        journeyRows.map((row) => {
+          const external = /^https?:/.test(String(row.url ?? ''));
+          return (
+            <article>
+              <div class="date">{row.label}</div>
+              <h3>{row.title}</h3>
+              <p>{row.body}</p>
+              {row.url && (
+                <a
+                  class="textlink"
+                  href={row.url}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener' : undefined}
+                >
+                  {ui(content, 'readSource')}
+                </a>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+{
+  recognitionRows.length > 0 && (
+    <section class="band compact">
+      <div class="wrap">
+        <SectionHead eyebrow={recognition.eyebrow} title={recognition.title} />
+        {recognitionRows.map((row) => (
+          <p>{row.title}</p>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<section class="band closing compact">
+  <div class="wrap">
+    <div class="closing-inner">
+      <div>
+        <span class="overline">{closing.eyebrow}</span>
+        <h2>{closing.title}</h2>
+      </div>
+      <div class="actions">
+        {
+          closeCtas.map((c, i) => (
+            <a class={i === 0 ? 'button' : 'button secondary'} href={c.href}>
+              {c.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

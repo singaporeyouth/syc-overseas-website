@@ -1,0 +1,72 @@
+---
+import { asV15Lang, getV15, ui, v15, v15Href, storyArt } from '../../lib/v15';
+
+interface Props {
+  lang: string;
+  item: any;
+  variant?: 'feature' | 'small';
+  expanded?: boolean;
+  className?: string;
+}
+
+const code = asV15Lang(Astro.props.lang);
+const content = getV15(code);
+const { item, variant = 'feature', expanded = false, className } = Astro.props;
+
+const base = variant === 'small' ? 'smallstory' : 'featurestory';
+const cls = className ? `${base} ${className}` : base;
+const caption = v15(content, 'editorialCaption');
+const art = storyArt(item.id);
+const sourceExternal = /^https?:/.test(String(item.sourceUrl ?? ''));
+---
+
+<article class={cls} id={item.id}>
+  <figure class="story-image">
+    <img src={art} alt={caption} loading="lazy" />
+    <figcaption class="photo-credit">{caption}</figcaption>
+  </figure>
+  <div class="story-body">
+    <div class="story-meta">
+      <span>{item.location}</span>
+      {item.statusLabel && <span>· {item.statusLabel}</span>}
+    </div>
+    <h3>{item.title}</h3>
+    <p>{item.summary}</p>
+    {
+      expanded ? (
+        <details>
+          <summary>{ui(content, 'readMore')}</summary>
+          <p>
+            <strong>{ui(content, 'context')}</strong>
+            <br />
+            {item.context}
+          </p>
+          <p>
+            <strong>{ui(content, 'role')}</strong>
+            <br />
+            {item.role}
+          </p>
+          <p>
+            <strong>{ui(content, 'next')}</strong>
+            <br />
+            {item.next}
+          </p>
+          {item.sourceUrl && (
+            <a
+              class="textlink"
+              href={item.sourceUrl}
+              target={sourceExternal ? '_blank' : undefined}
+              rel={sourceExternal ? 'noopener' : undefined}
+            >
+              {item.sourceLabel ?? ui(content, 'readSource')}
+            </a>
+          )}
+        </details>
+      ) : (
+        <a class="textlink" href={v15Href(code, `/impact/#${item.id}`)}>
+          {ui(content, 'readMore')}
+        </a>
+      )
+    }
+  </div>
+</article>

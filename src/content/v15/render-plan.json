@@ -1,0 +1,52 @@
+{
+  "home": [
+    "home-hero",
+    "home-metrics",
+    "home-action",
+    "home-network",
+    "home-ai",
+    "participation-pathways",
+    "closing"
+  ],
+  "about": [
+    "about-hero",
+    "about-identity",
+    "about-values",
+    "about-method",
+    "about-journey",
+    "about-recognition"
+  ],
+  "network": [
+    "network-hero",
+    "network-explorer"
+  ],
+  "teams": [
+    "teams-hero",
+    "teams-directory",
+    "teams-participation"
+  ],
+  "ai": [
+    "ai-hero",
+    "ai-areas",
+    "ai-responsible",
+    "ai-practice"
+  ],
+  "work": [
+    "work-hero",
+    "selected-initiatives",
+    "work-agenda",
+    "ecosystem"
+  ],
+  "partners": [
+    "partners-hero",
+    "partners-confirmed",
+    "partners-types",
+    "partners-process",
+    "partners-cta"
+  ],
+  "contact": [
+    "contact-hero",
+    "contact-main",
+    "contact-faq"
+  ]
+}

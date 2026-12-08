@@ -1,0 +1,41 @@
+---
+import { asV15Lang, getV15, v15Href, v15External } from '../../lib/v15';
+
+interface Props {
+  lang: string;
+}
+
+const code = asV15Lang(Astro.props.lang);
+const content = getV15(code);
+const routes = content.shared.contactRoutes;
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footergrid">
+      <div>
+        <div class="wordmark">Singapore Youth<br />Community</div>
+        <p style="margin-top:15px">{content.shared.brand.strapline}</p>
+      </div>
+      <div>
+        <h3>{content.shared.footer.explore}</h3>
+        {
+          (content.shared.nav ?? []).map((item: any) => (
+            <a href={v15Href(code, item.href)}>{item.label}</a>
+          ))
+        }
+      </div>
+      <div>
+        <h3>{content.shared.footer.connect}</h3>
+        <a href={`mailto:${routes.general}`}>{routes.general}</a>
+        <a href={`mailto:${routes.partnership}`}>{routes.partnership}</a>
+        <h3 style="margin-top:24px">{content.shared.footer.ecosystem}</h3>
+        <a href="https://www.youthuni.com/" target={v15External('https://www.youthuni.com/') ? '_blank' : undefined} rel="noopener">YOUTH UNI</a>
+      </div>
+    </div>
+    <div class="footerbottom">
+      <span>{content.shared.brand.copyright}</span>
+      <span>{content.shared.footer.disclaimer}</span>
+    </div>
+  </div>
+</footer>

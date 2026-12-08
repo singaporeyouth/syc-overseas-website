@@ -1,0 +1,124 @@
+---
+import { asV15Lang, getV15, ui, v15, sect, dataset, ctaLink } from '../../../lib/v15';
+import SectionHead from '../SectionHead.astro';
+
+const code = asV15Lang(Astro.props.lang);
+const content = getV15(code);
+const hero = sect(content, 'partners', 'partners-hero');
+const confirmed = sect(content, 'partners', 'partners-confirmed');
+const types = sect(content, 'partners', 'partners-types');
+const process = sect(content, 'partners', 'partners-process');
+const closing = sect(content, 'partners', 'partners-cta');
+
+const navCta = ctaLink(code, content.shared.navCta);
+const partners: any[] = dataset(content, 'partners') ?? [];
+const closeCtas = (closing.ctas ?? []).map((c: any) => ctaLink(code, c)).filter(Boolean) as any[];
+---
+
+<section class="band lightarea">
+  <div class="wrap">
+    <div class="partner-feature">
+      <div>
+        <span class="overline">{hero.eyebrow}</span>
+        <h1>{hero.title}</h1>
+        <p style="margin-top:18px">{hero.lead}</p>
+        {navCta && <div class="actions"><a class="button" href={navCta.href}>{navCta.label}</a></div>}
+      </div>
+      <figure class="about-photo">
+        <img src="/assets/v15/community-concept.webp" alt={v15(content, 'conceptCaption')} loading="lazy" />
+        <div class="photo-credit">{v15(content, 'conceptCaption')}</div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <SectionHead eyebrow={confirmed.eyebrow} title={confirmed.title} />
+    <div class="relationships">
+      {
+        partners.map((partner) => {
+          const external = /^https?:/.test(String(partner.sourceUrl ?? ''));
+          return (
+            <article class="relationship">
+              <div class="label">
+                {partner.relationship}
+                <br />
+                <small>{partner.date}</small>
+              </div>
+              <div>
+                <h3>{partner.name}</h3>
+                <p>{partner.summary}</p>
+                {partner.sourceUrl && (
+                  <a
+                    class="textlink"
+                    href={partner.sourceUrl}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener' : undefined}
+                  >
+                    {ui(content, 'readSource')}
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band mapband">
+  <div class="wrap">
+    <SectionHead eyebrow={types.eyebrow} title={types.title} />
+    <div class="flow">
+      {
+        (types.items ?? []).map((item: any, i: number) => (
+          <article>
+            <span class="number">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band compact">
+  <div class="wrap">
+    <SectionHead eyebrow={process.eyebrow} title={process.title} />
+    <div class="threepaths">
+      {
+        (process.items ?? []).map((item: any, i: number) => (
+          <article class="path">
+            <span class="number">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band closing compact">
+  <div class="wrap">
+    <div class="closing-inner">
+      <div>
+        <span class="overline">{closing.eyebrow}</span>
+        <h2>{closing.title}</h2>
+        {closing.lead && <p>{closing.lead}</p>}
+      </div>
+      <div class="actions">
+        {
+          closeCtas.map((c, i) => (
+            <a class={i === 0 ? 'button' : 'button secondary'} href={c.href} target={c.external ? '_blank' : undefined}>
+              {c.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,92 @@
+---
+import {
+  asV15Lang,
+  getV15,
+  ui,
+  v15Href,
+  fmt,
+} from '../../lib/v15';
+import {
+  networkCountries,
+  countryName,
+  regionLabel,
+  confirmedMembersFor,
+  memberName,
+  memberRole,
+} from '../../lib/v9';
+
+interface Props {
+  lang: string;
+  initialCountry?: string;
+}
+
+const code = asV15Lang(Astro.props.lang);
+const content = getV15(code);
+const initial = (Astro.props.initialCountry || 'SG').toUpperCase();
+
+const rows = networkCountries.map((country) => {
+  const members = confirmedMembersFor(country).map((m) => ({
+    name: memberName(m, code),
+    role: memberRole(m, code),
+  }));
+  return {
+    iso2: country.iso2,
+    name: countryName(country, code),
+    region: regionLabel(content, country.regionId),
+    lat: country.lat,
+    lon: country.lon,
+    members,
+    teamHref: v15Href(code, `/people/?country=${country.iso2}`),
+    enquireHref: v15Href(code, `/contact/?topic=general&area=country-team&country=${country.iso2}`),
+  };
+});
+
+const panelStrings = {
+  selectedCountry: ui(content, 'selectedCountry'),
+  countryTeamPending: ui(content, 'countryTeamPending'),
+  viewTeam: ui(content, 'viewTeam'),
+  enquireCountry: ui(content, 'enquireCountry'),
+  emptySearchTitle: ui(content, 'emptySearchTitle'),
+  emptySearch: ui(content, 'emptySearch'),
+  publishedTeam: ui(content, 'publishedTeam'),
+};
+// The initially selected country is rendered at build time so the panel has content
+// before the client script attaches its pin handlers.
+const initialRow = rows.find((row: any) => row.iso2 === initial) ?? rows[0];
+const initialMembers = initialRow?.members?.length
+  ? `<p class="small">${panelStrings.publishedTeam}</p>` +
+    initialRow.members
+      .map((member: any) => `<div class="member"><div><strong>${member.name}</strong><small>${member.role}</small></div></div>`)
+      .join('')
+  : `<p>${panelStrings.countryTeamPending}</p>`;
+---
+
+<div class="map-layout" data-v15-map>
+  <div class="mapbox">
+    <div class="mapcanvas">
+      <img src="/assets/v15/world.svg" alt={ui(content, 'mapAlt')} width="1000" height="475" />
+      {
+        rows.map((row) => (
+          <button
+            type="button"
+            class={`pin${row.iso2 === initialRow?.iso2 ? ' active' : ''}`}
+            data-country={row.iso2}
+            style={`left:${(((row.lon + 180) / 360) * 100).toFixed(3)}%;top:${(((84 - row.lat) / 170) * 100).toFixed(3)}%`}
+            aria-label={fmt(ui(content, 'selectCountry'), { country: row.name })}
+            title={row.name}
+          />
+        ))
+      }
+    </div>
+    <p class="small">{ui(content, 'networkNote')}</p>
+  </div>
+  <div class="map-detail" id="countryDetail" aria-live="polite">
+    <span class="overline">{panelStrings.selectedCountry}</span>
+    <h3>{initialRow?.name}</h3>
+    <small>{initialRow?.region}</small>
+    <div class="memberlist" set:html={initialMembers}></div>
+    <a class="textlink" href={initialRow?.teamHref}>{panelStrings.viewTeam}</a>
+    <a class="textlink" href={initialRow?.enquireHref}>{panelStrings.enquireCountry}</a>
+  </div>
+</div>
+<script type="application/json" id="v15-map-data" set:html={JSON.stringify({ initial, rows, strings: panelStrings })} />
