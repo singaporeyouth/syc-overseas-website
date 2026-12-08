@@ -1,1744 +1,1764 @@
 {
- "version": "10.0",
- "authoredAt": "2026-12-03",
- "locales": [
-  "en",
-  "zh"
- ],
- "shared": {
-  "brand": {
-   "name": "Singapore Youth Community",
-   "short": "SYC",
-   "name_zh": "新加坡青年联盟",
-   "positioning": "Organisation internationale de jeunesse",
-   "strapline": "Ancrés à Singapour, ouverts sur le monde.",
-   "copyright": "© Singapore Youth Community."
-  },
-  "nav": [
-   {
-    "id": "about",
-    "label": "À propos",
-    "href": "/about/"
-   },
-   {
-    "id": "network",
-    "label": "Réseau",
-    "href": "/network/",
-    "children": [
-     {
-      "label": "Réseau mondial",
-      "href": "/network/"
-     },
-     {
-      "label": "Équipes nationales",
-      "href": "/people/"
-     }
-    ]
-   },
-   {
-    "id": "opportunities",
-    "label": "Opportunités",
-    "href": "https://www.youthuni.com/",
-    "external": true
-   },
-   {
-    "id": "initiatives",
-    "label": "Initiatives",
-    "href": "/impact/",
-    "children": [
-     {
-      "label": "Nos actions",
-      "href": "/impact/"
-     },
-     {
-      "label": "Jeunesse et IA",
-      "href": "/ai/"
-     }
-    ]
-   },
-   {
-    "id": "partners",
-    "label": "Partenariats",
-    "href": "/partnerships/"
-   },
-   {
-    "id": "contact",
-    "label": "Contact",
-    "href": "/contact/"
-   }
+  "version": "10.0",
+  "authoredAt": "2026-12-03",
+  "locales": [
+    "en",
+    "zh"
   ],
-  "navCta": {
-   "label": "Collaborer avec nous",
-   "href": "/contact/?topic=partnership",
-   "style": "primary"
-  },
-  "footer": {
-   "explore": "Explorer",
-   "connect": "Créer des liens",
-   "ecosystem": "Notre écosystème",
-   "general": "Demandes générales",
-   "partnership": "Partenariats",
-   "privacy": "Politique de confidentialité",
-   "terms": "Conditions d’utilisation",
-   "disclaimer": "Les fonctions au sein des équipes nationales relèvent de la communauté SYC, et non de nominations gouvernementales."
-  },
-  "regions": [
-   {
-    "id": "asia",
-    "label": "Asie"
-   },
-   {
-    "id": "europe",
-    "label": "Europe"
-   },
-   {
-    "id": "africa",
-    "label": "Afrique"
-   },
-   {
-    "id": "north-america",
-    "label": "Amérique du Nord"
-   },
-   {
-    "id": "south-america",
-    "label": "Amérique du Sud"
-   },
-   {
-    "id": "oceania",
-    "label": "Océanie"
-   },
-   {
-    "id": "middle-east",
-    "label": "Moyen-Orient"
-   }
-  ],
-  "roles": [
-   {
-    "id": "representative",
-    "label": "Représentant national"
-   },
-   {
-    "id": "coordinator",
-    "label": "Responsable de la coordination nationale"
-   },
-   {
-    "id": "partnerships",
-    "label": "Responsable des partenariats"
-   },
-   {
-    "id": "international",
-    "label": "Responsable de la coopération internationale"
-   },
-   {
-    "id": "engagement",
-    "label": "Responsable de la mobilisation des jeunes"
-   },
-   {
-    "id": "ai",
-    "label": "Responsable IA et innovation"
-   },
-   {
-    "id": "programmes",
-    "label": "Responsable de la coordination des programmes"
-   },
-   {
-    "id": "community",
-    "label": "Responsable de la mobilisation des communautés"
-   }
-  ],
-  "ui": {
-   "home": "Accueil",
-   "menu": "Menu",
-   "close": "Fermer",
-   "skip": "Aller au contenu",
-   "backToTop": "Retour en haut",
-   "allRegions": "Toutes les régions",
-   "searchTeam": "Rechercher un pays, un nom ou une fonction",
-   "searchCountry": "Rechercher un pays ou une région",
-   "clear": "Effacer les filtres",
-   "loadMore": "Afficher plus de pays",
-   "collapse": "Afficher moins de pays",
-   "teamResult": "Pays affichés : {shown} sur {total}",
-   "networkResult": "Connexions nationales : {count}",
-   "memberCount": "Membres présentés : {count}",
-   "emptySearchTitle": "Aucun résultat correspondant",
-   "emptySearch": "Essayez une autre recherche ou effacez les filtres.",
-   "noTeamsTitle": "Les informations sur l’équipe sont en cours de mise à jour.",
-   "noTeamsBody": "Contactez SYC pour connaître les possibilités de participation et les contacts locaux.",
-   "countryTeamPending": "Contactez SYC pour explorer les contacts locaux et les possibilités de rejoindre une équipe.",
-   "networkPending": "Les informations sur ce pays sont en cours de mise à jour.",
-   "noNetworkTitle": "L’annuaire du réseau est en cours de mise à jour.",
-   "noNetworkBody": "Pour les contacts locaux et toute question, contactez SYC.",
-   "viewTeam": "Voir l’équipe nationale",
-   "enquireCountry": "Se renseigner sur ce pays",
-   "contactSyc": "Contacter SYC",
-   "publishedTeam": "Équipe publiée",
-   "networkConnection": "Connexion au réseau",
-   "selectCountry": "Sélectionner {country}",
-   "mapAlt": "Carte du monde illustrant les connexions entre pays",
-   "mapLegend": "Connexions entre pays · illustration géographique",
-   "mapPlaceholder": "Sélectionnez un pays pour consulter les informations publiées.",
-   "source": "Source",
-   "readMore": "Lire la suite",
-   "readSource": "Lire l’annonce",
-   "date": "Date",
-   "location": "Lieu",
-   "status": "Statut",
-   "context": "Contexte",
-   "role": "Rôle de SYC",
-   "next": "Prochaines étapes",
-   "partner": "Collaboration",
-   "linkUnavailable": "En savoir plus auprès de SYC",
-   "visualAlt": "Visuel illustratif, et non photographie de l’événement",
-   "illustration": "Illustration",
-   "updated": "Dernière mise à jour : {date}",
-   "noResults": "Aucune donnée à afficher",
-   "previewNotice": "Référence de conception V10 · choisir un état de l’annuaire",
-   "demoNotice": "Exemples de noms et de fonctions réservés à la conception, sans nomination réelle.",
-   "metricSource": "Chiffres du réseau",
-   "openMenu": "Ouvrir la navigation",
-   "language": "Langue",
-   "expand": "Voir le détail",
-   "hide": "Masquer le détail",
-   "external": "Ouvre un site externe",
-   "english": "English",
-   "chinese": "简体中文",
-   "demoLabel": "Annuaire illustratif",
-   "networkNotice": "Les points indiquent des repères géographiques, et non des adresses de bureaux.",
-   "resultRange": "{start}–{end} sur {total}",
-   "nextPage": "Suivant",
-   "prevPage": "Précédent",
-   "pageOf": "Page {page} sur {pages}",
-   "allCountries": "Annuaire des pays",
-   "selectedCountry": "Pays sélectionné",
-   "selectAnother": "Sélectionnez un pays sur la carte ou dans l’annuaire.",
-   "rolesPreview": "Profils fictifs · aucune nomination",
-   "backToMap": "Voir sur la carte",
-   "memberInfo": "Membres présentés",
-   "teamsTotal": "Nombre de pays : {count}",
-   "homeMapNote": "Sélectionnez un pays pour découvrir ses connexions.",
-   "networkNote": "Les points indiquent des repères géographiques, et non des adresses de bureaux.",
-   "productionNote": "Les informations sur les équipes sont publiées après confirmation. Contactez SYC pour toute demande locale.",
-   "publicNotice": "Aperçu de la présentation publique : aucune liste approuvée n’a été fournie. Les connexions nationales servent à vérifier la mise en page.",
-   "localConnection": "Connexion locale",
-   "pendingAction": "Se renseigner sur ce pays",
-   "toggleSafe": "Présentation publique",
-   "toggleDemo": "Exemple d’annuaire",
-   "countryEmpty": "Questions sur l’équipe",
-   "caseFilterAll": "Toutes les initiatives",
-   "caseFilterAnnounced": "Collaboration annoncée",
-   "caseFilterEngagement": "Participation internationale",
-   "caseFilterPlatform": "Plateforme publique",
-   "caseFilterLabel": "Filtrer par type",
-   "caseRead": "Voir l’initiative",
-   "previewBadge": "Profils d’exemple · aperçu",
-   "previewNote": "Les noms et fonctions ci-dessous sont des profils d’exemple fournis pour la revue de mise en page. Ils ne constituent pas des nominations, des bureaux ou des représentants confirmés.",
-   "previewBanner": "Liste d’aperçu : {profiles} profils d’exemple dans {teams} pays. {missing} pays attendent des noms fournis par l’organisation.",
-   "confirmedBadge": "Équipe confirmée",
-   "profilesPending": "Profils d’équipe en attente",
-   "sampleProfilesCount": "{count} profils d’exemple",
-   "logoStripNote": "Plateformes de l’écosystème. Leur mention n’implique pas un nouveau partenariat.",
-   "teamProfiles": "Profils d’équipe",
-   "teamCountLabel": "{count} pays avec profils d’exemple"
-  },
-  "contactForm": {
-   "title": "Préparer votre courriel",
-   "topic": "Formuler une demande",
-   "general": "Demande générale",
-   "partnership": "Partenariat institutionnel",
-   "to": "Destinataire",
-   "name": "Votre nom",
-   "namePlaceholder": "Saisissez votre nom",
-   "organisation": "Organisation (facultatif)",
-   "organisationPlaceholder": "Votre organisation",
-   "email": "Votre adresse électronique (facultatif)",
-   "emailPlaceholder": "nom@exemple.com",
-   "subject": "Objet",
-   "subjectPlaceholder": "De quoi souhaitez-vous parler ?",
-   "message": "Message",
-   "messagePlaceholder": "Présentez vos centres d’intérêt ou votre proposition de collaboration.",
-   "openDraft": "Ouvrir le brouillon",
-   "copyDraft": "Copier le brouillon",
-   "copyEmail": "Copier l’adresse électronique",
-   "note": "Ce formulaire prépare un brouillon dans votre messagerie. Il n’envoie aucun message automatiquement.",
-   "privacyNote": "N’incluez pas de mots de passe, de pièces d’identité ni d’autres données sensibles dans une première demande.",
-   "copySuccess": "Brouillon copié.",
-   "copyEmailSuccess": "Adresse électronique copiée.",
-   "copyError": "La copie automatique a échoué. Sélectionnez et copiez le brouillon ci-dessous.",
-   "required": "Veuillez renseigner ce champ.",
-   "invalidEmail": "Saisissez une adresse électronique valide ou laissez ce champ vide.",
-   "subjectGeneral": "Demande générale — Singapore Youth Community",
-   "subjectPartnership": "Demande de partenariat — Singapore Youth Community",
-   "countrySubject": "Connexion nationale — {country}",
-   "subjectArea": "Demande de partenariat — {area}",
-   "subjectAreaGeneral": "Demande — {area}",
-   "draftText": "Brouillon de courriel"
-  },
-  "contactRoutes": {
-   "general": "contact@singaporeyouth.com",
-   "partnership": "partner@singaporeyouth.com"
-  },
-  "contactAreas": {
-   "access": "Infrastructure et accès à l’IA",
-   "talent": "Talents et apprentissage",
-   "research": "Recherche et cocréation",
-   "venture": "Entrepreneuriat et innovation",
-   "mobility": "Échanges et mobilité internationale",
-   "regional": "Innovation communautaire et régionale",
-   "university": "Universités et organismes de recherche",
-   "community": "Collaboration avec les communautés",
-   "industry": "Technologie et industrie",
-   "city": "Villes et institutions locales",
-   "youth": "Participation des jeunes",
-   "country-team": "Participation aux équipes nationales",
-   "institution": "Collaboration institutionnelle"
-  },
-  "metricNote": "Les chiffres du réseau sont des estimations de l’écosystème élargi communiquées par SYC, et non des effectifs inscrits ou des totaux audités de façon indépendante."
- },
- "pages": {
-  "home": {
-   "id": "home",
-   "route": "/",
-   "seo": {
-    "title": "Une génération sans frontières | Singapore Youth Community",
-    "description": "Nous relions des jeunes et des institutions à travers le monde pour construire un avenir commun à l’ère de l’IA."
-   },
-   "sections": [
-    {
-     "id": "home-hero",
-     "kind": "hero",
-     "eyebrow": "Singapour · Organisation internationale de jeunesse",
-     "title": "Une génération sans frontières.",
-     "lead": "Ancrés à Singapour, nous relions les jeunes, les communautés et les institutions pour façonner un avenir commun à l’ère de l’IA.",
-     "titleLines": [
-      "Une génération",
-      "sans frontières."
-     ],
-     "artCaption": "Un monde, une ambition commune",
-     "artAlt": "Illustration du globe et des connexions internationales",
-     "ctas": [
+  "shared": {
+    "brand": {
+      "name": "Singapore Youth Community",
+      "short": "SYC",
+      "name_zh": "新加坡青年联盟",
+      "positioning": "Organisation internationale de jeunesse",
+      "strapline": "Ancrés à Singapour, ouverts sur le monde.",
+      "copyright": "© Singapore Youth Community."
+    },
+    "nav": [
       {
-       "label": "Découvrir notre réseau",
-       "href": "/network/",
-       "style": "primary"
+        "id": "about",
+        "label": "À propos",
+        "href": "/about/"
       },
       {
-       "label": "Découvrir nos actions",
-       "href": "/impact/",
-       "style": "secondary"
-      }
-     ],
-     "asset": "globe.svg"
-    },
-    {
-     "id": "home-metrics",
-     "kind": "metrics",
-     "eyebrow": "",
-     "title": "",
-     "lead": "",
-     "dataSource": "metrics"
-    },
-    {
-     "id": "participation-pathways",
-     "kind": "pathways",
-     "eyebrow": "COMMENT PARTICIPER",
-     "title": "Trouvez votre place dans notre communauté mondiale.",
-     "lead": "Choisissez par où commencer.",
-     "items": [
+        "id": "network",
+        "label": "Réseau",
+        "href": "/network/",
+        "children": [
+          {
+            "label": "Réseau mondial",
+            "href": "/network/"
+          },
+          {
+            "label": "Équipes nationales",
+            "href": "/people/"
+          }
+        ]
+      },
       {
-       "eyebrow": "Pour les jeunes",
-       "title": "Découvrir les opportunités",
-       "body": "Trouvez des opportunités internationales, comprenez les conditions et préparez votre prochaine étape.",
-       "cta": {
-        "label": "Découvrir YOUTH UNI",
+        "id": "opportunities",
+        "label": "Opportunités",
         "href": "https://www.youthuni.com/",
-        "style": "text"
-       },
-       "icon": "youth",
-       "image": "v11-youth-dialogue.jpg"
+        "external": true
       },
       {
-       "eyebrow": "Pour les équipes locales",
-       "title": "Créer des liens localement",
-       "body": "Présentez-vous, indiquez votre pays et la manière dont vous souhaitez contribuer.",
-       "cta": {
-        "label": "Contacter une équipe nationale",
-        "href": "/people/",
-        "style": "text"
-       },
-       "icon": "local",
-       "image": "v11-outdoor-collaboration.jpg"
+        "id": "initiatives",
+        "label": "Initiatives",
+        "href": "/impact/",
+        "children": [
+          {
+            "label": "Nos actions",
+            "href": "/impact/"
+          },
+          {
+            "label": "Jeunesse et IA",
+            "href": "/ai/"
+          }
+        ]
       },
       {
-       "eyebrow": "Pour les institutions",
-       "title": "Construire une collaboration",
-       "body": "Partagez un défi, une ressource ou une proposition de collaboration portée par les jeunes.",
-       "cta": {
-        "label": "Échanger sur un partenariat",
-        "href": "/contact/?topic=partnership&area=institution",
-        "style": "text"
-       },
-       "icon": "partner",
-       "image": "v11-partnership-table.jpg"
+        "id": "partners",
+        "label": "Partenariats",
+        "href": "/partnerships/"
+      },
+      {
+        "id": "contact",
+        "label": "Contact",
+        "href": "/contact/"
       }
-     ]
-    },
-    {
-     "id": "home-network",
-     "kind": "map",
-     "eyebrow": "01 / Réseau mondial",
-     "title": "Une portée mondiale. Des liens locaux.",
-     "lead": "Un réseau commun relie des lieux, des personnes et des perspectives diverses.",
-     "cta": {
-      "label": "Voir le réseau mondial",
-      "href": "/network/",
-      "style": "text"
-     },
-     "dataSource": "countries"
-    },
-    {
-     "id": "home-teams",
-     "kind": "teams-band",
-     "eyebrow": "03 / Nos équipes",
-     "title": "Des équipes pays déjà en place.",
-     "lead": "Un premier regard sur les personnes derrière le réseau.",
-     "cta": {
-      "label": "Rencontrer nos équipes nationales",
-      "href": "/people/",
-      "style": "text"
-     },
-     "limit": 6,
-     "perCountry": 3
-    },
-    {
-     "id": "home-action",
-     "kind": "action-cases",
-     "eyebrow": "04 / SYC en action",
-     "title": "Des idées à l’action collective.",
-     "lead": "",
-     "dataSource": "cases",
-     "ids": [
-      "qiandao",
-      "brussels"
-     ],
-     "cta": {
-      "label": "Découvrir nos actions",
-      "href": "/impact/",
-      "style": "text"
-     }
-    },
-    {
-     "id": "home-ai",
-     "kind": "ai-teaser",
-     "eyebrow": "05 / Jeunesse & IA",
-     "title": "Façonner l’ère de l’IA, avec les jeunes.",
-     "lead": "De l’accès aux compétences, à la recherche, à l’entrepreneuriat et aux communautés, nous voulons faire de l’IA une opportunité partagée.",
-     "keywords": [
-      "Accès",
-      "Créer",
-      "Créer des liens"
-     ],
-     "image": "v11-youth-ai.jpg",
-     "imageAlt": "Young people working together on laptops",
-     "cta": {
-      "label": "Découvrir Jeunesse et IA",
-      "href": "/ai/",
-      "style": "light"
-     }
-    },
-    {
-     "id": "home-logos",
-     "kind": "ecosystem-strip",
-     "eyebrow": "Écosystème",
-     "dataSource": "platforms"
-    },
-    {
-     "id": "closing",
-     "kind": "cta",
-     "eyebrow": "Contacter SYC",
-     "title": "Créons des liens au-delà des frontières.",
-     "lead": "Échangez avec SYC ou découvrez des opportunités.",
-     "ctas": [
-      {
-       "label": "Collaborer avec nous",
-       "href": "/contact/?topic=partnership",
-       "style": "primary"
-      },
-      {
-       "label": "Nous contacter",
-       "href": "/contact/?topic=general",
-       "style": "secondary"
-      }
-     ]
-    }
-   ]
-  },
-  "about": {
-   "id": "about",
-   "route": "/about/",
-   "seo": {
-    "title": "À propos de SYC | Singapore Youth Community",
-    "description": "Singapore Youth Community est une organisation internationale de jeunesse qui relie les jeunes, les institutions et la collaboration transfrontalière à l’ère de l’IA."
-   },
-   "sections": [
-    {
-     "id": "about-hero",
-     "kind": "page-head",
-     "eyebrow": "À propos de SYC",
-     "title": "Ancrés à Singapour, ouverts sur le monde.",
-     "lead": "Une organisation internationale de jeunesse reliant personnes, institutions et opportunités à l’ère de l’IA."
-    },
-    {
-     "id": "about-visual",
-     "kind": "feature-image",
-     "image": "v11-campus-exchange.jpg",
-     "alt": "Jeunes échangeant en extérieur",
-     "eyebrow": "À propos de SYC",
-     "caption": "Photographie d’illustration · ne représente pas un événement SYC"
-    },
-    {
-     "id": "about-identity",
-     "kind": "statement",
-     "eyebrow": "Qui nous sommes",
-     "title": "Une communauté mondiale au cœur local.",
-     "lead": "Singapore Youth Community (SYC) relie les jeunes et les partenaires de différentes cultures. Nous associons le développement de la jeunesse, les échanges internationaux et l’innovation, avec l’IA comme axe stratégique et outil de collaboration.",
-     "secondaryLead": "Nous souhaitons que les jeunes puissent davantage apprendre du monde, contribuer à leurs communautés et participer aux changements qui les entourent."
-    },
-    {
-     "id": "about-mission",
-     "kind": "duo",
-     "eyebrow": "Notre mission et notre vision",
-     "title": "Les opportunités ne devraient pas connaître de frontières.",
-     "lead": "",
-     "items": [
-      {
-       "id": "mission",
-       "title": "Notre mission",
-       "body": "Multiplier les liens, les opportunités et les voies de collaboration pour les jeunes de différents pays."
-      },
-      {
-       "id": "vision",
-       "title": "Notre vision",
-       "body": "Un monde plus connecté et inclusif, où les jeunes contribuent à façonner l’avenir des technologies et de la société."
-      }
-     ]
-    },
-    {
-     "id": "about-values",
-     "kind": "principles-bar",
-     "eyebrow": "Nos convictions",
-     "title": "Trois idées guident notre action.",
-     "lead": "",
-     "items": [
-      {
-       "id": "opportunity",
-       "title": "Opportunité",
-       "body": "Faciliter l’accès aux informations utiles et aux voies de participation."
-      },
-      {
-       "id": "connection",
-       "title": "Connexion",
-       "body": "Tisser des liens entre cultures, disciplines et institutions."
-      },
-      {
-       "id": "contribution",
-       "title": "Contribution",
-       "body": "Encourager les jeunes à participer à des projets concrets répondant aux besoins locaux."
-      }
-     ]
-    },
-    {
-     "id": "about-method",
-     "kind": "flow",
-     "eyebrow": "Notre méthode",
-     "title": "Des connexions mondiales à l’action locale.",
-     "lead": "",
-     "items": [
-      {
-       "id": "people",
-       "title": "Réseau mondial de jeunes",
-       "body": "Relier les personnes et les perspectives au-delà des frontières."
-      },
-      {
-       "id": "institutions",
-       "title": "Partenariats institutionnels",
-       "body": "Réunir les organisations et les compétences pertinentes."
-      },
-      {
-       "id": "intelligence",
-       "title": "Collaboration soutenue par l’IA",
-       "body": "Explorer de meilleures méthodes de recherche, de mise en relation et de coordination."
-      },
-      {
-       "id": "action",
-       "title": "Action locale",
-       "body": "Développer des idées adaptées aux besoins des communautés."
-      }
-     ]
-    },
-    {
-     "id": "about-ai-native",
-     "kind": "notes-row",
-     "eyebrow": "Notre approche",
-     "title": "Ce que signifie « AI-native » pour SYC.",
-     "lead": "L’IA soutient notre mission, mais les personnes et leurs relations restent au centre de celle-ci.",
-     "items": [
-      {
-       "id": "knowledge",
-       "title": "Connaissances et découverte",
-       "body": "Utiliser les nouveaux outils pour aider à s’orienter dans l’information et à découvrir des possibilités."
-      },
-      {
-       "id": "matching",
-       "title": "Personnes et compétences",
-       "body": "Relier les compétences, les idées et les ressources institutionnelles complémentaires."
-      },
-      {
-       "id": "coordination",
-       "title": "Collaboration et coordination",
-       "body": "Explorer des méthodes de travail plus efficaces entre langues, secteurs et pays."
-      }
-     ],
-     "cta": {
-      "label": "Découvrir notre agenda IA",
-      "href": "/ai/",
-      "style": "text"
-     }
-    },
-    {
-     "id": "about-journey",
-     "kind": "timeline",
-     "eyebrow": "Notre parcours",
-     "title": "Quelques étapes clés.",
-     "lead": "Découvrez les initiatives annoncées publiquement et les engagements internationaux.",
-     "dataSource": "journey"
-    },
-    {
-     "id": "about-recognition",
-     "kind": "recognition",
-     "eyebrow": "Reconnaissance",
-     "title": "Reconnaissance de projets.",
-     "lead": "",
-     "dataSource": "approvedRecognition",
-     "hideWhenEmpty": true
-    },
-    {
-     "id": "closing",
-     "kind": "cta",
-     "eyebrow": "Contacter SYC",
-     "title": "Créons des liens au-delà des frontières.",
-     "lead": "Échangez avec SYC ou découvrez des opportunités.",
-     "ctas": [
-      {
-       "label": "Collaborer avec nous",
-       "href": "/contact/?topic=partnership",
-       "style": "primary"
-      },
-      {
-       "label": "Nous contacter",
-       "href": "/contact/?topic=general",
-       "style": "secondary"
-      }
-     ]
-    }
-   ]
-  },
-  "network": {
-   "id": "network",
-   "route": "/network/",
-   "seo": {
-    "title": "Réseau mondial | Singapore Youth Community",
-    "description": "Portée mondiale. Connexions locales."
-   },
-   "sections": [
-    {
-     "id": "network-hero",
-     "kind": "page-head",
-     "eyebrow": "Réseau mondial",
-     "title": "Une portée mondiale. Des liens locaux.",
-     "lead": "Sélectionnez un pays pour découvrir ses connexions locales ou son équipe."
-    },
-    {
-     "id": "network-explorer",
-     "kind": "network-explorer",
-     "eyebrow": "Découvrir le réseau",
-     "title": "Découvrir le réseau mondial",
-     "lead": "Sélectionnez un pays sur la carte ou recherchez-le dans l’annuaire ci-dessous.",
-     "dataSource": "countries",
-     "layout": "map-and-detail_then-full-width-directory",
-     "pageSize": 12,
-     "compactHeader": true,
-     "previewBadge": true
-    },
-    {
-     "id": "closing",
-     "kind": "cta",
-     "eyebrow": "Contacter SYC",
-     "title": "Créons des liens au-delà des frontières.",
-     "lead": "Échangez avec SYC ou découvrez des opportunités.",
-     "ctas": [
-      {
-       "label": "Collaborer avec nous",
-       "href": "/contact/?topic=partnership",
-       "style": "primary"
-      },
-      {
-       "label": "Nous contacter",
-       "href": "/contact/?topic=general",
-       "style": "secondary"
-      }
-     ]
-    }
-   ]
-  },
-  "teams": {
-   "id": "teams",
-   "route": "/people/",
-   "seo": {
-    "title": "Équipes pays | Singapore Youth Community",
-    "description": "Des relais locaux au service d’une communauté mondiale."
-   },
-   "sections": [
-    {
-     "id": "teams-hero",
-     "kind": "page-head",
-     "eyebrow": "Nos équipes",
-     "title": "Équipes nationales",
-     "lead": "Découvrez les contacts locaux, les informations publiées sur les équipes et les possibilités de participation."
-    },
-    {
-     "id": "teams-visual",
-     "kind": "feature-image",
-     "image": "v11-outdoor-collaboration.jpg",
-     "alt": "Une équipe diverse collaborant en extérieur",
-     "eyebrow": "Équipes nationales",
-     "caption": "Photographie d’illustration · ne représente pas un événement SYC"
-    },
-    {
-     "id": "teams-directory",
-     "kind": "directory",
-     "eyebrow": "Annuaire des pays",
-     "title": "Annuaire des équipes nationales",
-     "lead": "Recherchez les équipes par pays, région, nom ou fonction.",
-     "dataSource": "publishedCountryTeams",
-     "pageSize": 12,
-     "showPreviewBanner": true,
-     "perCountry": 3
-    },
-    {
-     "id": "teams-participation",
-     "kind": "statement",
-     "eyebrow": "Participer",
-     "title": "Apportez une perspective locale à une communauté mondiale.",
-     "lead": "Les échanges de jeunes, les projets locaux ou la collaboration internationale vous intéressent ? Dites-nous où vous êtes et comment vous souhaitez contribuer.",
-     "cta": {
-      "label": "Contacter SYC",
-      "href": "/contact/?topic=general&area=country-team",
+    ],
+    "navCta": {
+      "label": "Collaborer avec nous",
+      "href": "/contact/?topic=partnership",
       "style": "primary"
-     }
-    }
-   ]
+    },
+    "footer": {
+      "explore": "Explorer",
+      "connect": "Créer des liens",
+      "ecosystem": "Notre écosystème",
+      "general": "Demandes générales",
+      "partnership": "Partenariats",
+      "privacy": "Politique de confidentialité",
+      "terms": "Conditions d’utilisation",
+      "disclaimer": "Les fonctions au sein des équipes nationales relèvent de la communauté SYC, et non de nominations gouvernementales."
+    },
+    "regions": [
+      {
+        "id": "asia",
+        "label": "Asie"
+      },
+      {
+        "id": "europe",
+        "label": "Europe"
+      },
+      {
+        "id": "africa",
+        "label": "Afrique"
+      },
+      {
+        "id": "north-america",
+        "label": "Amérique du Nord"
+      },
+      {
+        "id": "south-america",
+        "label": "Amérique du Sud"
+      },
+      {
+        "id": "oceania",
+        "label": "Océanie"
+      },
+      {
+        "id": "middle-east",
+        "label": "Moyen-Orient"
+      }
+    ],
+    "roles": [
+      {
+        "id": "representative",
+        "label": "Représentant national"
+      },
+      {
+        "id": "coordinator",
+        "label": "Responsable de la coordination nationale"
+      },
+      {
+        "id": "partnerships",
+        "label": "Responsable des partenariats"
+      },
+      {
+        "id": "international",
+        "label": "Responsable de la coopération internationale"
+      },
+      {
+        "id": "engagement",
+        "label": "Responsable de la mobilisation des jeunes"
+      },
+      {
+        "id": "ai",
+        "label": "Responsable IA et innovation"
+      },
+      {
+        "id": "programmes",
+        "label": "Responsable de la coordination des programmes"
+      },
+      {
+        "id": "community",
+        "label": "Responsable de la mobilisation des communautés"
+      }
+    ],
+    "ui": {
+      "home": "Accueil",
+      "menu": "Menu",
+      "close": "Fermer",
+      "skip": "Aller au contenu",
+      "backToTop": "Retour en haut",
+      "allRegions": "Toutes les régions",
+      "searchTeam": "Rechercher un pays, un nom ou une fonction",
+      "searchCountry": "Rechercher un pays ou une région",
+      "clear": "Effacer les filtres",
+      "loadMore": "Afficher plus de pays",
+      "collapse": "Afficher moins de pays",
+      "teamResult": "Pays affichés : {shown} sur {total}",
+      "networkResult": "Connexions nationales : {count}",
+      "memberCount": "Membres présentés : {count}",
+      "emptySearchTitle": "Aucun résultat correspondant",
+      "emptySearch": "Essayez une autre recherche ou effacez les filtres.",
+      "noTeamsTitle": "Les informations sur l’équipe sont en cours de mise à jour.",
+      "noTeamsBody": "Contactez SYC pour connaître les possibilités de participation et les contacts locaux.",
+      "countryTeamPending": "Contactez SYC pour explorer les contacts locaux et les possibilités de rejoindre une équipe.",
+      "networkPending": "Les informations sur ce pays sont en cours de mise à jour.",
+      "noNetworkTitle": "L’annuaire du réseau est en cours de mise à jour.",
+      "noNetworkBody": "Pour les contacts locaux et toute question, contactez SYC.",
+      "viewTeam": "Voir l’équipe nationale",
+      "enquireCountry": "Se renseigner sur ce pays",
+      "contactSyc": "Contacter SYC",
+      "publishedTeam": "Équipe publiée",
+      "networkConnection": "Connexion au réseau",
+      "selectCountry": "Sélectionner {country}",
+      "mapAlt": "Carte du monde illustrant les connexions entre pays",
+      "mapLegend": "Connexions entre pays · illustration géographique",
+      "mapPlaceholder": "Sélectionnez un pays pour consulter les informations publiées.",
+      "source": "Source",
+      "readMore": "Lire la suite",
+      "readSource": "Lire l’annonce",
+      "date": "Date",
+      "location": "Lieu",
+      "status": "Statut",
+      "context": "Contexte",
+      "role": "Rôle de SYC",
+      "next": "Prochaines étapes",
+      "partner": "Collaboration",
+      "linkUnavailable": "En savoir plus auprès de SYC",
+      "visualAlt": "Visuel illustratif, et non photographie de l’événement",
+      "illustration": "Illustration",
+      "updated": "Dernière mise à jour : {date}",
+      "noResults": "Aucune donnée à afficher",
+      "previewNotice": "Référence de conception V10 · choisir un état de l’annuaire",
+      "demoNotice": "Exemples de noms et de fonctions réservés à la conception, sans nomination réelle.",
+      "metricSource": "Chiffres du réseau",
+      "openMenu": "Ouvrir la navigation",
+      "language": "Langue",
+      "expand": "Voir le détail",
+      "hide": "Masquer le détail",
+      "external": "Ouvre un site externe",
+      "english": "English",
+      "chinese": "简体中文",
+      "demoLabel": "Annuaire illustratif",
+      "networkNotice": "Les points indiquent des repères géographiques, et non des adresses de bureaux.",
+      "resultRange": "{start}–{end} sur {total}",
+      "nextPage": "Suivant",
+      "prevPage": "Précédent",
+      "pageOf": "Page {page} sur {pages}",
+      "allCountries": "Annuaire des pays",
+      "selectedCountry": "Pays sélectionné",
+      "selectAnother": "Sélectionnez un pays sur la carte ou dans l’annuaire.",
+      "rolesPreview": "Profils fictifs · aucune nomination",
+      "backToMap": "Voir sur la carte",
+      "memberInfo": "Membres présentés",
+      "teamsTotal": "Nombre de pays : {count}",
+      "homeMapNote": "Sélectionnez un pays pour découvrir ses connexions.",
+      "networkNote": "Les points indiquent des repères géographiques, et non des adresses de bureaux.",
+      "productionNote": "Les informations sur les équipes sont publiées après confirmation. Contactez SYC pour toute demande locale.",
+      "publicNotice": "Aperçu de la présentation publique : aucune liste approuvée n’a été fournie. Les connexions nationales servent à vérifier la mise en page.",
+      "localConnection": "Connexion locale",
+      "pendingAction": "Se renseigner sur ce pays",
+      "toggleSafe": "Présentation publique",
+      "toggleDemo": "Exemple d’annuaire",
+      "countryEmpty": "Questions sur l’équipe",
+      "caseFilterAll": "Toutes les initiatives",
+      "caseFilterAnnounced": "Collaboration annoncée",
+      "caseFilterEngagement": "Participation internationale",
+      "caseFilterPlatform": "Plateforme publique",
+      "caseFilterLabel": "Filtrer par type",
+      "caseRead": "Voir l’initiative",
+      "previewBadge": "Profils d’exemple · aperçu",
+      "previewNote": "Les noms et fonctions ci-dessous sont des profils d’exemple fournis pour la revue de mise en page. Ils ne constituent pas des nominations, des bureaux ou des représentants confirmés.",
+      "previewBanner": "Liste d’aperçu : {profiles} profils d’exemple dans {teams} pays. {missing} pays attendent des noms fournis par l’organisation.",
+      "confirmedBadge": "Équipe confirmée",
+      "profilesPending": "Profils d’équipe en attente",
+      "sampleProfilesCount": "{count} profils d’exemple",
+      "logoStripNote": "Plateformes de l’écosystème. Leur mention n’implique pas un nouveau partenariat.",
+      "teamProfiles": "Profils d’équipe",
+      "teamCountLabel": "{count} pays avec profils d’exemple"
+    },
+    "contactForm": {
+      "title": "Préparer votre courriel",
+      "topic": "Formuler une demande",
+      "general": "Demande générale",
+      "partnership": "Partenariat institutionnel",
+      "to": "Destinataire",
+      "name": "Votre nom",
+      "namePlaceholder": "Saisissez votre nom",
+      "organisation": "Organisation (facultatif)",
+      "organisationPlaceholder": "Votre organisation",
+      "email": "Votre adresse électronique (facultatif)",
+      "emailPlaceholder": "nom@exemple.com",
+      "subject": "Objet",
+      "subjectPlaceholder": "De quoi souhaitez-vous parler ?",
+      "message": "Message",
+      "messagePlaceholder": "Présentez vos centres d’intérêt ou votre proposition de collaboration.",
+      "openDraft": "Ouvrir le brouillon",
+      "copyDraft": "Copier le brouillon",
+      "copyEmail": "Copier l’adresse électronique",
+      "note": "Ce formulaire prépare un brouillon dans votre messagerie. Il n’envoie aucun message automatiquement.",
+      "privacyNote": "N’incluez pas de mots de passe, de pièces d’identité ni d’autres données sensibles dans une première demande.",
+      "copySuccess": "Brouillon copié.",
+      "copyEmailSuccess": "Adresse électronique copiée.",
+      "copyError": "La copie automatique a échoué. Sélectionnez et copiez le brouillon ci-dessous.",
+      "required": "Veuillez renseigner ce champ.",
+      "invalidEmail": "Saisissez une adresse électronique valide ou laissez ce champ vide.",
+      "subjectGeneral": "Demande générale — Singapore Youth Community",
+      "subjectPartnership": "Demande de partenariat — Singapore Youth Community",
+      "countrySubject": "Connexion nationale — {country}",
+      "subjectArea": "Demande de partenariat — {area}",
+      "subjectAreaGeneral": "Demande — {area}",
+      "draftText": "Brouillon de courriel"
+    },
+    "contactRoutes": {
+      "general": "contact@singaporeyouth.com",
+      "partnership": "partner@singaporeyouth.com"
+    },
+    "contactAreas": {
+      "access": "Infrastructure et accès à l’IA",
+      "talent": "Talents et apprentissage",
+      "research": "Recherche et cocréation",
+      "venture": "Entrepreneuriat et innovation",
+      "mobility": "Échanges et mobilité internationale",
+      "regional": "Innovation communautaire et régionale",
+      "university": "Universités et organismes de recherche",
+      "community": "Collaboration avec les communautés",
+      "industry": "Technologie et industrie",
+      "city": "Villes et institutions locales",
+      "youth": "Participation des jeunes",
+      "country-team": "Participation aux équipes nationales",
+      "institution": "Collaboration institutionnelle"
+    },
+    "metricNote": "Les chiffres du réseau sont des estimations de l’écosystème élargi communiquées par SYC, et non des effectifs inscrits ou des totaux audités de façon indépendante."
   },
-  "ai": {
-   "id": "ai",
-   "route": "/ai/",
-   "seo": {
-    "title": "Jeunesse & IA | Singapore Youth Community",
-    "description": "Une coopération mondiale portée par les jeunes autour de l’accès, de la création et des connexions."
-   },
-   "sections": [
-    {
-     "id": "ai-hero",
-     "kind": "ai-hero",
-     "eyebrow": "Jeunesse et IA · Notre avenir commun",
-     "title": "L’IA au service d’un avenir commun.",
-     "lead": "Nous relions les jeunes et les institutions pour explorer l’IA, développer des compétences et créer ensemble.",
-     "cta": {
-      "label": "Découvrir l’agenda",
-      "href": "/ai/#ai-areas",
-      "style": "light"
-     },
-     "dataSource": "aiAreas",
-     "labels": [
-      "Accès",
-      "Apprentissage",
-      "Recherche",
-      "Entrepreneuriat",
-      "Échanges",
-      "Communautés"
-     ],
-     "ringCenter": [
-      "La jeunesse",
-      "au centre."
-     ],
-     "ariaLabel": "La jeunesse au centre de six priorités d’IA"
+  "pages": {
+    "home": {
+      "id": "home",
+      "route": "/",
+      "seo": {
+        "title": "Une génération sans frontières | Singapore Youth Community",
+        "description": "Nous relions des jeunes et des institutions à travers le monde pour construire un avenir commun à l’ère de l’IA."
+      },
+      "sections": [
+        {
+          "id": "home-hero",
+          "kind": "hero",
+          "eyebrow": "Singapour · Organisation internationale de jeunesse",
+          "title": "Une génération sans frontières.",
+          "lead": "Ancrés à Singapour, nous relions les jeunes, les communautés et les institutions pour façonner un avenir commun à l’ère de l’IA.",
+          "titleLines": [
+            "Une génération",
+            "sans frontières."
+          ],
+          "artCaption": "Un monde, une ambition commune",
+          "artAlt": "Illustration du globe et des connexions internationales",
+          "ctas": [
+            {
+              "label": "Découvrir notre réseau",
+              "href": "/network/",
+              "style": "primary"
+            },
+            {
+              "label": "Découvrir nos actions",
+              "href": "/impact/",
+              "style": "secondary"
+            }
+          ],
+          "asset": "globe.svg"
+        },
+        {
+          "id": "home-community-motion",
+          "kind": "v14-motion"
+        },
+        {
+          "id": "participation-pathways",
+          "kind": "pathways",
+          "eyebrow": "COMMENT PARTICIPER",
+          "title": "Trouvez votre place dans notre communauté mondiale.",
+          "lead": "Choisissez par où commencer.",
+          "items": [
+            {
+              "eyebrow": "Pour les jeunes",
+              "title": "Découvrir les opportunités",
+              "body": "Trouvez des opportunités internationales, comprenez les conditions et préparez votre prochaine étape.",
+              "cta": {
+                "label": "Découvrir YOUTH UNI",
+                "href": "https://www.youthuni.com/",
+                "style": "text"
+              },
+              "icon": "youth",
+              "image": "v11-youth-dialogue.jpg"
+            },
+            {
+              "eyebrow": "Pour les équipes locales",
+              "title": "Créer des liens localement",
+              "body": "Présentez-vous, indiquez votre pays et la manière dont vous souhaitez contribuer.",
+              "cta": {
+                "label": "Contacter une équipe nationale",
+                "href": "/people/",
+                "style": "text"
+              },
+              "icon": "local",
+              "image": "v11-outdoor-collaboration.jpg"
+            },
+            {
+              "eyebrow": "Pour les institutions",
+              "title": "Construire une collaboration",
+              "body": "Partagez un défi, une ressource ou une proposition de collaboration portée par les jeunes.",
+              "cta": {
+                "label": "Échanger sur un partenariat",
+                "href": "/contact/?topic=partnership&area=institution",
+                "style": "text"
+              },
+              "icon": "partner",
+              "image": "v11-partnership-table.jpg"
+            }
+          ]
+        },
+        {
+          "id": "home-global-pulse",
+          "kind": "v14-pulse"
+        },
+        {
+          "id": "home-network",
+          "kind": "map",
+          "eyebrow": "01 / Réseau mondial",
+          "title": "Une portée mondiale. Des liens locaux.",
+          "lead": "Un réseau commun relie des lieux, des personnes et des perspectives diverses.",
+          "cta": {
+            "label": "Voir le réseau mondial",
+            "href": "/network/",
+            "style": "text"
+          },
+          "dataSource": "countries"
+        },
+        {
+          "id": "home-teams",
+          "kind": "teams-band",
+          "eyebrow": "03 / Nos équipes",
+          "title": "Des équipes pays déjà en place.",
+          "lead": "Un premier regard sur les personnes derrière le réseau.",
+          "cta": {
+            "label": "Rencontrer nos équipes nationales",
+            "href": "/people/",
+            "style": "text"
+          },
+          "limit": 6,
+          "perCountry": 3
+        },
+        {
+          "id": "home-action",
+          "kind": "action-cases",
+          "eyebrow": "04 / SYC en action",
+          "title": "Des idées à l’action collective.",
+          "lead": "",
+          "dataSource": "cases",
+          "ids": [
+            "qiandao",
+            "brussels"
+          ],
+          "cta": {
+            "label": "Découvrir nos actions",
+            "href": "/impact/",
+            "style": "text"
+          }
+        },
+        {
+          "id": "home-ai",
+          "kind": "ai-teaser",
+          "eyebrow": "05 / Jeunesse & IA",
+          "title": "Façonner l’ère de l’IA, avec les jeunes.",
+          "lead": "De l’accès aux compétences, à la recherche, à l’entrepreneuriat et aux communautés, nous voulons faire de l’IA une opportunité partagée.",
+          "keywords": [
+            "Accès",
+            "Créer",
+            "Créer des liens"
+          ],
+          "image": "v11-youth-ai.jpg",
+          "imageAlt": "Young people working together on laptops",
+          "cta": {
+            "label": "Découvrir Jeunesse et IA",
+            "href": "/ai/",
+            "style": "light"
+          }
+        },
+        {
+          "id": "home-community-voices",
+          "kind": "v14-voices"
+        },
+        {
+          "id": "home-logos",
+          "kind": "ecosystem-strip",
+          "eyebrow": "Écosystème",
+          "dataSource": "platforms"
+        },
+        {
+          "id": "closing",
+          "kind": "cta",
+          "eyebrow": "Contacter SYC",
+          "title": "Créons des liens au-delà des frontières.",
+          "lead": "Échangez avec SYC ou découvrez des opportunités.",
+          "ctas": [
+            {
+              "label": "Collaborer avec nous",
+              "href": "/contact/?topic=partnership",
+              "style": "primary"
+            },
+            {
+              "label": "Nous contacter",
+              "href": "/contact/?topic=general",
+              "style": "secondary"
+            }
+          ]
+        }
+      ]
     },
-    {
-     "id": "ai-visual",
-     "kind": "feature-image",
-     "image": "v11-youth-ai.jpg",
-     "alt": "Jeunes collaborant sur ordinateurs portables",
-     "eyebrow": "Jeunesse et IA",
-     "caption": "Photographie d’illustration · ne représente pas un événement SYC"
+    "about": {
+      "id": "about",
+      "route": "/about/",
+      "seo": {
+        "title": "À propos de SYC | Singapore Youth Community",
+        "description": "Singapore Youth Community est une organisation internationale de jeunesse qui relie les jeunes, les institutions et la collaboration transfrontalière à l’ère de l’IA."
+      },
+      "sections": [
+        {
+          "id": "about-hero",
+          "kind": "page-head",
+          "eyebrow": "À propos de SYC",
+          "title": "Ancrés à Singapour, ouverts sur le monde.",
+          "lead": "Une organisation internationale de jeunesse reliant personnes, institutions et opportunités à l’ère de l’IA."
+        },
+        {
+          "id": "about-visual",
+          "kind": "feature-image",
+          "image": "v11-campus-exchange.jpg",
+          "alt": "Jeunes échangeant en extérieur",
+          "eyebrow": "À propos de SYC",
+          "caption": "Photographie d’illustration · ne représente pas un événement SYC"
+        },
+        {
+          "id": "about-identity",
+          "kind": "statement",
+          "eyebrow": "Qui nous sommes",
+          "title": "Une communauté mondiale au cœur local.",
+          "lead": "Singapore Youth Community (SYC) relie les jeunes et les partenaires de différentes cultures. Nous associons le développement de la jeunesse, les échanges internationaux et l’innovation, avec l’IA comme axe stratégique et outil de collaboration.",
+          "secondaryLead": "Nous souhaitons que les jeunes puissent davantage apprendre du monde, contribuer à leurs communautés et participer aux changements qui les entourent."
+        },
+        {
+          "id": "about-mission",
+          "kind": "duo",
+          "eyebrow": "Notre mission et notre vision",
+          "title": "Les opportunités ne devraient pas connaître de frontières.",
+          "lead": "",
+          "items": [
+            {
+              "id": "mission",
+              "title": "Notre mission",
+              "body": "Multiplier les liens, les opportunités et les voies de collaboration pour les jeunes de différents pays."
+            },
+            {
+              "id": "vision",
+              "title": "Notre vision",
+              "body": "Un monde plus connecté et inclusif, où les jeunes contribuent à façonner l’avenir des technologies et de la société."
+            }
+          ]
+        },
+        {
+          "id": "about-values",
+          "kind": "principles-bar",
+          "eyebrow": "Nos convictions",
+          "title": "Trois idées guident notre action.",
+          "lead": "",
+          "items": [
+            {
+              "id": "opportunity",
+              "title": "Opportunité",
+              "body": "Faciliter l’accès aux informations utiles et aux voies de participation."
+            },
+            {
+              "id": "connection",
+              "title": "Connexion",
+              "body": "Tisser des liens entre cultures, disciplines et institutions."
+            },
+            {
+              "id": "contribution",
+              "title": "Contribution",
+              "body": "Encourager les jeunes à participer à des projets concrets répondant aux besoins locaux."
+            }
+          ]
+        },
+        {
+          "id": "about-method",
+          "kind": "flow",
+          "eyebrow": "Notre méthode",
+          "title": "Des connexions mondiales à l’action locale.",
+          "lead": "",
+          "items": [
+            {
+              "id": "people",
+              "title": "Réseau mondial de jeunes",
+              "body": "Relier les personnes et les perspectives au-delà des frontières."
+            },
+            {
+              "id": "institutions",
+              "title": "Partenariats institutionnels",
+              "body": "Réunir les organisations et les compétences pertinentes."
+            },
+            {
+              "id": "intelligence",
+              "title": "Collaboration soutenue par l’IA",
+              "body": "Explorer de meilleures méthodes de recherche, de mise en relation et de coordination."
+            },
+            {
+              "id": "action",
+              "title": "Action locale",
+              "body": "Développer des idées adaptées aux besoins des communautés."
+            }
+          ]
+        },
+        {
+          "id": "about-ai-native",
+          "kind": "notes-row",
+          "eyebrow": "Notre approche",
+          "title": "Ce que signifie « AI-native » pour SYC.",
+          "lead": "L’IA soutient notre mission, mais les personnes et leurs relations restent au centre de celle-ci.",
+          "items": [
+            {
+              "id": "knowledge",
+              "title": "Connaissances et découverte",
+              "body": "Utiliser les nouveaux outils pour aider à s’orienter dans l’information et à découvrir des possibilités."
+            },
+            {
+              "id": "matching",
+              "title": "Personnes et compétences",
+              "body": "Relier les compétences, les idées et les ressources institutionnelles complémentaires."
+            },
+            {
+              "id": "coordination",
+              "title": "Collaboration et coordination",
+              "body": "Explorer des méthodes de travail plus efficaces entre langues, secteurs et pays."
+            }
+          ],
+          "cta": {
+            "label": "Découvrir notre agenda IA",
+            "href": "/ai/",
+            "style": "text"
+          }
+        },
+        {
+          "id": "about-journey",
+          "kind": "timeline",
+          "eyebrow": "Notre parcours",
+          "title": "Quelques étapes clés.",
+          "lead": "Découvrez les initiatives annoncées publiquement et les engagements internationaux.",
+          "dataSource": "journey"
+        },
+        {
+          "id": "about-recognition",
+          "kind": "recognition",
+          "eyebrow": "Reconnaissance",
+          "title": "Reconnaissance de projets.",
+          "lead": "",
+          "dataSource": "approvedRecognition",
+          "hideWhenEmpty": true
+        },
+        {
+          "id": "about-moments",
+          "kind": "v14-moments"
+        },
+        {
+          "id": "closing",
+          "kind": "cta",
+          "eyebrow": "Contacter SYC",
+          "title": "Créons des liens au-delà des frontières.",
+          "lead": "Échangez avec SYC ou découvrez des opportunités.",
+          "ctas": [
+            {
+              "label": "Collaborer avec nous",
+              "href": "/contact/?topic=partnership",
+              "style": "primary"
+            },
+            {
+              "label": "Nous contacter",
+              "href": "/contact/?topic=general",
+              "style": "secondary"
+            }
+          ]
+        }
+      ]
     },
-    {
-     "id": "ai-areas",
-     "kind": "ai-lab",
-     "eyebrow": "SYC AI Lab",
-     "title": "Six axes. Une ambition commune.",
-     "lead": "Ces axes sont des priorités d’exploration et de collaboration. Les activités sont annoncées lorsqu’elles deviennent disponibles.",
-     "items": [
-      {
-       "id": "access",
-       "title": "Infrastructure et accès à l’IA",
-       "body": "Élargir les possibilités pour les jeunes d’explorer et d’utiliser les ressources d’IA.",
-       "topics": [
-        "Calcul, modèles et outils",
-        "Ressources d’expérimentation partagées",
-        "Collaboration avec les partenaires techniques"
-       ],
-       "cta": {
-        "label": "Échanger sur cet axe",
-        "href": "/contact/?topic=partnership&area=access",
-        "style": "text"
-       }
+    "network": {
+      "id": "network",
+      "route": "/network/",
+      "seo": {
+        "title": "Réseau mondial | Singapore Youth Community",
+        "description": "Portée mondiale. Connexions locales."
       },
-      {
-       "id": "talent",
-       "title": "Talents et apprentissage",
-       "body": "Aider les jeunes à développer des compétences pratiques et le discernement nécessaire pour utiliser l’IA.",
-       "topics": [
-        "Parcours d’apprentissage",
-        "Mentorat et ateliers",
-        "Compétences numériques et en IA"
-       ],
-       "cta": {
-        "label": "Échanger sur cet axe",
-        "href": "/contact/?topic=partnership&area=talent",
-        "style": "text"
-       }
-      },
-      {
-       "id": "research",
-       "title": "Recherche et cocréation",
-       "body": "Réunir des disciplines et des pays différents autour de questions communes.",
-       "topics": [
-        "Échanges scientifiques",
-        "Défis ouverts et prototypes",
-        "Équipes de projet internationales"
-       ],
-       "cta": {
-        "label": "Échanger sur cet axe",
-        "href": "/contact/?topic=partnership&area=research",
-        "style": "text"
-       }
-      },
-      {
-       "id": "venture",
-       "title": "Entrepreneuriat et innovation",
-       "body": "Encourager les jeunes à transformer leurs idées en projets concrets.",
-       "topics": [
-        "Développement d’idées",
-        "Contacts avec le secteur privé et les mentors",
-        "Exploration de projets pilotes et de marchés"
-       ],
-       "cta": {
-        "label": "Échanger sur cet axe",
-        "href": "/contact/?topic=partnership&area=venture",
-        "style": "text"
-       }
-      },
-      {
-       "id": "mobility",
-       "title": "Échanges et mobilité internationale",
-       "body": "Relier apprentissage, innovation et échanges culturels au-delà des frontières.",
-       "topics": [
-        "Visites d’étude et échanges",
-        "Résidences d’innovation",
-        "Cocréation internationale"
-       ],
-       "cta": {
-        "label": "Échanger sur cet axe",
-        "href": "/contact/?topic=partnership&area=mobility",
-        "style": "text"
-       }
-      },
-      {
-       "id": "regional",
-       "title": "Innovation communautaire et régionale",
-       "body": "Explorer les applications de l’IA répondant aux besoins locaux et associant les habitants.",
-       "topics": [
-        "Défis portés par les communautés",
-        "Projets pilotes urbains et ruraux",
-        "Développement culturel et local"
-       ],
-       "cta": {
-        "label": "Échanger sur cet axe",
-        "href": "/contact/?topic=partnership&area=regional",
-        "style": "text"
-       }
-      }
-     ],
-     "centre": "Collaboration mondiale des jeunes",
-     "steps": [
-      {
-       "id": "resources",
-       "title": "Ressources et accès",
-       "body": "Relier les ressources techniques pertinentes et les possibilités d’apprentissage."
-      },
-      {
-       "id": "talent",
-       "title": "Jeunes et talents",
-       "body": "Réunir des personnes aux intérêts et compétences complémentaires."
-      },
-      {
-       "id": "build",
-       "title": "Recherche et création d’entreprises",
-       "body": "Explorer les idées par la cocréation et l’expérimentation pratique."
-      },
-      {
-       "id": "collaborate",
-       "title": "Coopération internationale",
-       "body": "Élaborer des plans communs avec les institutions et communautés pertinentes."
-      },
-      {
-       "id": "local",
-       "title": "Impact local",
-       "body": "Tirer des enseignements des applications concrètes et des besoins des communautés."
-      }
-     ],
-     "stepsEyebrow": "Du potentiel à l’impact"
+      "sections": [
+        {
+          "id": "network-hero",
+          "kind": "page-head",
+          "eyebrow": "Réseau mondial",
+          "title": "Une portée mondiale. Des liens locaux.",
+          "lead": "Sélectionnez un pays pour découvrir ses connexions locales ou son équipe."
+        },
+        {
+          "id": "network-explorer",
+          "kind": "network-explorer",
+          "eyebrow": "Découvrir le réseau",
+          "title": "Découvrir le réseau mondial",
+          "lead": "Sélectionnez un pays sur la carte ou recherchez-le dans l’annuaire ci-dessous.",
+          "dataSource": "countries",
+          "layout": "map-and-detail_then-full-width-directory",
+          "pageSize": 12,
+          "compactHeader": true,
+          "previewBadge": true
+        },
+        {
+          "id": "network-pulse",
+          "kind": "v14-network-pulse"
+        },
+        {
+          "id": "closing",
+          "kind": "cta",
+          "eyebrow": "Contacter SYC",
+          "title": "Créons des liens au-delà des frontières.",
+          "lead": "Échangez avec SYC ou découvrez des opportunités.",
+          "ctas": [
+            {
+              "label": "Collaborer avec nous",
+              "href": "/contact/?topic=partnership",
+              "style": "primary"
+            },
+            {
+              "label": "Nous contacter",
+              "href": "/contact/?topic=general",
+              "style": "secondary"
+            }
+          ]
+        }
+      ]
     },
-    {
-     "id": "ai-responsible",
-     "kind": "principles-bar",
-     "eyebrow": "IA responsable et inclusive",
-     "title": "La technologie au service des personnes.",
-     "lead": "Nos principes de collaboration proposés privilégient l’autonomie humaine et la participation responsable.",
-     "items": [
-      {
-       "id": "access",
-       "title": "Opportunités inclusives",
-       "body": "Chercher à élargir la participation au-delà des origines et des frontières géographiques."
+    "teams": {
+      "id": "teams",
+      "route": "/people/",
+      "seo": {
+        "title": "Équipes pays | Singapore Youth Community",
+        "description": "Des relais locaux au service d’une communauté mondiale."
       },
-      {
-       "id": "agency",
-       "title": "Autonomie humaine",
-       "body": "Encourager l’esprit critique, les décisions éclairées et le contrôle humain."
-      },
-      {
-       "id": "trust",
-       "title": "Utilisation responsable",
-       "body": "Respecter la vie privée, la propriété intellectuelle et les règles de chaque collaboration."
-      }
-     ]
+      "sections": [
+        {
+          "id": "teams-hero",
+          "kind": "page-head",
+          "eyebrow": "Nos équipes",
+          "title": "Équipes nationales",
+          "lead": "Découvrez les contacts locaux, les informations publiées sur les équipes et les possibilités de participation."
+        },
+        {
+          "id": "teams-visual",
+          "kind": "feature-image",
+          "image": "v11-outdoor-collaboration.jpg",
+          "alt": "Une équipe diverse collaborant en extérieur",
+          "eyebrow": "Équipes nationales",
+          "caption": "Photographie d’illustration · ne représente pas un événement SYC"
+        },
+        {
+          "id": "teams-directory",
+          "kind": "directory",
+          "eyebrow": "Annuaire des pays",
+          "title": "Annuaire des équipes nationales",
+          "lead": "Recherchez les équipes par pays, région, nom ou fonction.",
+          "dataSource": "publishedCountryTeams",
+          "pageSize": 12,
+          "showPreviewBanner": true,
+          "perCountry": 3
+        },
+        {
+          "id": "teams-participation",
+          "kind": "statement",
+          "eyebrow": "Participer",
+          "title": "Apportez une perspective locale à une communauté mondiale.",
+          "lead": "Les échanges de jeunes, les projets locaux ou la collaboration internationale vous intéressent ? Dites-nous où vous êtes et comment vous souhaitez contribuer.",
+          "cta": {
+            "label": "Contacter SYC",
+            "href": "/contact/?topic=general&area=country-team",
+            "style": "primary"
+          }
+        }
+      ]
     },
-    {
-     "id": "ai-participate",
-     "kind": "cards",
-     "eyebrow": "Participer",
-     "title": "Apportez votre perspective.",
-     "lead": "",
-     "items": [
-      {
-       "id": "youth",
-       "title": "Pour les jeunes",
-       "body": "Découvrez les possibilités d’apprentissage, d’échange et d’innovation portées par les jeunes.",
-       "cta": {
-        "label": "Nous contacter",
-        "href": "/contact/?topic=general&area=youth",
-        "style": "text"
-       }
+    "ai": {
+      "id": "ai",
+      "route": "/ai/",
+      "seo": {
+        "title": "Jeunesse & IA | Singapore Youth Community",
+        "description": "Une coopération mondiale portée par les jeunes autour de l’accès, de la création et des connexions."
       },
-      {
-       "id": "research",
-       "title": "Pour les institutions et les entreprises",
-       "body": "Explorez des défis communs, les ressources pertinentes et les échanges de connaissances.",
-       "cta": {
-        "label": "Échanger sur une collaboration",
-        "href": "/contact/?topic=partnership&area=institution",
-        "style": "text"
-       }
+      "sections": [
+        {
+          "id": "ai-hero",
+          "kind": "ai-hero",
+          "eyebrow": "Jeunesse et IA · Notre avenir commun",
+          "title": "L’IA au service d’un avenir commun.",
+          "lead": "Nous relions les jeunes et les institutions pour explorer l’IA, développer des compétences et créer ensemble.",
+          "cta": {
+            "label": "Découvrir l’agenda",
+            "href": "/ai/#ai-areas",
+            "style": "light"
+          },
+          "dataSource": "aiAreas",
+          "labels": [
+            "Accès",
+            "Apprentissage",
+            "Recherche",
+            "Entrepreneuriat",
+            "Échanges",
+            "Communautés"
+          ],
+          "ringCenter": [
+            "La jeunesse",
+            "au centre."
+          ],
+          "ariaLabel": "La jeunesse au centre de six priorités d’IA"
+        },
+        {
+          "id": "ai-visual",
+          "kind": "feature-image",
+          "image": "v11-youth-ai.jpg",
+          "alt": "Jeunes collaborant sur ordinateurs portables",
+          "eyebrow": "Jeunesse et IA",
+          "caption": "Photographie d’illustration · ne représente pas un événement SYC"
+        },
+        {
+          "id": "ai-areas",
+          "kind": "ai-lab",
+          "eyebrow": "SYC AI Lab",
+          "title": "Six axes. Une ambition commune.",
+          "lead": "Ces axes sont des priorités d’exploration et de collaboration. Les activités sont annoncées lorsqu’elles deviennent disponibles.",
+          "items": [
+            {
+              "id": "access",
+              "title": "Infrastructure et accès à l’IA",
+              "body": "Élargir les possibilités pour les jeunes d’explorer et d’utiliser les ressources d’IA.",
+              "topics": [
+                "Calcul, modèles et outils",
+                "Ressources d’expérimentation partagées",
+                "Collaboration avec les partenaires techniques"
+              ],
+              "cta": {
+                "label": "Échanger sur cet axe",
+                "href": "/contact/?topic=partnership&area=access",
+                "style": "text"
+              }
+            },
+            {
+              "id": "talent",
+              "title": "Talents et apprentissage",
+              "body": "Aider les jeunes à développer des compétences pratiques et le discernement nécessaire pour utiliser l’IA.",
+              "topics": [
+                "Parcours d’apprentissage",
+                "Mentorat et ateliers",
+                "Compétences numériques et en IA"
+              ],
+              "cta": {
+                "label": "Échanger sur cet axe",
+                "href": "/contact/?topic=partnership&area=talent",
+                "style": "text"
+              }
+            },
+            {
+              "id": "research",
+              "title": "Recherche et cocréation",
+              "body": "Réunir des disciplines et des pays différents autour de questions communes.",
+              "topics": [
+                "Échanges scientifiques",
+                "Défis ouverts et prototypes",
+                "Équipes de projet internationales"
+              ],
+              "cta": {
+                "label": "Échanger sur cet axe",
+                "href": "/contact/?topic=partnership&area=research",
+                "style": "text"
+              }
+            },
+            {
+              "id": "venture",
+              "title": "Entrepreneuriat et innovation",
+              "body": "Encourager les jeunes à transformer leurs idées en projets concrets.",
+              "topics": [
+                "Développement d’idées",
+                "Contacts avec le secteur privé et les mentors",
+                "Exploration de projets pilotes et de marchés"
+              ],
+              "cta": {
+                "label": "Échanger sur cet axe",
+                "href": "/contact/?topic=partnership&area=venture",
+                "style": "text"
+              }
+            },
+            {
+              "id": "mobility",
+              "title": "Échanges et mobilité internationale",
+              "body": "Relier apprentissage, innovation et échanges culturels au-delà des frontières.",
+              "topics": [
+                "Visites d’étude et échanges",
+                "Résidences d’innovation",
+                "Cocréation internationale"
+              ],
+              "cta": {
+                "label": "Échanger sur cet axe",
+                "href": "/contact/?topic=partnership&area=mobility",
+                "style": "text"
+              }
+            },
+            {
+              "id": "regional",
+              "title": "Innovation communautaire et régionale",
+              "body": "Explorer les applications de l’IA répondant aux besoins locaux et associant les habitants.",
+              "topics": [
+                "Défis portés par les communautés",
+                "Projets pilotes urbains et ruraux",
+                "Développement culturel et local"
+              ],
+              "cta": {
+                "label": "Échanger sur cet axe",
+                "href": "/contact/?topic=partnership&area=regional",
+                "style": "text"
+              }
+            }
+          ],
+          "centre": "Collaboration mondiale des jeunes",
+          "steps": [
+            {
+              "id": "resources",
+              "title": "Ressources et accès",
+              "body": "Relier les ressources techniques pertinentes et les possibilités d’apprentissage."
+            },
+            {
+              "id": "talent",
+              "title": "Jeunes et talents",
+              "body": "Réunir des personnes aux intérêts et compétences complémentaires."
+            },
+            {
+              "id": "build",
+              "title": "Recherche et création d’entreprises",
+              "body": "Explorer les idées par la cocréation et l’expérimentation pratique."
+            },
+            {
+              "id": "collaborate",
+              "title": "Coopération internationale",
+              "body": "Élaborer des plans communs avec les institutions et communautés pertinentes."
+            },
+            {
+              "id": "local",
+              "title": "Impact local",
+              "body": "Tirer des enseignements des applications concrètes et des besoins des communautés."
+            }
+          ],
+          "stepsEyebrow": "Du potentiel à l’impact"
+        },
+        {
+          "id": "ai-responsible",
+          "kind": "principles-bar",
+          "eyebrow": "IA responsable et inclusive",
+          "title": "La technologie au service des personnes.",
+          "lead": "Nos principes de collaboration proposés privilégient l’autonomie humaine et la participation responsable.",
+          "items": [
+            {
+              "id": "access",
+              "title": "Opportunités inclusives",
+              "body": "Chercher à élargir la participation au-delà des origines et des frontières géographiques."
+            },
+            {
+              "id": "agency",
+              "title": "Autonomie humaine",
+              "body": "Encourager l’esprit critique, les décisions éclairées et le contrôle humain."
+            },
+            {
+              "id": "trust",
+              "title": "Utilisation responsable",
+              "body": "Respecter la vie privée, la propriété intellectuelle et les règles de chaque collaboration."
+            }
+          ]
+        },
+        {
+          "id": "ai-participate",
+          "kind": "cards",
+          "eyebrow": "Participer",
+          "title": "Apportez votre perspective.",
+          "lead": "",
+          "items": [
+            {
+              "id": "youth",
+              "title": "Pour les jeunes",
+              "body": "Découvrez les possibilités d’apprentissage, d’échange et d’innovation portées par les jeunes.",
+              "cta": {
+                "label": "Nous contacter",
+                "href": "/contact/?topic=general&area=youth",
+                "style": "text"
+              }
+            },
+            {
+              "id": "research",
+              "title": "Pour les institutions et les entreprises",
+              "body": "Explorez des défis communs, les ressources pertinentes et les échanges de connaissances.",
+              "cta": {
+                "label": "Échanger sur une collaboration",
+                "href": "/contact/?topic=partnership&area=institution",
+                "style": "text"
+              }
+            },
+            {
+              "id": "city",
+              "title": "Pour les villes et les communautés",
+              "body": "Explorez des projets pilotes autour des défis locaux et des besoins des communautés.",
+              "cta": {
+                "label": "Explorer un projet pilote local",
+                "href": "/contact/?topic=partnership&area=regional",
+                "style": "text"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ai-practice",
+          "kind": "cases",
+          "eyebrow": "Initiatives sélectionnées",
+          "title": "Notre agenda en pratique.",
+          "lead": "",
+          "dataSource": "cases",
+          "ids": [
+            "qiandao",
+            "opportunities"
+          ],
+          "mode": "compact",
+          "cta": {
+            "label": "Découvrir nos actions",
+            "href": "/impact/",
+            "style": "text"
+          }
+        },
+        {
+          "id": "ai-ecosystem",
+          "kind": "statement",
+          "eyebrow": "NOTRE ÉCOSYSTÈME",
+          "title": "Des initiatives numériques au service de la mission.",
+          "lead": "Découvrez nos initiatives numériques, de la recherche d’opportunités aux liens communautaires et à la collaboration.",
+          "cta": {
+            "label": "Découvrir notre écosystème",
+            "href": "/impact/#ecosystem",
+            "style": "primary"
+          }
+        },
+        {
+          "id": "closing",
+          "kind": "cta",
+          "eyebrow": "Contacter SYC",
+          "title": "Créons des liens au-delà des frontières.",
+          "lead": "Échangez avec SYC ou découvrez des opportunités.",
+          "ctas": [
+            {
+              "label": "Collaborer avec nous",
+              "href": "/contact/?topic=partnership",
+              "style": "primary"
+            },
+            {
+              "label": "Nous contacter",
+              "href": "/contact/?topic=general",
+              "style": "secondary"
+            }
+          ]
+        }
+      ]
+    },
+    "work": {
+      "id": "work",
+      "route": "/impact/",
+      "seo": {
+        "title": "Nos actions | Singapore Youth Community",
+        "description": "Des idées à l’action partagée."
       },
-      {
-       "id": "city",
-       "title": "Pour les villes et les communautés",
-       "body": "Explorez des projets pilotes autour des défis locaux et des besoins des communautés.",
-       "cta": {
-        "label": "Explorer un projet pilote local",
-        "href": "/contact/?topic=partnership&area=regional",
-        "style": "text"
-       }
-      }
-     ]
+      "sections": [
+        {
+          "id": "work-hero",
+          "kind": "page-head",
+          "eyebrow": "Nos actions",
+          "title": "Des idées à l’action collective.",
+          "lead": "Nos actions relient le développement des jeunes, l’innovation et la coopération internationale à travers des initiatives et des relations locales."
+        },
+        {
+          "id": "work-visual",
+          "kind": "feature-image",
+          "image": "v11-co-creation.jpg",
+          "alt": "Un groupe travaillant sur un projet commun",
+          "eyebrow": "Nos actions",
+          "caption": "Photographie d’illustration · ne représente pas un événement SYC"
+        },
+        {
+          "id": "work-agenda",
+          "kind": "agenda",
+          "eyebrow": "Domaines d’action",
+          "title": "Trois domaines d’action liés entre eux.",
+          "lead": "",
+          "items": [
+            {
+              "id": "exchange",
+              "title": "Échanges de jeunes",
+              "body": "Explorer les possibilités d’apprentissage interculturel, d’échange et de dialogue international.",
+              "asset": "agenda-exchange.svg",
+              "cta": {
+                "label": "Découvrir les opportunités",
+                "href": "https://www.youthuni.com/",
+                "style": "text"
+              },
+              "image": "v11-community-circle.jpg"
+            },
+            {
+              "id": "learning",
+              "title": "Apprentissage et innovation",
+              "body": "Réunir les jeunes, les connaissances et les technologies émergentes autour de défis concrets.",
+              "asset": "agenda-learning.svg",
+              "cta": {
+                "label": "Découvrir Jeunesse et IA",
+                "href": "/ai/",
+                "style": "text"
+              },
+              "image": "v11-youth-ai.jpg"
+            },
+            {
+              "id": "community",
+              "title": "Communautés et partenariats",
+              "body": "Développer des idées communes avec les communautés locales et les institutions pertinentes.",
+              "asset": "agenda-community.svg",
+              "cta": {
+                "label": "Échanger sur un partenariat",
+                "href": "/contact/?topic=partnership&area=community",
+                "style": "text"
+              },
+              "image": "v11-outdoor-collaboration.jpg"
+            }
+          ]
+        },
+        {
+          "id": "selected-initiatives",
+          "kind": "cases",
+          "eyebrow": "Initiatives et engagements sélectionnés",
+          "title": "Initiatives et engagements internationaux",
+          "lead": "Découvrez les collaborations annoncées, les engagements internationaux et les initiatives numériques.",
+          "dataSource": "cases",
+          "mode": "editorial-filter"
+        },
+        {
+          "id": "ecosystem",
+          "kind": "platforms",
+          "eyebrow": "Notre écosystème",
+          "title": "Des initiatives différentes. Une mission commune pour les jeunes.",
+          "lead": "SYC relie les jeunes et les institutions à l’échelle internationale. Ces initiatives soutiennent différentes dimensions de cette mission.",
+          "dataSource": "platforms",
+          "mode": "full"
+        },
+        {
+          "id": "work-moments",
+          "kind": "v14-moments"
+        },
+        {
+          "id": "closing",
+          "kind": "cta",
+          "eyebrow": "Contacter SYC",
+          "title": "Créons des liens au-delà des frontières.",
+          "lead": "Échangez avec SYC ou découvrez des opportunités.",
+          "ctas": [
+            {
+              "label": "Collaborer avec nous",
+              "href": "/contact/?topic=partnership",
+              "style": "primary"
+            },
+            {
+              "label": "Nous contacter",
+              "href": "/contact/?topic=general",
+              "style": "secondary"
+            }
+          ]
+        }
+      ]
     },
-    {
-     "id": "ai-practice",
-     "kind": "cases",
-     "eyebrow": "Initiatives sélectionnées",
-     "title": "Notre agenda en pratique.",
-     "lead": "",
-     "dataSource": "cases",
-     "ids": [
-      "qiandao",
-      "opportunities"
-     ],
-     "mode": "compact",
-     "cta": {
-      "label": "Découvrir nos actions",
-      "href": "/impact/",
-      "style": "text"
-     }
-    },
-    {
-     "id": "ai-ecosystem",
-     "kind": "statement",
-     "eyebrow": "NOTRE ÉCOSYSTÈME",
-     "title": "Des initiatives numériques au service de la mission.",
-     "lead": "Découvrez nos initiatives numériques, de la recherche d’opportunités aux liens communautaires et à la collaboration.",
-     "cta": {
-      "label": "Découvrir notre écosystème",
-      "href": "/impact/#ecosystem",
-      "style": "primary"
-     }
-    },
-    {
-     "id": "closing",
-     "kind": "cta",
-     "eyebrow": "Contacter SYC",
-     "title": "Créons des liens au-delà des frontières.",
-     "lead": "Échangez avec SYC ou découvrez des opportunités.",
-     "ctas": [
-      {
-       "label": "Collaborer avec nous",
-       "href": "/contact/?topic=partnership",
-       "style": "primary"
+    "partners": {
+      "id": "partners",
+      "route": "/partnerships/",
+      "seo": {
+        "title": "Partenariats | Singapore Youth Community",
+        "description": "Construire des collaborations internationales utiles pour les jeunes et les territoires."
       },
-      {
-       "label": "Nous contacter",
-       "href": "/contact/?topic=general",
-       "style": "secondary"
-      }
-     ]
+      "sections": [
+        {
+          "id": "partners-hero",
+          "kind": "page-head",
+          "eyebrow": "Partenariats",
+          "title": "Des objectifs communs. Des actions partagées.",
+          "lead": "Nous accueillons les organisations qui souhaitent créer des opportunités utiles pour les jeunes au-delà des frontières."
+        },
+        {
+          "id": "partners-logos",
+          "kind": "logo-strip",
+          "eyebrow": "Écosystème",
+          "title": "Au sein d’un écosystème jeunesse plus large.",
+          "lead": "Plateformes et programmes liés à SYC.",
+          "dataSource": "platforms"
+        },
+        {
+          "id": "partners-mosaic",
+          "kind": "v14-mosaic"
+        },
+        {
+          "id": "partners-visual",
+          "kind": "feature-image",
+          "image": "v11-partnership-table.jpg",
+          "alt": "Une table ronde entre institutions",
+          "eyebrow": "Partenariats",
+          "caption": "Photographie d’illustration · ne représente pas un événement SYC"
+        },
+        {
+          "id": "partners-confirmed",
+          "kind": "partners",
+          "eyebrow": "Collaborations sélectionnées",
+          "title": "Tisser des liens au-delà des frontières.",
+          "lead": "Découvrez les collaborations annoncées par SYC. La relation décrite pour chaque partenaire concerne l’initiative correspondante.",
+          "dataSource": "partners",
+          "mode": "full"
+        },
+        {
+          "id": "partners-types",
+          "kind": "cards",
+          "eyebrow": "Avec qui nous souhaitons collaborer",
+          "title": "Partagez vos compétences et vos ressources.",
+          "lead": "Nous invitons au dialogue dans les domaines suivants. Il s’agit de pistes de collaboration proposées, non d’une liste de partenaires existants.",
+          "items": [
+            {
+              "id": "university",
+              "title": "Universités et organismes de recherche",
+              "body": "Explorer l’apprentissage commun, les échanges scientifiques et la cocréation portée par les jeunes.",
+              "topics": [
+                "Échanges d’apprentissage et de recherche",
+                "Défis communs"
+              ],
+              "cta": {
+                "label": "Échanger sur un partenariat",
+                "href": "/contact/?topic=partnership&area=university",
+                "style": "text"
+              }
+            },
+            {
+              "id": "community",
+              "title": "Organisations de jeunesse et communautés",
+              "body": "Relier les réseaux locaux et explorer les possibilités de participation des jeunes.",
+              "topics": [
+                "Connexions communautaires",
+                "Échanges de jeunes"
+              ],
+              "cta": {
+                "label": "Échanger sur un partenariat",
+                "href": "/contact/?topic=partnership&area=community",
+                "style": "text"
+              }
+            },
+            {
+              "id": "industry",
+              "title": "Technologie et industrie",
+              "body": "Explorer l’accès aux compétences, aux connaissances et aux défis d’innovation concrets.",
+              "topics": [
+                "Compétences et ressources techniques",
+                "Innovation appliquée"
+              ],
+              "cta": {
+                "label": "Échanger sur un partenariat",
+                "href": "/contact/?topic=partnership&area=industry",
+                "style": "text"
+              }
+            },
+            {
+              "id": "city",
+              "title": "Villes et institutions locales",
+              "body": "Explorer des projets pilotes adaptés aux besoins locaux, des échanges culturels et des innovations pour les communautés.",
+              "topics": [
+                "Défis locaux",
+                "Développement des jeunes et des communautés"
+              ],
+              "cta": {
+                "label": "Échanger sur un partenariat",
+                "href": "/contact/?topic=partnership&area=city",
+                "style": "text"
+              }
+            }
+          ]
+        },
+        {
+          "id": "partners-process",
+          "kind": "flow",
+          "eyebrow": "Notre manière de collaborer",
+          "title": "D’une conversation à un projet commun.",
+          "lead": "",
+          "items": [
+            {
+              "id": "connect",
+              "title": "Créer des liens",
+              "body": "Partagez vos objectifs, votre contexte et les ressources que vous pouvez apporter."
+            },
+            {
+              "id": "explore",
+              "title": "Explorer",
+              "body": "Identifier une opportunité pertinente et des domaines possibles de coopération."
+            },
+            {
+              "id": "plan",
+              "title": "Planifier",
+              "body": "Discuter du périmètre, des rôles, des garanties et des prochaines étapes réalisables."
+            }
+          ]
+        },
+        {
+          "id": "partners-cta",
+          "kind": "cta",
+          "eyebrow": "Collaboration institutionnelle",
+          "title": "Explorons ce que nous pouvons construire ensemble.",
+          "lead": "Présentez votre organisation et les pistes que vous souhaitez explorer.",
+          "ctas": [
+            {
+              "label": "Collaborer avec nous",
+              "href": "/contact/?topic=partnership",
+              "style": "primary"
+            },
+            {
+              "label": "Écrire à notre équipe partenariats",
+              "href": "mailto:partner@singaporeyouth.com",
+              "style": "secondary"
+            }
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "id": "contact",
+      "route": "/contact/",
+      "seo": {
+        "title": "Contact | Singapore Youth Community",
+        "description": "Contactez-nous pour les opportunités, les équipes pays et les collaborations."
+      },
+      "sections": [
+        {
+          "id": "contact-hero",
+          "kind": "page-head",
+          "eyebrow": "Contact",
+          "title": "Entamons une conversation.",
+          "lead": "Choisissez le canal le plus adapté à votre demande."
+        },
+        {
+          "id": "contact-main",
+          "kind": "contact-form",
+          "eyebrow": "Contacter SYC",
+          "title": "Nous contacter.",
+          "lead": "",
+          "items": [
+            {
+              "id": "general",
+              "title": "Demandes générales",
+              "body": "Participation des jeunes, équipes nationales, opportunités et autres questions générales.",
+              "email": "contact@singaporeyouth.com"
+            },
+            {
+              "id": "partnership",
+              "title": "Partenariats institutionnels",
+              "body": "Initiatives communes, coopération institutionnelle et propositions de partenariat.",
+              "email": "partner@singaporeyouth.com"
+            }
+          ]
+        },
+        {
+          "id": "contact-faq",
+          "kind": "faq",
+          "eyebrow": "Informations utiles",
+          "title": "Avant de nous contacter.",
+          "lead": "",
+          "items": [
+            {
+              "id": "join",
+              "question": "Comment entrer en contact avec SYC ?",
+              "answer": "Utilisez notre canal de demandes générales pour vous présenter, indiquer votre pays et vos centres d’intérêt. Pour les opportunités internationales disponibles, consultez YOUTH UNI.",
+              "cta": {
+                "label": "Découvrir YOUTH UNI",
+                "href": "https://www.youthuni.com/",
+                "style": "text"
+              }
+            },
+            {
+              "id": "team",
+              "question": "Comment trouver une équipe nationale ?",
+              "answer": "Consultez l’annuaire des équipes nationales pour trouver les membres présentés et leurs fonctions. Si les informations ne sont pas encore publiées, contactez SYC.",
+              "cta": {
+                "label": "Voir les équipes nationales",
+                "href": "/people/",
+                "style": "text"
+              }
+            },
+            {
+              "id": "collab",
+              "question": "Comment mon institution peut-elle proposer une collaboration ?",
+              "answer": "Envoyez à notre adresse partenariats une brève présentation, votre localisation, l’objectif de la collaboration et les ressources ou partenaires que vous pouvez apporter."
+            },
+            {
+              "id": "opps",
+              "question": "SYC garantit-elle la sélection pour une opportunité ?",
+              "answer": "Non. Les organismes responsables prennent leurs propres décisions de sélection. L’information et l’aide à la candidature servent à mieux se préparer et ne garantissent ni sélection, ni financement, ni visa."
+            }
+          ]
+        }
+      ]
     }
-   ]
   },
-  "work": {
-   "id": "work",
-   "route": "/impact/",
-   "seo": {
-    "title": "Nos actions | Singapore Youth Community",
-    "description": "Des idées à l’action partagée."
-   },
-   "sections": [
-    {
-     "id": "work-hero",
-     "kind": "page-head",
-     "eyebrow": "Nos actions",
-     "title": "Des idées à l’action collective.",
-     "lead": "Nos actions relient le développement des jeunes, l’innovation et la coopération internationale à travers des initiatives et des relations locales."
-    },
-    {
-     "id": "work-visual",
-     "kind": "feature-image",
-     "image": "v11-co-creation.jpg",
-     "alt": "Un groupe travaillant sur un projet commun",
-     "eyebrow": "Nos actions",
-     "caption": "Photographie d’illustration · ne représente pas un événement SYC"
-    },
-    {
-     "id": "work-agenda",
-     "kind": "agenda",
-     "eyebrow": "Domaines d’action",
-     "title": "Trois domaines d’action liés entre eux.",
-     "lead": "",
-     "items": [
+  "datasets": {
+    "metrics": [
       {
-       "id": "exchange",
-       "title": "Échanges de jeunes",
-       "body": "Explorer les possibilités d’apprentissage interculturel, d’échange et de dialogue international.",
-       "asset": "agenda-exchange.svg",
-       "cta": {
-        "label": "Découvrir les opportunités",
-        "href": "https://www.youthuni.com/",
-        "style": "text"
-       },
-       "image": "v11-community-circle.jpg"
+        "id": "countries",
+        "value": "36+",
+        "label": "Pays et régions de notre réseau",
+        "sourceIds": [
+          "s01",
+          "s05"
+        ],
+        "publish": "organisation_reported"
       },
       {
-       "id": "learning",
-       "title": "Apprentissage et innovation",
-       "body": "Réunir les jeunes, les connaissances et les technologies émergentes autour de défis concrets.",
-       "asset": "agenda-learning.svg",
-       "cta": {
-        "label": "Découvrir Jeunesse et IA",
-        "href": "/ai/",
-        "style": "text"
-       },
-       "image": "v11-youth-ai.jpg"
+        "id": "reach",
+        "value": "4.3M+",
+        "label": "Portée de l’écosystème jeunesse élargi",
+        "sourceIds": [
+          "s01",
+          "s05"
+        ],
+        "publish": "organisation_reported"
       },
       {
-       "id": "community",
-       "title": "Communautés et partenariats",
-       "body": "Développer des idées communes avec les communautés locales et les institutions pertinentes.",
-       "asset": "agenda-community.svg",
-       "cta": {
-        "label": "Échanger sur un partenariat",
-        "href": "/contact/?topic=partnership&area=community",
-        "style": "text"
-       },
-       "image": "v11-outdoor-collaboration.jpg"
+        "id": "roots",
+        "value": "Singapore",
+        "label": "Ancrage local. Connexions mondiales.",
+        "publish": "brand_position"
       }
-     ]
-    },
-    {
-     "id": "selected-initiatives",
-     "kind": "cases",
-     "eyebrow": "Initiatives et engagements sélectionnés",
-     "title": "Initiatives et engagements internationaux",
-     "lead": "Découvrez les collaborations annoncées, les engagements internationaux et les initiatives numériques.",
-     "dataSource": "cases",
-     "mode": "editorial-filter"
-    },
-    {
-     "id": "ecosystem",
-     "kind": "platforms",
-     "eyebrow": "Notre écosystème",
-     "title": "Des initiatives différentes. Une mission commune pour les jeunes.",
-     "lead": "SYC relie les jeunes et les institutions à l’échelle internationale. Ces initiatives soutiennent différentes dimensions de cette mission.",
-     "dataSource": "platforms",
-     "mode": "full"
-    },
-    {
-     "id": "closing",
-     "kind": "cta",
-     "eyebrow": "Contacter SYC",
-     "title": "Créons des liens au-delà des frontières.",
-     "lead": "Échangez avec SYC ou découvrez des opportunités.",
-     "ctas": [
+    ],
+    "cases": [
       {
-       "label": "Collaborer avec nous",
-       "href": "/contact/?topic=partnership",
-       "style": "primary"
+        "id": "qiandao",
+        "kind": "initiative",
+        "stage": "announced_partnership",
+        "title": "Jeunesse internationale : IA et tourisme",
+        "subtitle": "De la visite d’une destination à la contribution à son avenir.",
+        "location": "Lac Qiandao, Zhejiang, Chine",
+        "date": "2026-08-15",
+        "dateLabel": "15 août 2026",
+        "statusLabel": "Partenariat annoncé",
+        "summary": "SYC a annoncé un partenariat stratégique au lac Qiandao pour explorer l’innovation portée par les jeunes dans le tourisme, la culture et le développement local.",
+        "context": "Les destinations touristiques offrent aux jeunes un cadre concret pour apprendre, créer et collaborer avec les communautés locales. L’initiative explore une mobilité plus approfondie, au-delà des courts séjours.",
+        "role": "SYC a annoncé une collaboration avec le Global Youth Town Development Center à Qiandao Lake Alpha City. La contribution envisagée consiste à relier des réseaux internationaux de jeunes et des ressources d’innovation pertinentes.",
+        "next": "La collaboration annoncée prévoit d’identifier des défis locaux, de concevoir des projets pilotes et d’explorer la cocréation avec les jeunes. Les programmes et résultats restent à développer.",
+        "themes": [
+          "Mobilité des jeunes",
+          "IA et tourisme",
+          "Innovation locale"
+        ],
+        "sourceIds": [
+          "s02"
+        ],
+        "partnerIds": [
+          "alpha"
+        ],
+        "visual": "editorial_typographic",
+        "cta": {
+          "label": "Lire la présentation de l’initiative",
+          "href": "/impact/#qiandao",
+          "style": "text"
+        },
+        "sourceLabel": "Lire l’annonce du partenariat par SYC",
+        "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/from-visitors-to-co-creators-launching",
+        "publish": "first_party_reported",
+        "image": "v11-co-creation.jpg",
+        "imageAlt": "De la visite d’une destination à la contribution à son avenir."
       },
       {
-       "label": "Nous contacter",
-       "href": "/contact/?topic=general",
-       "style": "secondary"
+        "id": "brussels",
+        "kind": "engagement",
+        "stage": "reported_participation",
+        "title": "Regards de la jeunesse sur la coopération mondiale en IA",
+        "subtitle": "Relier l’innovation des jeunes au dialogue international.",
+        "location": "Bruxelles, Belgique",
+        "date": "2026-06-24",
+        "dateLabel": "24 juin 2026",
+        "statusLabel": "Participation internationale",
+        "summary": "SYC a indiqué avoir participé au 12e Europe Forum, consacré notamment au rôle des jeunes dans la coopération internationale en IA.",
+        "context": "Le forum a abordé les possibilités de coopération en IA entre la Chine et l’Europe, réunissant des perspectives politiques, industrielles et scientifiques.",
+        "role": "Selon le compte rendu public de SYC, un représentant de l’organisation a participé à la discussion. Cet échange a permis d’aborder l’innovation des jeunes dans le contexte de la coopération internationale.",
+        "next": "SYC entend poursuivre l’exploration de la contribution de la participation des jeunes, des compétences et de l’IA responsable à la coopération internationale. La présence au forum n’implique pas de partenariat institutionnel avec celui-ci ou ses participants.",
+        "themes": [
+          "Dialogue international",
+          "Jeunesse et IA",
+          "Coopération transfrontalière"
+        ],
+        "sourceIds": [
+          "s03",
+          "s06"
+        ],
+        "partnerIds": [],
+        "visual": "editorial_typographic",
+        "cta": {
+          "label": "Lire le compte rendu de cette participation",
+          "href": "/impact/#brussels",
+          "style": "text"
+        },
+        "sourceLabel": "Lire le compte rendu du forum par SYC",
+        "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/from-brussels-ai-youth-and-the-future",
+        "publish": "first_party_reported",
+        "image": "v11-cross-cultural-talk.jpg",
+        "imageAlt": "Relier l’innovation des jeunes au dialogue international."
+      },
+      {
+        "id": "opportunities",
+        "kind": "platform",
+        "stage": "live_public_service",
+        "title": "Faciliter l’accès aux opportunités mondiales",
+        "subtitle": "Aider les jeunes à préparer leur prochaine étape.",
+        "location": "Initiative numérique · Monde",
+        "date": "",
+        "dateLabel": "Plateforme en activité",
+        "statusLabel": "Plateforme publique",
+        "summary": "YOUTH UNI aide les jeunes à découvrir des opportunités internationales, à vérifier les conditions de base et à préparer leurs prochaines démarches.",
+        "context": "Les informations utiles sont parfois difficiles à trouver d’un pays ou d’une institution à l’autre. Une recherche plus claire et une meilleure préparation des candidatures peuvent réduire cet obstacle.",
+        "role": "YOUTH UNI fait partie de l’écosystème SYC. Son site public propose la recherche d’opportunités, des liens vers les candidatures officielles et la vérification des conditions de base, avec une aide facultative à la préparation.",
+        "next": "La plateforme vise à faciliter des choix éclairés. Les candidats restent responsables de vérifier les exigences officielles ; la sélection, le financement et les visas ne sont pas garantis.",
+        "themes": [
+          "Accès aux opportunités",
+          "Développement de la jeunesse",
+          "Préparation des candidatures"
+        ],
+        "sourceIds": [
+          "s05"
+        ],
+        "partnerIds": [],
+        "visual": "editorial_typographic",
+        "cta": {
+          "label": "Découvrir l’initiative",
+          "href": "/impact/#opportunities",
+          "style": "text"
+        },
+        "sourceLabel": "Visiter YOUTH UNI",
+        "sourceUrl": "https://www.youthuni.com/",
+        "publish": "public_site_reviewed"
       }
-     ]
-    }
-   ]
-  },
-  "partners": {
-   "id": "partners",
-   "route": "/partnerships/",
-   "seo": {
-    "title": "Partenariats | Singapore Youth Community",
-    "description": "Construire des collaborations internationales utiles pour les jeunes et les territoires."
-   },
-   "sections": [
-    {
-     "id": "partners-hero",
-     "kind": "page-head",
-     "eyebrow": "Partenariats",
-     "title": "Des objectifs communs. Des actions partagées.",
-     "lead": "Nous accueillons les organisations qui souhaitent créer des opportunités utiles pour les jeunes au-delà des frontières."
-    },
-    {
-     "id": "partners-logos",
-     "kind": "logo-strip",
-     "eyebrow": "Écosystème",
-     "title": "Au sein d’un écosystème jeunesse plus large.",
-     "lead": "Plateformes et programmes liés à SYC.",
-     "dataSource": "platforms"
-    },
-    {
-     "id": "partners-visual",
-     "kind": "feature-image",
-     "image": "v11-partnership-table.jpg",
-     "alt": "Une table ronde entre institutions",
-     "eyebrow": "Partenariats",
-     "caption": "Photographie d’illustration · ne représente pas un événement SYC"
-    },
-    {
-     "id": "partners-confirmed",
-     "kind": "partners",
-     "eyebrow": "Collaborations sélectionnées",
-     "title": "Tisser des liens au-delà des frontières.",
-     "lead": "Découvrez les collaborations annoncées par SYC. La relation décrite pour chaque partenaire concerne l’initiative correspondante.",
-     "dataSource": "partners",
-     "mode": "full"
-    },
-    {
-     "id": "partners-types",
-     "kind": "cards",
-     "eyebrow": "Avec qui nous souhaitons collaborer",
-     "title": "Partagez vos compétences et vos ressources.",
-     "lead": "Nous invitons au dialogue dans les domaines suivants. Il s’agit de pistes de collaboration proposées, non d’une liste de partenaires existants.",
-     "items": [
+    ],
+    "partners": [
       {
-       "id": "university",
-       "title": "Universités et organismes de recherche",
-       "body": "Explorer l’apprentissage commun, les échanges scientifiques et la cocréation portée par les jeunes.",
-       "topics": [
-        "Échanges d’apprentissage et de recherche",
-        "Défis communs"
-       ],
-       "cta": {
-        "label": "Échanger sur un partenariat",
-        "href": "/contact/?topic=partnership&area=university",
-        "style": "text"
-       }
+        "id": "alpha",
+        "name": "Global Youth Town Development Center, Qiandao Lake Alpha City",
+        "relationship": "Partenariat stratégique annoncé",
+        "summary": "Explorer la participation internationale des jeunes dans l’IA, le tourisme et l’innovation locale.",
+        "sourceIds": [
+          "s02"
+        ],
+        "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/from-visitors-to-co-creators-launching",
+        "date": "2026-08-15",
+        "logo": null,
+        "logoApproved": false,
+        "caseId": "qiandao",
+        "publish": "first_party_reported",
+        "cta": {
+          "label": "Découvrir la collaboration",
+          "href": "/impact/#qiandao",
+          "style": "text"
+        }
       },
       {
-       "id": "community",
-       "title": "Organisations de jeunesse et communautés",
-       "body": "Relier les réseaux locaux et explorer les possibilités de participation des jeunes.",
-       "topics": [
-        "Connexions communautaires",
-        "Échanges de jeunes"
-       ],
-       "cta": {
-        "label": "Échanger sur un partenariat",
-        "href": "/contact/?topic=partnership&area=community",
-        "style": "text"
-       }
-      },
-      {
-       "id": "industry",
-       "title": "Technologie et industrie",
-       "body": "Explorer l’accès aux compétences, aux connaissances et aux défis d’innovation concrets.",
-       "topics": [
-        "Compétences et ressources techniques",
-        "Innovation appliquée"
-       ],
-       "cta": {
-        "label": "Échanger sur un partenariat",
-        "href": "/contact/?topic=partnership&area=industry",
-        "style": "text"
-       }
-      },
-      {
-       "id": "city",
-       "title": "Villes et institutions locales",
-       "body": "Explorer des projets pilotes adaptés aux besoins locaux, des échanges culturels et des innovations pour les communautés.",
-       "topics": [
-        "Défis locaux",
-        "Développement des jeunes et des communautés"
-       ],
-       "cta": {
-        "label": "Échanger sur un partenariat",
-        "href": "/contact/?topic=partnership&area=city",
-        "style": "text"
-       }
+        "id": "zhongshu",
+        "name": "Zhejiang Zhongshu Engine",
+        "relationship": "Développement commun annoncé",
+        "summary": "Développement commun d’un cadre de collaboration en IA centré sur les jeunes, tel qu’annoncé par SYC.",
+        "sourceIds": [
+          "s04"
+        ],
+        "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/china-singapore-joint-ai-ecosystem",
+        "date": "2026-04-06",
+        "logo": null,
+        "logoApproved": false,
+        "caseId": null,
+        "publish": "first_party_reported",
+        "cta": {
+          "label": "Lire l’annonce",
+          "href": "https://singaporeyouthcommunity.substack.com/p/china-singapore-joint-ai-ecosystem",
+          "style": "text"
+        }
       }
-     ]
-    },
-    {
-     "id": "partners-process",
-     "kind": "flow",
-     "eyebrow": "Notre manière de collaborer",
-     "title": "D’une conversation à un projet commun.",
-     "lead": "",
-     "items": [
+    ],
+    "journey": [
       {
-       "id": "connect",
-       "title": "Créer des liens",
-       "body": "Partagez vos objectifs, votre contexte et les ressources que vous pouvez apporter."
+        "id": "2026-04-06",
+        "date": "2026-04-06",
+        "label": "Avril 2026",
+        "title": "Un cadre d’innovation commun",
+        "body": "SYC a annoncé le développement commun d’un écosystème IA centré sur les jeunes avec Zhejiang Zhongshu Engine.",
+        "sourceId": "s04",
+        "url": "https://singaporeyouthcommunity.substack.com/p/china-singapore-joint-ai-ecosystem"
       },
       {
-       "id": "explore",
-       "title": "Explorer",
-       "body": "Identifier une opportunité pertinente et des domaines possibles de coopération."
+        "id": "2026-04-09",
+        "date": "2026-04-09",
+        "label": "Avril 2026",
+        "title": "Un agenda public pour la jeunesse",
+        "body": "SYC a présenté son réseau mondial et sa mission axée sur les opportunités dans sa lettre d’information.",
+        "sourceId": "s01",
+        "url": "https://singaporeyouthcommunity.substack.com/p/hello-from-singapore-youth-community"
       },
       {
-       "id": "plan",
-       "title": "Planifier",
-       "body": "Discuter du périmètre, des rôles, des garanties et des prochaines étapes réalisables."
+        "id": "2026-06-24",
+        "date": "2026-06-24",
+        "label": "Juin 2026",
+        "title": "Dialogue international à Bruxelles",
+        "body": "SYC a indiqué avoir participé au 12e Europe Forum consacré à la coopération en IA.",
+        "sourceId": "s03",
+        "url": "https://singaporeyouthcommunity.substack.com/p/from-brussels-ai-youth-and-the-future"
+      },
+      {
+        "id": "2026-08-15",
+        "date": "2026-08-15",
+        "label": "Août 2026",
+        "title": "Un cadre local pour la cocréation mondiale",
+        "body": "SYC a annoncé son partenariat stratégique au lac Qiandao, axé sur la jeunesse, l’IA et le tourisme.",
+        "sourceId": "s02",
+        "url": "https://singaporeyouthcommunity.substack.com/p/from-visitors-to-co-creators-launching"
       }
-     ]
-    },
-    {
-     "id": "partners-cta",
-     "kind": "cta",
-     "eyebrow": "Collaboration institutionnelle",
-     "title": "Explorons ce que nous pouvons construire ensemble.",
-     "lead": "Présentez votre organisation et les pistes que vous souhaitez explorer.",
-     "ctas": [
+    ],
+    "platforms": [
       {
-       "label": "Collaborer avec nous",
-       "href": "/contact/?topic=partnership",
-       "style": "primary"
+        "id": "youth-uni",
+        "title": "YOUTH UNI",
+        "body": "Découvrez les opportunités internationales, vérifiez les conditions de base et préparez vos candidatures grâce à des informations plus claires.",
+        "tag": "Découvrir les opportunités",
+        "url": "https://www.youthuni.com/",
+        "status": "public_site_reviewed",
+        "sourceIds": [
+          "s05"
+        ],
+        "cta": {
+          "label": "Découvrir YOUTH UNI",
+          "href": "https://www.youthuni.com/",
+          "style": "text"
+        },
+        "wordmark": "YOUTH"
       },
       {
-       "label": "Écrire à notre équipe partenariats",
-       "href": "mailto:partner@singaporeyouth.com",
-       "style": "secondary"
+        "id": "youth-x-uni",
+        "title": "YOUTH X UNI",
+        "body": "Une initiative communautaire reliant les jeunes aux réseaux locaux, aux espaces partagés et à de nouveaux lieux de vie collective.",
+        "tag": "Trouver des communautés",
+        "url": "https://www.youthxuni.com/",
+        "status": "positioning_link_check",
+        "sourceIds": [
+          "s02",
+          "s05"
+        ],
+        "cta": {
+          "label": "Découvrir YOUTH X UNI",
+          "href": "https://www.youthxuni.com/",
+          "style": "text"
+        },
+        "wordmark": "YOUTH"
+      },
+      {
+        "id": "youth-x",
+        "title": "YOUTH X",
+        "body": "Un cadre de collaboration permettant aux institutions et aux jeunes innovateurs d’explorer les défis locaux et de possibles projets pilotes en IA.",
+        "tag": "Construire des collaborations",
+        "url": "https://www.youthx.uno/",
+        "status": "positioning_link_check",
+        "sourceIds": [
+          "s02"
+        ],
+        "cta": {
+          "label": "Découvrir YOUTH X",
+          "href": "https://www.youthx.uno/",
+          "style": "text"
+        },
+        "wordmark": "YOUTH"
+      },
+      {
+        "id": "youth-ai-os",
+        "title": "YOUTH AI OS",
+        "body": "Le cadre intelligent qui soutient la mise en relation des connaissances, des personnes, des opportunités et des projets collaboratifs.",
+        "tag": "Faciliter la collaboration",
+        "url": "https://www.youthaios.xyz/",
+        "status": "positioning_link_check",
+        "sourceIds": [
+          "s02",
+          "s04"
+        ],
+        "cta": {
+          "label": "Découvrir YOUTH AI OS",
+          "href": "https://www.youthaios.xyz/",
+          "style": "text"
+        },
+        "wordmark": "YOUTH"
       }
-     ]
-    }
-   ]
-  },
-  "contact": {
-   "id": "contact",
-   "route": "/contact/",
-   "seo": {
-    "title": "Contact | Singapore Youth Community",
-    "description": "Contactez-nous pour les opportunités, les équipes pays et les collaborations."
-   },
-   "sections": [
-    {
-     "id": "contact-hero",
-     "kind": "page-head",
-     "eyebrow": "Contact",
-     "title": "Entamons une conversation.",
-     "lead": "Choisissez le canal le plus adapté à votre demande."
-    },
-    {
-     "id": "contact-main",
-     "kind": "contact-form",
-     "eyebrow": "Contacter SYC",
-     "title": "Nous contacter.",
-     "lead": "",
-     "items": [
+    ],
+    "aiAreas": [
       {
-       "id": "general",
-       "title": "Demandes générales",
-       "body": "Participation des jeunes, équipes nationales, opportunités et autres questions générales.",
-       "email": "contact@singaporeyouth.com"
+        "id": "access",
+        "title": "Infrastructure et accès à l’IA",
+        "body": "Élargir les possibilités pour les jeunes d’explorer et d’utiliser les ressources d’IA.",
+        "topics": [
+          "Calcul, modèles et outils",
+          "Ressources d’expérimentation partagées",
+          "Collaboration avec les partenaires techniques"
+        ],
+        "cta": {
+          "label": "Échanger sur cet axe",
+          "href": "/contact/?topic=partnership&area=access",
+          "style": "text"
+        }
       },
       {
-       "id": "partnership",
-       "title": "Partenariats institutionnels",
-       "body": "Initiatives communes, coopération institutionnelle et propositions de partenariat.",
-       "email": "partner@singaporeyouth.com"
+        "id": "talent",
+        "title": "Talents et apprentissage",
+        "body": "Aider les jeunes à développer des compétences pratiques et le discernement nécessaire pour utiliser l’IA.",
+        "topics": [
+          "Parcours d’apprentissage",
+          "Mentorat et ateliers",
+          "Compétences numériques et en IA"
+        ],
+        "cta": {
+          "label": "Échanger sur cet axe",
+          "href": "/contact/?topic=partnership&area=talent",
+          "style": "text"
+        }
+      },
+      {
+        "id": "research",
+        "title": "Recherche et cocréation",
+        "body": "Réunir des disciplines et des pays différents autour de questions communes.",
+        "topics": [
+          "Échanges scientifiques",
+          "Défis ouverts et prototypes",
+          "Équipes de projet internationales"
+        ],
+        "cta": {
+          "label": "Échanger sur cet axe",
+          "href": "/contact/?topic=partnership&area=research",
+          "style": "text"
+        }
+      },
+      {
+        "id": "venture",
+        "title": "Entrepreneuriat et innovation",
+        "body": "Encourager les jeunes à transformer leurs idées en projets concrets.",
+        "topics": [
+          "Développement d’idées",
+          "Contacts avec le secteur privé et les mentors",
+          "Exploration de projets pilotes et de marchés"
+        ],
+        "cta": {
+          "label": "Échanger sur cet axe",
+          "href": "/contact/?topic=partnership&area=venture",
+          "style": "text"
+        }
+      },
+      {
+        "id": "mobility",
+        "title": "Échanges et mobilité internationale",
+        "body": "Relier apprentissage, innovation et échanges culturels au-delà des frontières.",
+        "topics": [
+          "Visites d’étude et échanges",
+          "Résidences d’innovation",
+          "Cocréation internationale"
+        ],
+        "cta": {
+          "label": "Échanger sur cet axe",
+          "href": "/contact/?topic=partnership&area=mobility",
+          "style": "text"
+        }
+      },
+      {
+        "id": "regional",
+        "title": "Innovation communautaire et régionale",
+        "body": "Explorer les applications de l’IA répondant aux besoins locaux et associant les habitants.",
+        "topics": [
+          "Défis portés par les communautés",
+          "Projets pilotes urbains et ruraux",
+          "Développement culturel et local"
+        ],
+        "cta": {
+          "label": "Échanger sur cet axe",
+          "href": "/contact/?topic=partnership&area=regional",
+          "style": "text"
+        }
       }
-     ]
-    },
-    {
-     "id": "contact-faq",
-     "kind": "faq",
-     "eyebrow": "Informations utiles",
-     "title": "Avant de nous contacter.",
-     "lead": "",
-     "items": [
-      {
-       "id": "join",
-       "question": "Comment entrer en contact avec SYC ?",
-       "answer": "Utilisez notre canal de demandes générales pour vous présenter, indiquer votre pays et vos centres d’intérêt. Pour les opportunités internationales disponibles, consultez YOUTH UNI.",
-       "cta": {
-        "label": "Découvrir YOUTH UNI",
-        "href": "https://www.youthuni.com/",
-        "style": "text"
-       }
-      },
-      {
-       "id": "team",
-       "question": "Comment trouver une équipe nationale ?",
-       "answer": "Consultez l’annuaire des équipes nationales pour trouver les membres présentés et leurs fonctions. Si les informations ne sont pas encore publiées, contactez SYC.",
-       "cta": {
-        "label": "Voir les équipes nationales",
-        "href": "/people/",
-        "style": "text"
-       }
-      },
-      {
-       "id": "collab",
-       "question": "Comment mon institution peut-elle proposer une collaboration ?",
-       "answer": "Envoyez à notre adresse partenariats une brève présentation, votre localisation, l’objectif de la collaboration et les ressources ou partenaires que vous pouvez apporter."
-      },
-      {
-       "id": "opps",
-       "question": "SYC garantit-elle la sélection pour une opportunité ?",
-       "answer": "Non. Les organismes responsables prennent leurs propres décisions de sélection. L’information et l’aide à la candidature servent à mieux se préparer et ne garantissent ni sélection, ni financement, ni visa."
-      }
-     ]
-    }
-   ]
+    ],
+    "approvedRecognition": []
   }
- },
- "datasets": {
-  "metrics": [
-   {
-    "id": "countries",
-    "value": "36+",
-    "label": "Pays et régions de notre réseau",
-    "sourceIds": [
-     "s01",
-     "s05"
-    ],
-    "publish": "organisation_reported"
-   },
-   {
-    "id": "reach",
-    "value": "4.3M+",
-    "label": "Portée de l’écosystème jeunesse élargi",
-    "sourceIds": [
-     "s01",
-     "s05"
-    ],
-    "publish": "organisation_reported"
-   },
-   {
-    "id": "roots",
-    "value": "Singapore",
-    "label": "Ancrage local. Connexions mondiales.",
-    "publish": "brand_position"
-   }
-  ],
-  "cases": [
-   {
-    "id": "qiandao",
-    "kind": "initiative",
-    "stage": "announced_partnership",
-    "title": "Jeunesse internationale : IA et tourisme",
-    "subtitle": "De la visite d’une destination à la contribution à son avenir.",
-    "location": "Lac Qiandao, Zhejiang, Chine",
-    "date": "2026-08-15",
-    "dateLabel": "15 août 2026",
-    "statusLabel": "Partenariat annoncé",
-    "summary": "SYC a annoncé un partenariat stratégique au lac Qiandao pour explorer l’innovation portée par les jeunes dans le tourisme, la culture et le développement local.",
-    "context": "Les destinations touristiques offrent aux jeunes un cadre concret pour apprendre, créer et collaborer avec les communautés locales. L’initiative explore une mobilité plus approfondie, au-delà des courts séjours.",
-    "role": "SYC a annoncé une collaboration avec le Global Youth Town Development Center à Qiandao Lake Alpha City. La contribution envisagée consiste à relier des réseaux internationaux de jeunes et des ressources d’innovation pertinentes.",
-    "next": "La collaboration annoncée prévoit d’identifier des défis locaux, de concevoir des projets pilotes et d’explorer la cocréation avec les jeunes. Les programmes et résultats restent à développer.",
-    "themes": [
-     "Mobilité des jeunes",
-     "IA et tourisme",
-     "Innovation locale"
-    ],
-    "sourceIds": [
-     "s02"
-    ],
-    "partnerIds": [
-     "alpha"
-    ],
-    "visual": "editorial_typographic",
-    "cta": {
-     "label": "Lire la présentation de l’initiative",
-     "href": "/impact/#qiandao",
-     "style": "text"
-    },
-    "sourceLabel": "Lire l’annonce du partenariat par SYC",
-    "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/from-visitors-to-co-creators-launching",
-    "publish": "first_party_reported",
-    "image": "v11-co-creation.jpg",
-    "imageAlt": "De la visite d’une destination à la contribution à son avenir."
-   },
-   {
-    "id": "brussels",
-    "kind": "engagement",
-    "stage": "reported_participation",
-    "title": "Regards de la jeunesse sur la coopération mondiale en IA",
-    "subtitle": "Relier l’innovation des jeunes au dialogue international.",
-    "location": "Bruxelles, Belgique",
-    "date": "2026-06-24",
-    "dateLabel": "24 juin 2026",
-    "statusLabel": "Participation internationale",
-    "summary": "SYC a indiqué avoir participé au 12e Europe Forum, consacré notamment au rôle des jeunes dans la coopération internationale en IA.",
-    "context": "Le forum a abordé les possibilités de coopération en IA entre la Chine et l’Europe, réunissant des perspectives politiques, industrielles et scientifiques.",
-    "role": "Selon le compte rendu public de SYC, un représentant de l’organisation a participé à la discussion. Cet échange a permis d’aborder l’innovation des jeunes dans le contexte de la coopération internationale.",
-    "next": "SYC entend poursuivre l’exploration de la contribution de la participation des jeunes, des compétences et de l’IA responsable à la coopération internationale. La présence au forum n’implique pas de partenariat institutionnel avec celui-ci ou ses participants.",
-    "themes": [
-     "Dialogue international",
-     "Jeunesse et IA",
-     "Coopération transfrontalière"
-    ],
-    "sourceIds": [
-     "s03",
-     "s06"
-    ],
-    "partnerIds": [],
-    "visual": "editorial_typographic",
-    "cta": {
-     "label": "Lire le compte rendu de cette participation",
-     "href": "/impact/#brussels",
-     "style": "text"
-    },
-    "sourceLabel": "Lire le compte rendu du forum par SYC",
-    "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/from-brussels-ai-youth-and-the-future",
-    "publish": "first_party_reported",
-    "image": "v11-cross-cultural-talk.jpg",
-    "imageAlt": "Relier l’innovation des jeunes au dialogue international."
-   },
-   {
-    "id": "opportunities",
-    "kind": "platform",
-    "stage": "live_public_service",
-    "title": "Faciliter l’accès aux opportunités mondiales",
-    "subtitle": "Aider les jeunes à préparer leur prochaine étape.",
-    "location": "Initiative numérique · Monde",
-    "date": "",
-    "dateLabel": "Plateforme en activité",
-    "statusLabel": "Plateforme publique",
-    "summary": "YOUTH UNI aide les jeunes à découvrir des opportunités internationales, à vérifier les conditions de base et à préparer leurs prochaines démarches.",
-    "context": "Les informations utiles sont parfois difficiles à trouver d’un pays ou d’une institution à l’autre. Une recherche plus claire et une meilleure préparation des candidatures peuvent réduire cet obstacle.",
-    "role": "YOUTH UNI fait partie de l’écosystème SYC. Son site public propose la recherche d’opportunités, des liens vers les candidatures officielles et la vérification des conditions de base, avec une aide facultative à la préparation.",
-    "next": "La plateforme vise à faciliter des choix éclairés. Les candidats restent responsables de vérifier les exigences officielles ; la sélection, le financement et les visas ne sont pas garantis.",
-    "themes": [
-     "Accès aux opportunités",
-     "Développement de la jeunesse",
-     "Préparation des candidatures"
-    ],
-    "sourceIds": [
-     "s05"
-    ],
-    "partnerIds": [],
-    "visual": "editorial_typographic",
-    "cta": {
-     "label": "Découvrir l’initiative",
-     "href": "/impact/#opportunities",
-     "style": "text"
-    },
-    "sourceLabel": "Visiter YOUTH UNI",
-    "sourceUrl": "https://www.youthuni.com/",
-    "publish": "public_site_reviewed"
-   }
-  ],
-  "partners": [
-   {
-    "id": "alpha",
-    "name": "Global Youth Town Development Center, Qiandao Lake Alpha City",
-    "relationship": "Partenariat stratégique annoncé",
-    "summary": "Explorer la participation internationale des jeunes dans l’IA, le tourisme et l’innovation locale.",
-    "sourceIds": [
-     "s02"
-    ],
-    "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/from-visitors-to-co-creators-launching",
-    "date": "2026-08-15",
-    "logo": null,
-    "logoApproved": false,
-    "caseId": "qiandao",
-    "publish": "first_party_reported",
-    "cta": {
-     "label": "Découvrir la collaboration",
-     "href": "/impact/#qiandao",
-     "style": "text"
-    }
-   },
-   {
-    "id": "zhongshu",
-    "name": "Zhejiang Zhongshu Engine",
-    "relationship": "Développement commun annoncé",
-    "summary": "Développement commun d’un cadre de collaboration en IA centré sur les jeunes, tel qu’annoncé par SYC.",
-    "sourceIds": [
-     "s04"
-    ],
-    "sourceUrl": "https://singaporeyouthcommunity.substack.com/p/china-singapore-joint-ai-ecosystem",
-    "date": "2026-04-06",
-    "logo": null,
-    "logoApproved": false,
-    "caseId": null,
-    "publish": "first_party_reported",
-    "cta": {
-     "label": "Lire l’annonce",
-     "href": "https://singaporeyouthcommunity.substack.com/p/china-singapore-joint-ai-ecosystem",
-     "style": "text"
-    }
-   }
-  ],
-  "journey": [
-   {
-    "id": "2026-04-06",
-    "date": "2026-04-06",
-    "label": "Avril 2026",
-    "title": "Un cadre d’innovation commun",
-    "body": "SYC a annoncé le développement commun d’un écosystème IA centré sur les jeunes avec Zhejiang Zhongshu Engine.",
-    "sourceId": "s04",
-    "url": "https://singaporeyouthcommunity.substack.com/p/china-singapore-joint-ai-ecosystem"
-   },
-   {
-    "id": "2026-04-09",
-    "date": "2026-04-09",
-    "label": "Avril 2026",
-    "title": "Un agenda public pour la jeunesse",
-    "body": "SYC a présenté son réseau mondial et sa mission axée sur les opportunités dans sa lettre d’information.",
-    "sourceId": "s01",
-    "url": "https://singaporeyouthcommunity.substack.com/p/hello-from-singapore-youth-community"
-   },
-   {
-    "id": "2026-06-24",
-    "date": "2026-06-24",
-    "label": "Juin 2026",
-    "title": "Dialogue international à Bruxelles",
-    "body": "SYC a indiqué avoir participé au 12e Europe Forum consacré à la coopération en IA.",
-    "sourceId": "s03",
-    "url": "https://singaporeyouthcommunity.substack.com/p/from-brussels-ai-youth-and-the-future"
-   },
-   {
-    "id": "2026-08-15",
-    "date": "2026-08-15",
-    "label": "Août 2026",
-    "title": "Un cadre local pour la cocréation mondiale",
-    "body": "SYC a annoncé son partenariat stratégique au lac Qiandao, axé sur la jeunesse, l’IA et le tourisme.",
-    "sourceId": "s02",
-    "url": "https://singaporeyouthcommunity.substack.com/p/from-visitors-to-co-creators-launching"
-   }
-  ],
-  "platforms": [
-   {
-    "id": "youth-uni",
-    "title": "YOUTH UNI",
-    "body": "Découvrez les opportunités internationales, vérifiez les conditions de base et préparez vos candidatures grâce à des informations plus claires.",
-    "tag": "Découvrir les opportunités",
-    "url": "https://www.youthuni.com/",
-    "status": "public_site_reviewed",
-    "sourceIds": [
-     "s05"
-    ],
-    "cta": {
-     "label": "Découvrir YOUTH UNI",
-     "href": "https://www.youthuni.com/",
-     "style": "text"
-    },
-    "wordmark": "YOUTH"
-   },
-   {
-    "id": "youth-x-uni",
-    "title": "YOUTH X UNI",
-    "body": "Une initiative communautaire reliant les jeunes aux réseaux locaux, aux espaces partagés et à de nouveaux lieux de vie collective.",
-    "tag": "Trouver des communautés",
-    "url": "https://www.youthxuni.com/",
-    "status": "positioning_link_check",
-    "sourceIds": [
-     "s02",
-     "s05"
-    ],
-    "cta": {
-     "label": "Découvrir YOUTH X UNI",
-     "href": "https://www.youthxuni.com/",
-     "style": "text"
-    },
-    "wordmark": "YOUTH"
-   },
-   {
-    "id": "youth-x",
-    "title": "YOUTH X",
-    "body": "Un cadre de collaboration permettant aux institutions et aux jeunes innovateurs d’explorer les défis locaux et de possibles projets pilotes en IA.",
-    "tag": "Construire des collaborations",
-    "url": "https://www.youthx.uno/",
-    "status": "positioning_link_check",
-    "sourceIds": [
-     "s02"
-    ],
-    "cta": {
-     "label": "Découvrir YOUTH X",
-     "href": "https://www.youthx.uno/",
-     "style": "text"
-    },
-    "wordmark": "YOUTH"
-   },
-   {
-    "id": "youth-ai-os",
-    "title": "YOUTH AI OS",
-    "body": "Le cadre intelligent qui soutient la mise en relation des connaissances, des personnes, des opportunités et des projets collaboratifs.",
-    "tag": "Faciliter la collaboration",
-    "url": "https://www.youthaios.xyz/",
-    "status": "positioning_link_check",
-    "sourceIds": [
-     "s02",
-     "s04"
-    ],
-    "cta": {
-     "label": "Découvrir YOUTH AI OS",
-     "href": "https://www.youthaios.xyz/",
-     "style": "text"
-    },
-    "wordmark": "YOUTH"
-   }
-  ],
-  "aiAreas": [
-   {
-    "id": "access",
-    "title": "Infrastructure et accès à l’IA",
-    "body": "Élargir les possibilités pour les jeunes d’explorer et d’utiliser les ressources d’IA.",
-    "topics": [
-     "Calcul, modèles et outils",
-     "Ressources d’expérimentation partagées",
-     "Collaboration avec les partenaires techniques"
-    ],
-    "cta": {
-     "label": "Échanger sur cet axe",
-     "href": "/contact/?topic=partnership&area=access",
-     "style": "text"
-    }
-   },
-   {
-    "id": "talent",
-    "title": "Talents et apprentissage",
-    "body": "Aider les jeunes à développer des compétences pratiques et le discernement nécessaire pour utiliser l’IA.",
-    "topics": [
-     "Parcours d’apprentissage",
-     "Mentorat et ateliers",
-     "Compétences numériques et en IA"
-    ],
-    "cta": {
-     "label": "Échanger sur cet axe",
-     "href": "/contact/?topic=partnership&area=talent",
-     "style": "text"
-    }
-   },
-   {
-    "id": "research",
-    "title": "Recherche et cocréation",
-    "body": "Réunir des disciplines et des pays différents autour de questions communes.",
-    "topics": [
-     "Échanges scientifiques",
-     "Défis ouverts et prototypes",
-     "Équipes de projet internationales"
-    ],
-    "cta": {
-     "label": "Échanger sur cet axe",
-     "href": "/contact/?topic=partnership&area=research",
-     "style": "text"
-    }
-   },
-   {
-    "id": "venture",
-    "title": "Entrepreneuriat et innovation",
-    "body": "Encourager les jeunes à transformer leurs idées en projets concrets.",
-    "topics": [
-     "Développement d’idées",
-     "Contacts avec le secteur privé et les mentors",
-     "Exploration de projets pilotes et de marchés"
-    ],
-    "cta": {
-     "label": "Échanger sur cet axe",
-     "href": "/contact/?topic=partnership&area=venture",
-     "style": "text"
-    }
-   },
-   {
-    "id": "mobility",
-    "title": "Échanges et mobilité internationale",
-    "body": "Relier apprentissage, innovation et échanges culturels au-delà des frontières.",
-    "topics": [
-     "Visites d’étude et échanges",
-     "Résidences d’innovation",
-     "Cocréation internationale"
-    ],
-    "cta": {
-     "label": "Échanger sur cet axe",
-     "href": "/contact/?topic=partnership&area=mobility",
-     "style": "text"
-    }
-   },
-   {
-    "id": "regional",
-    "title": "Innovation communautaire et régionale",
-    "body": "Explorer les applications de l’IA répondant aux besoins locaux et associant les habitants.",
-    "topics": [
-     "Défis portés par les communautés",
-     "Projets pilotes urbains et ruraux",
-     "Développement culturel et local"
-    ],
-    "cta": {
-     "label": "Échanger sur cet axe",
-     "href": "/contact/?topic=partnership&area=regional",
-     "style": "text"
-    }
-   }
-  ],
-  "approvedRecognition": []
- }
 }

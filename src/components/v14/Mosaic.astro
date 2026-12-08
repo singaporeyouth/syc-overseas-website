@@ -1,0 +1,54 @@
+---
+/**
+ * V14 — Partner & community mosaic.
+ * Gives the Partnerships page a warm, relational block (photos + theme chips + the
+ * existing ecosystem platform names) so the page no longer opens as a form-first page.
+ */
+import { getV14, v14ImgSet, V14_IMG_SIZES, type V14Lang } from '../../lib/v14';
+import type { V9Any } from '../../lib/v9';
+
+interface Props {
+  lang: V14Lang;
+  content: V9Any;
+}
+const { lang, content } = Astro.props;
+const t = getV14(lang).mosaic;
+const platforms: V9Any[] = content.datasets.platforms ?? [];
+---
+
+<section class="v14-mosaicsec" id="partner-mosaic">
+  <div class="wrap v14-mosaicsec-inner">
+    <div class="v14-mosaicsec-copy" data-v14-reveal>
+      <div class="eyebrow"><span class="dot" />{t.eyebrow}</div>
+      <h2>{t.title}</h2>
+      <p class="v14-lead">{t.lead}</p>
+      <ul class="v14-chiplist">
+        {(t.tags ?? []).map((tag: string) => (
+          <li>{tag}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="v14-mosaicsec-media" data-v14-reveal>
+      {(t.photos ?? []).map((photo: string, i: number) => (
+        <figure class={`v14-mosaicsec-photo v14-mosaicsec-photo-${i + 1}`}>
+          <img
+            src={`/assets/v11/${photo}`}
+            srcset={v14ImgSet(photo)}
+            sizes={V14_IMG_SIZES}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      ))}
+      <ul class="v14-platformtabs">
+        {platforms.slice(0, 4).map((platform: V9Any) => (
+          <li>{platform.title}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="smallnote v14-note">{t.photoNote}</p>
+  </div>
+</section>

@@ -12,6 +12,13 @@
  *  - lists are server-rendered; search, filtering and paging work on the DOM (no client JSON).
  */
 import sourceLinks from '../../content/v10/source_links.json';
+import V14Motion from '../v14/Motion.astro';
+import V14Pulse from '../v14/Pulse.astro';
+import V14Voices from '../v14/Voices.astro';
+import V14Moments from '../v14/Moments.astro';
+import V14Mosaic from '../v14/Mosaic.astro';
+import V14NetworkPulse from '../v14/NetworkPulse.astro';
+import { getV14, v14ImgSet, V14_IMG_SIZES } from '../../lib/v14';
 import {
   activeRegions,
   countryHaystack,
@@ -63,6 +70,8 @@ interface Props {
 const { lang, content, sections, pageId } = Astro.props;
 const shared = content.shared;
 const ui = (key: string) => v9Ui(content, key);
+const v14 = getV14(lang);
+const isHome = pageId === 'home';
 const href = (url?: string | null) => v9Href(lang, url);
 const esc = (value: unknown) => String(value ?? '');
 
@@ -336,10 +345,59 @@ const rosterCountries = homeCountries(8);
                   ))}
                 </div>
               </div>
-              <div class="hero-art">
+              <div class={`hero-art${isHome ? ' v14-hero-media' : ''}`}>
+                {isHome ? (
+                  <>
+                    <figure class="v14-hero-photo v14-hero-photo-main">
+                      <img
+                        src="/assets/v11/v11-youth-dialogue.jpg"
+                        srcset={v14ImgSet('v11-youth-dialogue.jpg')}
+                        sizes="(max-width: 900px) 92vw, 620px"
+                        alt={v14.hero.primaryTag}
+                        loading="eager"
+                        decoding="async"
+                      />
+                      <figcaption class="v14-tag">{v14.hero.primaryTag}</figcaption>
+                    </figure>
+                    <figure class="v14-hero-photo v14-hero-photo-a">
+                      <img
+                        src="/assets/v11/v11-community-circle.jpg"
+                        srcset={v14ImgSet('v11-community-circle.jpg')}
+                        sizes="(max-width: 900px) 42vw, 260px"
+                        alt={v14.hero.secondaryTags[0]}
+                        loading="eager"
+                        decoding="async"
+                      />
+                      <figcaption class="v14-tag">{v14.hero.secondaryTags[0]}</figcaption>
+                    </figure>
+                    <figure class="v14-hero-photo v14-hero-photo-b">
+                      <img
+                        src="/assets/v11/v11-co-creation.jpg"
+                        srcset={v14ImgSet('v11-co-creation.jpg')}
+                        sizes="(max-width: 900px) 42vw, 260px"
+                        alt={v14.hero.secondaryTags[1]}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <figcaption class="v14-tag">{v14.hero.secondaryTags[1]}</figcaption>
+                    </figure>
+                    <div class="v14-hero-float">
+                      <span class="v14-float-label">
+                        <span class="v14-live" aria-hidden="true" />
+                        {v14.hero.floatLabel}
+                      </span>
+                      <ul>
+                        {v14.hero.floatItems.map((item: string) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </>
+                ) : (
+                  <img src={`/assets/${section.asset}`} alt={section.artAlt} />
+                )}
                 <span class="hero-index">{section.artCaption}</span>
-                <img src={`/assets/${section.asset}`} alt={section.artAlt} />
-                <span class="hero-caption">{ui('illustration')}</span>
+                <span class="hero-caption">{isHome ? v14.hero.photoNote : ui('illustration')}</span>
               </div>
             </div>
           </section>
@@ -582,9 +640,12 @@ const rosterCountries = homeCountries(8);
         /* V12.1: the platform set renders as one compact row instead of six logo cards. */
         const platforms: V9Any[] = dataFor(content, section) ?? [];
         return (
-          <section class="v121-eco" id={section.id}>
+          <section class={`v121-eco${isHome ? ' v14-trust' : ''}`} id={section.id}>
             <div class="wrap v121-eco-inner">
               <div class="v121-eco-label">
+                {isHome ? (
+                  <p class="v14-trust-label">{v14.trustLabel}</p>
+                ) : null}
                 {section.eyebrow ? <div class="eyebrow">{section.eyebrow}</div> : null}
                 {section.title ? <h2 class="v121-eco-title">{section.title}</h2> : null}
                 <p class="smallnote">{ui('logoStripNote')}</p>
@@ -623,7 +684,7 @@ const rosterCountries = homeCountries(8);
         const limit = Number(section.limit ?? 6);
         const band = homeCountries(limit);
         return (
-          <section class={`section v121-band${index % 2 ? ' white' : ''}`} id={section.id}>
+          <section class={`section v121-band${index % 2 ? ' white' : ''}${isHome ? ' v14-band' : ''}`} id={section.id}>
             <div class="wrap">
               <div class="section-top">
                 <div>
@@ -715,7 +776,7 @@ const rosterCountries = homeCountries(8);
               .filter((item): item is V9Any => Boolean(item))
           : all.slice(0, 2);
         return (
-          <section class={sectionClass(section, index)} id={section.id}>
+          <section class={sectionClass(section, index, isHome ? 'v14-actions' : '')} id={section.id}>
             <div class="wrap">
               {head}
               <div class="v11-action-grid">
@@ -1525,12 +1586,35 @@ const rosterCountries = homeCountries(8);
           </section>
         );
 
+      /* ---------------------------------------------------------------- V14
+       * Storytelling modules. Copy lives in content/v14/lively.json; the section
+       * entries that reference them carry no editorial text on purpose.
+       */
+      case 'v14-motion':
+        return <V14Motion lang={lang} />;
+
+      case 'v14-pulse':
+        return <V14Pulse lang={lang} content={content} />;
+
+      case 'v14-voices':
+        return <V14Voices lang={lang} />;
+
+      case 'v14-moments':
+        return <V14Moments lang={lang} />;
+
+      case 'v14-mosaic':
+        return <V14Mosaic lang={lang} content={content} />;
+
+      case 'v14-network-pulse':
+        return <V14NetworkPulse lang={lang} />;
+
       case 'cta':
         return (
-          <section class="cta-band" id={section.id}>
+          <section class={`cta-band${isHome ? ' v14-cta' : ''}`} id={section.id}>
             <div class="wrap">
               <div>
                 <div class="eyebrow">{section.eyebrow}</div>
+                {isHome ? <p class="v14-cta-invite">{v14.invite}</p> : null}
                 <h2>{section.title}</h2>
                 {section.lead ? <p>{section.lead}</p> : null}
               </div>

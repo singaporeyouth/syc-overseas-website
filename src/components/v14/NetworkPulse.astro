@@ -1,0 +1,29 @@
+---
+/**
+ * V14 — Network pulse.
+ * A single compact line under the network explorer so the map page reads as a living
+ * network rather than a data table. Counts are derived from the published country list.
+ */
+import { getV14, type V14Lang } from '../../lib/v14';
+import { activeRegions, networkCountries, interpolate } from '../../lib/v9';
+
+interface Props {
+  lang: V14Lang;
+}
+const { lang } = Astro.props;
+const t = getV14(lang).networkPulse;
+const text = interpolate(t.text, {
+  countries: networkCountries.length,
+  regions: activeRegions.length,
+});
+---
+
+<div class="v14-netpulse" data-v14-reveal>
+  <div class="wrap v14-netpulse-inner">
+    <span class="v14-netpulse-label">
+      <span class="v14-live" aria-hidden="true" />
+      {t.label}
+    </span>
+    <span class="v14-netpulse-text">{text}</span>
+  </div>
+</div>

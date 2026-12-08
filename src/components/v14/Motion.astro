@@ -1,0 +1,55 @@
+---
+/**
+ * V14 — Community in motion.
+ * Three photographs + one dark "featured conversation" card form a single mosaic so the
+ * home page shows people in rooms instead of explaining the organisation in paragraphs.
+ */
+import { getV14, v14ImgSet, V14_IMG_SIZES, type V14Lang } from '../../lib/v14';
+import { v9Href } from '../../lib/v9';
+
+interface Props {
+  lang: V14Lang;
+}
+const { lang } = Astro.props;
+const t = getV14(lang).motion;
+const href = (url?: string) => v9Href(lang, url);
+---
+
+<section class="v14-motion" id="community-motion">
+  <div class="wrap">
+    <div class="v14-sec-head" data-v14-reveal>
+      <div class="eyebrow"><span class="dot"></span>{t.eyebrow}</div>
+      <h2>{t.title}</h2>
+      {t.lead ? <p class="v14-lead">{t.lead}</p> : null}
+    </div>
+    <div class="v14-mosaic">
+      {
+        t.cards.map((card: any, i: number) => (
+          <figure class={`v14-mosaic-item v14-mosaic-${i + 1}`} data-v14-reveal style={`--v14-i:${i}`}>
+            <img
+              src={`/assets/v11/${card.image}`}
+              srcset={v14ImgSet(card.image)}
+              sizes={V14_IMG_SIZES}
+              alt={card.tag}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <span class="v14-tag">{card.tag}</span>
+              <span class="v14-meta">{card.meta}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+      <a class="v14-mosaic-feature" href={href(t.feature.ctaHref)} data-v14-reveal style="--v14-i:3">
+        <span class="v14-feature-label">{t.feature.label}</span>
+        <h3>{t.feature.title}</h3>
+        <p>{t.feature.body}</p>
+        <span class="v14-feature-cta">
+          {t.feature.ctaLabel} <span aria-hidden="true">↗</span>
+        </span>
+      </a>
+    </div>
+    <p class="smallnote v14-note">{t.note}</p>
+  </div>
+</section>

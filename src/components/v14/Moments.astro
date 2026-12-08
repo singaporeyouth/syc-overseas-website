@@ -1,0 +1,42 @@
+---
+/**
+ * V14 — Moments and engagement.
+ * A photo strip for pages that were previously text-only (About, Our Work): four image
+ * cards with topic tags, horizontally scrollable on phones.
+ */
+import { getV14, v14ImgSet, V14_IMG_SIZES, type V14Lang } from '../../lib/v14';
+
+interface Props {
+  lang: V14Lang;
+}
+const { lang } = Astro.props;
+const t = getV14(lang).moments;
+---
+
+<section class="v14-moments" id="moments">
+  <div class="wrap">
+    <div class="v14-sec-head" data-v14-reveal>
+      <div class="eyebrow"><span class="dot" />{t.eyebrow}</div>
+      <h2>{t.title}</h2>
+      {t.lead ? <p class="v14-lead">{t.lead}</p> : null}
+    </div>
+    <ul class="v14-moment-row">
+      {
+        t.cards.map((card: any, i: number) => (
+          <li class="v14-moment" data-v14-reveal style={`--v14-i:${i}`}>
+            <img
+              src={`/assets/v11/${card.image}`}
+              srcset={v14ImgSet(card.image)}
+              sizes={V14_IMG_SIZES}
+              alt={card.tag}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="v14-tag">{card.tag}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="smallnote v14-note">{t.note}</p>
+  </div>
+</section>

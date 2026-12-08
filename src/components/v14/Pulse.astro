@@ -1,0 +1,57 @@
+---
+/**
+ * V14 — Global pulse.
+ * Folds the numbers previously shown in the standalone home metrics band into one dark
+ * "live" panel: headline figures, active regions, ecosystem platforms and theme chips.
+ * Every figure is taken from the existing published datasets — nothing is invented here.
+ */
+import { getV14, type V14Lang, type V14Any } from '../../lib/v14';
+import { activeRegions, type V9Any } from '../../lib/v9';
+
+interface Props {
+  lang: V14Lang;
+  content: V9Any;
+}
+const { lang, content } = Astro.props;
+const t: V14Any = getV14(lang).pulse;
+const metrics: V9Any[] = content.datasets.metrics ?? [];
+const regions = activeRegions(content);
+const platforms: V9Any[] = content.datasets.platforms ?? [];
+const note: string = content.shared.metricNote ?? '';
+---
+
+<section class="v14-pulse" id="global-pulse">
+  <div class="wrap v14-pulse-inner" data-v14-reveal>
+    <div class="v14-pulse-head">
+      <div class="eyebrow"><span class="v14-live" aria-hidden="true" />{t.eyebrow}</div>
+      <h2>{t.title}</h2>
+    </div>
+
+    <dl class="v14-pulse-figures">
+      {
+        metrics.map((metric: V9Any, i: number) => (
+          <div class="v14-figure" style={`--v14-i:${i}`}>
+            <dt>{metric.value}</dt>
+            <dd>{metric.label}</dd>
+          </div>
+        ))
+      }
+      <div class="v14-figure v14-figure-small" style={`--v14-i:${metrics.length}`}>
+        <dt>{regions.length}</dt>
+        <dd>{t.labelRegions}</dd>
+      </div>
+      <div class="v14-figure v14-figure-small" style={`--v14-i:${metrics.length + 1}`}>
+        <dt>{platforms.length}</dt>
+        <dd>{t.labelPlatforms}</dd>
+      </div>
+    </dl>
+
+    <ul class="v14-pulse-themes">
+      {(t.themes ?? []).map((theme: string, i: number) => (
+        <li style={`--v14-i:${i}`}>{theme}</li>
+      ))}
+    </ul>
+
+    {note ? <p class="v14-pulse-note">{note}</p> : null}
+  </div>
+</section>

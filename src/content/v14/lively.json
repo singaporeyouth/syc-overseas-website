@@ -1,0 +1,379 @@
+{
+  "version": "14.0",
+  "comment": "V14 lively/community layer copy. Editorial strings only for the new storytelling modules; existing page copy stays in content/v10 + content/v12 locales.",
+  "en": {
+    "hero": {
+      "primaryTag": "Youth dialogue",
+      "secondaryTags": ["Co-creation", "Community"],
+      "floatLabel": "In motion",
+      "floatItems": ["Exchange", "Roundtable", "Co-creation"],
+      "photoNote": "Photography is illustrative."
+    },
+    "trustLabel": "Connected across youth, innovation and partnerships",
+    "motion": {
+      "eyebrow": "Community in motion",
+      "title": "The network, in the room.",
+      "lead": "Exchanges, roundtables and shared working sessions — where a network becomes a community.",
+      "note": "Photography is illustrative and does not depict confirmed SYC events.",
+      "cards": [
+        { "image": "v11-cross-cultural-talk.jpg", "tag": "Dialogue", "meta": "Roundtable" },
+        { "image": "v11-co-creation.jpg", "tag": "Co-creation", "meta": "Working session" },
+        { "image": "v11-community-circle.jpg", "tag": "Community", "meta": "Peer circle" }
+      ],
+      "feature": {
+        "label": "Featured conversation",
+        "title": "Dialogue first, programmes second.",
+        "body": "Most collaborations start with a conversation, not a contract.",
+        "ctaLabel": "See how we work",
+        "ctaHref": "/about/"
+      }
+    },
+    "pulse": {
+      "eyebrow": "Global pulse",
+      "title": "A network that keeps moving.",
+      "labelRegions": "Active regions",
+      "labelPlatforms": "Ecosystem platforms",
+      "themes": ["Youth exchange", "AI collaboration", "Community building", "Cross-border partnership"]
+    },
+    "voices": {
+      "eyebrow": "Community voices",
+      "title": "What it feels like to be part of it.",
+      "note": "Sample voice copy for layout review; not quotes from named individuals.",
+      "items": [
+        {
+          "quote": "It feels like a community that is actually moving — not a website about one.",
+          "who": "Sample community voice"
+        },
+        {
+          "quote": "We started with one conversation and ended up planning something together.",
+          "who": "Sample partner voice"
+        }
+      ]
+    },
+    "moments": {
+      "eyebrow": "Moments and engagement",
+      "title": "Beyond the mission statement.",
+      "lead": "The network shows up in rooms, workshops and shared tables.",
+      "note": "Photography is illustrative and does not depict confirmed SYC events.",
+      "cards": [
+        { "image": "v11-youth-dialogue.jpg", "tag": "Dialogue" },
+        { "image": "v11-outdoor-collaboration.jpg", "tag": "Field work" },
+        { "image": "v11-partnership-table.jpg", "tag": "Partnership table" },
+        { "image": "v11-campus-exchange.jpg", "tag": "Campus exchange" }
+      ]
+    },
+    "mosaic": {
+      "eyebrow": "Partner & community mosaic",
+      "title": "Partnership is a relationship, not only a form.",
+      "lead": "Organisations, platforms and local teams that shape the network with us.",
+      "tags": ["Dialogue", "Exchange", "Co-creation", "Shared programmes"],
+      "photos": ["v11-partnership-table.jpg", "v11-youth-ai.jpg"],
+      "photoNote": "Photography is illustrative."
+    },
+    "networkPulse": {
+      "label": "Network pulse",
+      "text": "{countries} countries · {regions} regions · one connected network"
+    },
+    "invite": "Join a community that is already in motion."
+  },
+  "zh": {
+    "hero": {
+      "primaryTag": "青年对话",
+      "secondaryTags": ["共同创造", "社区"],
+      "floatLabel": "正在发生",
+      "floatItems": ["交流", "圆桌", "共同创造"],
+      "photoNote": "照片为示意素材。"
+    },
+    "trustLabel": "连接青年、创新与合作",
+    "motion": {
+      "eyebrow": "社区现场",
+      "title": "网络，就在同一间屋子里。",
+      "lead": "交流、圆桌与共同工作坊——网络在这里成为社区。",
+      "note": "照片为示意素材，不代表已确认的 SYC 活动。",
+      "cards": [
+        { "image": "v11-cross-cultural-talk.jpg", "tag": "对话", "meta": "圆桌" },
+        { "image": "v11-co-creation.jpg", "tag": "共同创造", "meta": "工作坊" },
+        { "image": "v11-community-circle.jpg", "tag": "社区", "meta": "同伴圈" }
+      ],
+      "feature": {
+        "label": "对话精选",
+        "title": "先对话，再项目。",
+        "body": "多数合作始于一次对话，而不是一份合同。",
+        "ctaLabel": "了解我们的工作方式",
+        "ctaHref": "/about/"
+      }
+    },
+    "pulse": {
+      "eyebrow": "全球脉动",
+      "title": "一个持续运转的网络。",
+      "labelRegions": "活跃地区",
+      "labelPlatforms": "生态平台",
+      "themes": ["青年交流", "AI 合作", "社区建设", "跨境伙伴关系"]
+    },
+    "voices": {
+      "eyebrow": "社区声音",
+      "title": "身处其中，是什么感觉。",
+      "note": "以下为版式评审用的示例文案，非具名个人引述。",
+      "items": [
+        {
+          "quote": "感觉这是一个真正在运转的社区，而不只是一个介绍社区的网站。",
+          "who": "示例社区声音"
+        },
+        {
+          "quote": "从一次对话开始，最后我们一起把一件事做了出来。",
+          "who": "示例伙伴声音"
+        }
+      ]
+    },
+    "moments": {
+      "eyebrow": "瞬间与参与",
+      "title": "使命之外，还有现场。",
+      "lead": "这张网络出现在房间、工作坊与共享的桌子旁。",
+      "note": "照片为示意素材，不代表已确认的 SYC 活动。",
+      "cards": [
+        { "image": "v11-youth-dialogue.jpg", "tag": "对话" },
+        { "image": "v11-outdoor-collaboration.jpg", "tag": "实地协作" },
+        { "image": "v11-partnership-table.jpg", "tag": "伙伴圆桌" },
+        { "image": "v11-campus-exchange.jpg", "tag": "校园交流" }
+      ]
+    },
+    "mosaic": {
+      "eyebrow": "伙伴与社区拼贴",
+      "title": "合作是一段关系，不只是一张表格。",
+      "lead": "与我们一起塑造这张网络的组织、平台与本地团队。",
+      "tags": ["对话", "交流", "共同创造", "共享项目"],
+      "photos": ["v11-partnership-table.jpg", "v11-youth-ai.jpg"],
+      "photoNote": "照片为示意素材。"
+    },
+    "networkPulse": {
+      "label": "网络脉动",
+      "text": "{countries} 个国家与地区 · {regions} 个地区 · 一张互联的网络"
+    },
+    "invite": "加入一个已经在行动的社区。"
+  },
+  "fr": {
+    "hero": {
+      "primaryTag": "Dialogue des jeunes",
+      "secondaryTags": ["Co-création", "Communauté"],
+      "floatLabel": "En mouvement",
+      "floatItems": ["Échanges", "Tables rondes", "Co-création"],
+      "photoNote": "Photographies d'illustration."
+    },
+    "trustLabel": "Connecter la jeunesse, l'innovation et les partenariats",
+    "motion": {
+      "eyebrow": "Communauté en mouvement",
+      "title": "Le réseau, dans la même salle.",
+      "lead": "Échanges, tables rondes et ateliers partagés — là où un réseau devient une communauté.",
+      "note": "Photographies d'illustration ; elles ne représentent pas des événements SYC confirmés.",
+      "cards": [
+        { "image": "v11-cross-cultural-talk.jpg", "tag": "Dialogue", "meta": "Table ronde" },
+        { "image": "v11-co-creation.jpg", "tag": "Co-création", "meta": "Atelier" },
+        { "image": "v11-community-circle.jpg", "tag": "Communauté", "meta": "Cercle de pairs" }
+      ],
+      "feature": {
+        "label": "Conversation à la une",
+        "title": "Le dialogue d'abord, les programmes ensuite.",
+        "body": "La plupart des collaborations commencent par une conversation, pas par un contrat.",
+        "ctaLabel": "Découvrir notre méthode",
+        "ctaHref": "/fr/about/"
+      }
+    },
+    "pulse": {
+      "eyebrow": "Pouls mondial",
+      "title": "Un réseau qui avance sans cesse.",
+      "labelRegions": "Régions actives",
+      "labelPlatforms": "Plateformes de l'écosystème",
+      "themes": ["Échanges de jeunes", "Collaboration IA", "Construction communautaire", "Partenariats transfrontaliers"]
+    },
+    "voices": {
+      "eyebrow": "Voix de la communauté",
+      "title": "Ce que cela donne à vivre.",
+      "note": "Textes d'exemple pour la revue de mise en page ; il ne s'agit pas de citations de personnes nommées.",
+      "items": [
+        {
+          "quote": "On a le sentiment d'une communauté qui avance vraiment, pas d'un site qui en parle.",
+          "who": "Voix communautaire d'exemple"
+        },
+        {
+          "quote": "Tout a commencé par une conversation, et nous avons fini par construire ensemble.",
+          "who": "Voix partenaire d'exemple"
+        }
+      ]
+    },
+    "moments": {
+      "eyebrow": "Moments et engagement",
+      "title": "Au-delà de la mission.",
+      "lead": "Le réseau se manifeste dans des salles, des ateliers et des tables partagées.",
+      "note": "Photographies d'illustration ; elles ne représentent pas des événements SYC confirmés.",
+      "cards": [
+        { "image": "v11-youth-dialogue.jpg", "tag": "Dialogue" },
+        { "image": "v11-outdoor-collaboration.jpg", "tag": "Travail de terrain" },
+        { "image": "v11-partnership-table.jpg", "tag": "Table partenaires" },
+        { "image": "v11-campus-exchange.jpg", "tag": "Échange universitaire" }
+      ]
+    },
+    "mosaic": {
+      "eyebrow": "Mosaïque partenaires et communauté",
+      "title": "Un partenariat est une relation, pas seulement un formulaire.",
+      "lead": "Les organisations, plateformes et équipes locales qui façonnent le réseau avec nous.",
+      "tags": ["Dialogue", "Échanges", "Co-création", "Programmes partagés"],
+      "photos": ["v11-partnership-table.jpg", "v11-youth-ai.jpg"],
+      "photoNote": "Photographies d'illustration."
+    },
+    "networkPulse": {
+      "label": "Pouls du réseau",
+      "text": "{countries} pays · {regions} régions · un réseau connecté"
+    },
+    "invite": "Rejoignez une communauté déjà en mouvement."
+  },
+  "de": {
+    "hero": {
+      "primaryTag": "Jugenddialog",
+      "secondaryTags": ["Co-Kreation", "Community"],
+      "floatLabel": "In Bewegung",
+      "floatItems": ["Austausch", "Roundtable", "Co-Kreation"],
+      "photoNote": "Fotos dienen der Illustration."
+    },
+    "trustLabel": "Jugend, Innovation und Partnerschaften verbinden",
+    "motion": {
+      "eyebrow": "Community in Bewegung",
+      "title": "Das Netzwerk, im selben Raum.",
+      "lead": "Austausch, Roundtables und gemeinsame Arbeitssitzungen — hier wird aus einem Netzwerk eine Community.",
+      "note": "Fotos dienen der Illustration und zeigen keine bestätigten SYC-Veranstaltungen.",
+      "cards": [
+        { "image": "v11-cross-cultural-talk.jpg", "tag": "Dialog", "meta": "Roundtable" },
+        { "image": "v11-co-creation.jpg", "tag": "Co-Kreation", "meta": "Workshop" },
+        { "image": "v11-community-circle.jpg", "tag": "Community", "meta": "Peer-Kreis" }
+      ],
+      "feature": {
+        "label": "Ausgewähltes Gespräch",
+        "title": "Zuerst Dialog, dann Programme.",
+        "body": "Die meisten Kooperationen beginnen mit einem Gespräch, nicht mit einem Vertrag.",
+        "ctaLabel": "So arbeiten wir",
+        "ctaHref": "/de/about/"
+      }
+    },
+    "pulse": {
+      "eyebrow": "Globaler Puls",
+      "title": "Ein Netzwerk, das in Bewegung bleibt.",
+      "labelRegions": "Aktive Regionen",
+      "labelPlatforms": "Ökosystem-Plattformen",
+      "themes": ["Jugendaustausch", "KI-Zusammenarbeit", "Community-Aufbau", "Grenzüberschreitende Partnerschaften"]
+    },
+    "voices": {
+      "eyebrow": "Stimmen der Community",
+      "title": "Wie es sich anfühlt, dabei zu sein.",
+      "note": "Beispieltexte für die Layout-Prüfung; keine Zitate namentlich genannter Personen.",
+      "items": [
+        {
+          "quote": "Es fühlt sich wie eine Community an, die sich wirklich bewegt — nicht wie eine Website darüber.",
+          "who": "Beispielhafte Community-Stimme"
+        },
+        {
+          "quote": "Am Anfang stand ein Gespräch, am Ende haben wir gemeinsam etwas umgesetzt.",
+          "who": "Beispielhafte Partner-Stimme"
+        }
+      ]
+    },
+    "moments": {
+      "eyebrow": "Momente und Engagement",
+      "title": "Jenseits des Missionstatements.",
+      "lead": "Das Netzwerk zeigt sich in Räumen, Workshops und an gemeinsamen Tischen.",
+      "note": "Fotos dienen der Illustration und zeigen keine bestätigten SYC-Veranstaltungen.",
+      "cards": [
+        { "image": "v11-youth-dialogue.jpg", "tag": "Dialog" },
+        { "image": "v11-outdoor-collaboration.jpg", "tag": "Vor-Ort-Arbeit" },
+        { "image": "v11-partnership-table.jpg", "tag": "Partnertisch" },
+        { "image": "v11-campus-exchange.jpg", "tag": "Campus-Austausch" }
+      ]
+    },
+    "mosaic": {
+      "eyebrow": "Mosaik aus Partnern und Community",
+      "title": "Partnerschaft ist eine Beziehung, nicht nur ein Formular.",
+      "lead": "Organisationen, Plattformen und lokale Teams, die das Netzwerk mit uns gestalten.",
+      "tags": ["Dialog", "Austausch", "Co-Kreation", "Gemeinsame Programme"],
+      "photos": ["v11-partnership-table.jpg", "v11-youth-ai.jpg"],
+      "photoNote": "Fotos dienen der Illustration."
+    },
+    "networkPulse": {
+      "label": "Netzwerk-Puls",
+      "text": "{countries} Länder · {regions} Regionen · ein verbundenes Netzwerk"
+    },
+    "invite": "Werden Sie Teil einer Community, die bereits in Bewegung ist."
+  },
+  "ru": {
+    "hero": {
+      "primaryTag": "Диалог молодёжи",
+      "secondaryTags": ["Со-творчество", "Сообщество"],
+      "floatLabel": "В движении",
+      "floatItems": ["Обмен", "Круглый стол", "Со-творчество"],
+      "photoNote": "Фотографии иллюстративные."
+    },
+    "trustLabel": "Соединяем молодёжь, инновации и партнёрства",
+    "motion": {
+      "eyebrow": "Сообщество в движении",
+      "title": "Сеть — в одной комнате.",
+      "lead": "Обмены, круглые столы и совместные рабочие сессии — здесь сеть становится сообществом.",
+      "note": "Фотографии иллюстративные и не изображают подтверждённые мероприятия SYC.",
+      "cards": [
+        { "image": "v11-cross-cultural-talk.jpg", "tag": "Диалог", "meta": "Круглый стол" },
+        { "image": "v11-co-creation.jpg", "tag": "Со-творчество", "meta": "Воркшоп" },
+        { "image": "v11-community-circle.jpg", "tag": "Сообщество", "meta": "Круг участников" }
+      ],
+      "feature": {
+        "label": "Избранный разговор",
+        "title": "Сначала диалог, потом программы.",
+        "body": "Большинство партнёрств начинается с разговора, а не с договора.",
+        "ctaLabel": "Как мы работаем",
+        "ctaHref": "/ru/about/"
+      }
+    },
+    "pulse": {
+      "eyebrow": "Глобальный пульс",
+      "title": "Сеть, которая продолжает двигаться.",
+      "labelRegions": "Активные регионы",
+      "labelPlatforms": "Платформы экосистемы",
+      "themes": ["Молодёжный обмен", "Сотрудничество в сфере ИИ", "Развитие сообществ", "Трансграничные партнёрства"]
+    },
+    "voices": {
+      "eyebrow": "Голоса сообщества",
+      "title": "Каково быть частью этого.",
+      "note": "Примерные тексты для проверки вёрстки; это не цитаты конкретных людей.",
+      "items": [
+        {
+          "quote": "Ощущение сообщества, которое действительно движется, а не сайта о нём.",
+          "who": "Пример голоса сообщества"
+        },
+        {
+          "quote": "Всё началось с одного разговора, а закончилось совместным делом.",
+          "who": "Пример голоса партнёра"
+        }
+      ]
+    },
+    "moments": {
+      "eyebrow": "Моменты и участие",
+      "title": "За пределами миссии.",
+      "lead": "Сеть проявляется в залах, на воркшопах и за общими столами.",
+      "note": "Фотографии иллюстративные и не изображают подтверждённые мероприятия SYC.",
+      "cards": [
+        { "image": "v11-youth-dialogue.jpg", "tag": "Диалог" },
+        { "image": "v11-outdoor-collaboration.jpg", "tag": "Работа на местах" },
+        { "image": "v11-partnership-table.jpg", "tag": "Стол партнёров" },
+        { "image": "v11-campus-exchange.jpg", "tag": "Кампусный обмен" }
+      ]
+    },
+    "mosaic": {
+      "eyebrow": "Мозаика партнёров и сообщества",
+      "title": "Партнёрство — это отношения, а не только форма.",
+      "lead": "Организации, платформы и местные команды, которые формируют сеть вместе с нами.",
+      "tags": ["Диалог", "Обмен", "Со-творчество", "Совместные программы"],
+      "photos": ["v11-partnership-table.jpg", "v11-youth-ai.jpg"],
+      "photoNote": "Фотографии иллюстративные."
+    },
+    "networkPulse": {
+      "label": "Пульс сети",
+      "text": "{countries} стран · {regions} регионов · одна соединённая сеть"
+    },
+    "invite": "Присоединяйтесь к сообществу, которое уже в движении."
+  }
+}

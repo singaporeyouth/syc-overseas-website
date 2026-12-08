@@ -1,0 +1,35 @@
+---
+/**
+ * V14 — Community voices.
+ * Two short first-person lines give the page a human register. They are explicitly
+ * labelled as sample voice copy (see the note) because SYC has no approved quotable
+ * testimonials in the content pack — the site never presents invented people as real.
+ */
+import { getV14, type V14Lang } from '../../lib/v14';
+
+interface Props {
+  lang: V14Lang;
+}
+const { lang } = Astro.props;
+const t = getV14(lang).voices;
+---
+
+<section class="v14-voices" id="community-voices">
+  <div class="wrap">
+    <div class="v14-sec-head" data-v14-reveal>
+      <div class="eyebrow"><span class="dot" />{t.eyebrow}</div>
+      <h2>{t.title}</h2>
+    </div>
+    <div class="v14-voice-grid">
+      {
+        t.items.map((item: any, i: number) => (
+          <blockquote class="v14-voice" data-v14-reveal style={`--v14-i:${i}`}>
+            <p>{item.quote}</p>
+            <footer>{item.who}</footer>
+          </blockquote>
+        ))
+      }
+    </div>
+    <p class="smallnote v14-note">{t.note}</p>
+  </div>
+</section>

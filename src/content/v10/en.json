@@ -331,12 +331,8 @@
           "asset": "globe.svg"
         },
         {
-          "id": "home-metrics",
-          "kind": "metrics",
-          "eyebrow": "",
-          "title": "",
-          "lead": "",
-          "dataSource": "metrics"
+          "id": "home-community-motion",
+          "kind": "v14-motion"
         },
         {
           "id": "participation-pathways",
@@ -382,6 +378,10 @@
               "image": "v11-partnership-table.jpg"
             }
           ]
+        },
+        {
+          "id": "home-global-pulse",
+          "kind": "v14-pulse"
         },
         {
           "id": "home-network",
@@ -445,6 +445,10 @@
             "href": "/ai/",
             "style": "light"
           }
+        },
+        {
+          "id": "home-community-voices",
+          "kind": "v14-voices"
         },
         {
           "id": "home-logos",
@@ -623,6 +627,10 @@
           "hideWhenEmpty": true
         },
         {
+          "id": "about-moments",
+          "kind": "v14-moments"
+        },
+        {
           "id": "closing",
           "kind": "cta",
           "eyebrow": "Connect with SYC",
@@ -669,6 +677,10 @@
           "pageSize": 12,
           "compactHeader": true,
           "previewBadge": true
+        },
+        {
+          "id": "network-pulse",
+          "kind": "v14-network-pulse"
         },
         {
           "id": "closing",
@@ -1110,6 +1122,10 @@
           "mode": "full"
         },
         {
+          "id": "work-moments",
+          "kind": "v14-moments"
+        },
+        {
           "id": "closing",
           "kind": "cta",
           "eyebrow": "Connect with SYC",
@@ -1152,6 +1168,10 @@
           "title": "Part of a wider youth ecosystem.",
           "lead": "Platforms and programmes connected to SYC.",
           "dataSource": "platforms"
+        },
+        {
+          "id": "partners-mosaic",
+          "kind": "v14-mosaic"
         },
         {
           "id": "partners-visual",
