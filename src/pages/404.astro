@@ -1,25 +1,38 @@
 ---
-/** V17 not-found page — same shared visual system as the eight main pages. */
-import V17Layout from '../layouts/V17Layout.astro';
-import Section from '../components/v17/Section.astro';
-import '../styles/v17.css';
+/** V18 not-found page — same V18 design system (single /v18/style.css, approved type scale). */
+import SEO from '../components/SEO.astro';
 ---
 
-<V17Layout
-  lang="en"
-  page="home"
-  title="Page Not Found — Singapore Youth Community"
-  description="This page could not be found. Return to Singapore Youth Community to continue exploring programmes, network and partnerships."
->
-  <Section>
-    <div class="wrap">
-      <div class="eyebrow">404</div>
-      <h1>This page is not part of the current site.</h1>
-      <p class="lead">The link may be outdated, or the page may have moved during the V17 rebuild. The eight principal sections are all still available.</p>
-      <div class="actionrow">
-        <a class="action solid" href="/">Back to home<span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="action secondary" href="/contact/">Contact the team</a>
-      </div>
-    </div>
-  </Section>
-</V17Layout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO
+      lang="en"
+      pageId="404"
+      title="Page Not Found — Singapore Youth Community"
+      description="This page could not be found. Continue from the Singapore Youth Community home page."
+      image="/assets/v18/global-art.svg"
+    />
+    <link rel="stylesheet" href="/v18/style.css" />
+  </head>
+  <body>
+    <main id="maincontent">
+      <section class="section">
+        <div class="wrap">
+          <div class="eyebrow">404</div>
+          <h1>This page is not part of the current site.</h1>
+          <p class="lead">
+            The link may be outdated, or the page may have moved during the V18 rebuild. All eight
+            sections remain available in English, Chinese, French, German and Russian.
+          </p>
+          <div class="button-row" style="margin-top:26px">
+            <a class="button primary" href="/">Back to home<span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="button outline" href="/contact/">Contact the team</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

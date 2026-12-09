@@ -1,0 +1,26 @@
+/* V18 technical guards — zero visual change at or above the approved design widths
+   (desktop 1440 / mobile 390). The delivery stylesheet (style.css) stays verbatim;
+   this file only adds layout guards below 360px, a width the approved design does not cover. */
+@media (max-width: 359px) {
+  .header-row { flex-wrap: wrap; min-height: 0; padding-block: 9px; gap: 9px; }
+  .brand { gap: 9px; }
+  .brand img { width: 42px; height: 42px; }
+  .wordmark { font-size: 16px; line-height: 1.05; padding-left: 9px; max-width: 150px; white-space: normal; }
+  .head-controls { width: 100%; margin-left: 0; justify-content: space-between; gap: 8px; }
+  .header-cta { display: none; }
+  .language { max-width: none; }
+  .hero-globe { right: 0; }
+  .topic-watermark { left: auto; right: 0; max-width: 100%; }
+  .small { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Horizontal scroll guard: body already clips decorative bleed; mirror it on html so the
+   document never reports horizontal overflow at any width. */
+html { overflow-x: clip; }
+
+/* Ultra-narrow fallback (<270px, below any current phone): clip residual decorative overflow. */
+@media (max-width: 269px) {
+  html { overflow-x: clip; }
+  .wrap { --gutter: 12px; }
+  .card, .panel, .story-card, .partner-card { padding-inline: 12px; }
+}

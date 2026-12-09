@@ -1,0 +1,70 @@
+---
+/**
+ * V18 layout — the only stylesheet is /v18/style.css (verbatim V18 delivery CSS).
+ * Every route ships the V18 server-rendered markup produced from the V18 prototype,
+ * so the approved design is delivered without any re-design or content rewriting.
+ */
+import SEO from '../components/SEO.astro';
+import type { Lang } from '../i18n/ui';
+import seoMap from '../content/v18/seo.json';
+
+const FRAGS = import.meta.glob<string>('../content/v18/rendered/*.html', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+export type V18Page = 'home' | 'about' | 'network' | 'people' | 'impact' | 'ai' | 'partnerships' | 'contact';
+
+interface Props {
+  lang: Lang;
+  page: V18Page;
+  /** Fragment/data language. ja/ko keep their URLs but serve the complete English V18 build. */
+  contentLang?: Lang;
+  noindex?: boolean;
+}
+
+const { lang, page, contentLang = lang, noindex = false } = Astro.props;
+
+const PAGE_ID: Record<V18Page, string> = {
+  home: 'index',
+  about: 'about',
+  network: 'network',
+  people: 'people',
+  impact: 'impact',
+  ai: 'ai',
+  partnerships: 'partnerships',
+  contact: 'contact',
+};
+
+const html = FRAGS[`../content/v18/rendered/${contentLang}.${page}.html`] ?? '';
+const meta = (seoMap as any)[contentLang]?.[page] ?? { title: 'Singapore Youth Community', description: '' };
+const htmlLang = lang === 'zh' ? 'zh-CN' : contentLang === 'zh' ? 'zh-CN' : lang;
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO
+      lang={lang}
+      pageId={PAGE_ID[page]}
+      title={meta.title}
+      description={meta.description}
+      image="/assets/v18/global-art.svg"
+      noindex={noindex}
+    />
+    <meta name="theme-color" content="#0b214e" />
+    <link rel="stylesheet" href="/v18/style.css" />
+    <link rel="stylesheet" href="/v18/v18-guards.css" />
+    <link rel="icon" type="image/png" href="/assets/v18/syc-logo.png" />
+    <link rel="preload" as="image" href="/assets/v18/hero-community.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/v18/syc-logo.png" />
+  </head>
+  <body>
+    <div id="app" set:html={html}></div>
+    <script is:inline src={`/v18/data-${contentLang}.js`}></script>
+    <script is:inline src="/v18/app.js"></script>
+  </body>
+</html>

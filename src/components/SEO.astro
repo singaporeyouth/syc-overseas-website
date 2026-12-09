@@ -9,8 +9,10 @@ interface Props {
   pageId: string;
   image?: string;
   type?: 'website' | 'organization';
+  /** V18: ja/ko keep their URLs but serve the English build and stay out of the index. */
+  noindex?: boolean;
 }
-const { lang, title, description, pageId, image = '/assets/v17/global-art.svg', type = 'website' } = Astro.props;
+const { lang, title, description, pageId, image = '/assets/v17/global-art.svg', type = 'website', noindex = false } = Astro.props;
 const is404 = pageId === '404';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
@@ -28,7 +30,7 @@ const orgJson = JSON.stringify(SITE.orgJsonLd);
 <meta name="description" content={description} />
 <meta name="theme-color" content="#0b214e" />
 {!is404 && <link rel="canonical" href={canonical} />}
-<meta name="robots" content={is404 ? 'noindex, nofollow' : 'index, follow'} />
+<meta name="robots" content={is404 || noindex ? 'noindex, follow' : 'index, follow'} />
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
@@ -46,7 +48,7 @@ const orgJson = JSON.stringify(SITE.orgJsonLd);
 <meta name="twitter:image" content={ogImage} />
 
 <!-- Language alternates -->
-{!is404 && <>
+{!is404 && !noindex && <>
 {localeUrls.map((x) => <link rel="alternate" hreflang={x.lang} href={x.url} />)}
 <link rel="alternate" hreflang="x-default" href={enUrl} />
 </>}

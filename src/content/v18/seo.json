@@ -1,0 +1,212 @@
+{
+ "en": {
+  "home": {
+   "title": "A generation without borders | Singapore Youth Community",
+   "description": "Singapore Youth Community connects young people and institutions across borders, with youth development, international collaboration and AI as a shared agenda.",
+   "lang": "en"
+  },
+  "about": {
+   "title": "About SYC | Singapore Youth Community",
+   "description": "Learn about our mission, international youth network, AI-native approach and selected milestones.",
+   "lang": "en"
+  },
+  "network": {
+   "title": "Global Network | Singapore Youth Community",
+   "description": "Explore the international youth network, country connections and pathways to local teams.",
+   "lang": "en"
+  },
+  "people": {
+   "title": "Country Teams | Singapore Youth Community",
+   "description": "Meet the published country team members and explore local youth connections.",
+   "lang": "en"
+  },
+  "impact": {
+   "title": "Our Work | Singapore Youth Community",
+   "description": "Explore selected youth initiatives, international engagements and the digital ecosystem of Singapore Youth Community.",
+   "lang": "en"
+  },
+  "ai": {
+   "title": "Youth & AI | Singapore Youth Community",
+   "description": "Explore SYC’s youth-centred AI agenda: access, learning, research, innovation, international exchange and communities.",
+   "lang": "en"
+  },
+  "partnerships": {
+   "title": "Partnerships | Singapore Youth Community",
+   "description": "Explore announced collaborations and how youth organisations, institutions, industry and communities can work with SYC.",
+   "lang": "en"
+  },
+  "contact": {
+   "title": "Contact | Singapore Youth Community",
+   "description": "Get in touch with Singapore Youth Community for general enquiries, country teams and institutional partnerships.",
+   "lang": "en"
+  }
+ },
+ "zh": {
+  "home": {
+   "title": "无国界的一代｜新加坡青年联盟",
+   "description": "新加坡青年联盟连接全球青年与机构，推动青年发展、国际协作与 AI 时代的共同议程。",
+   "lang": "zh-CN"
+  },
+  "about": {
+   "title": "关于 SYC｜新加坡青年联盟",
+   "description": "了解新加坡青年联盟的使命、全球青年网络、AI 原生协作方式与发展历程。",
+   "lang": "zh-CN"
+  },
+  "network": {
+   "title": "全球网络｜新加坡青年联盟",
+   "description": "探索全球青年合作网络、国家连接与各国团队入口。",
+   "lang": "zh-CN"
+  },
+  "people": {
+   "title": "各国团队｜新加坡青年联盟",
+   "description": "认识已公开的各国青年团队成员，探索本地青年连接。",
+   "lang": "zh-CN"
+  },
+  "impact": {
+   "title": "我们的行动｜新加坡青年联盟",
+   "description": "探索新加坡青年联盟的代表性青年项目、国际交流与数字生态。",
+   "lang": "zh-CN"
+  },
+  "ai": {
+   "title": "青年与 AI｜新加坡青年联盟",
+   "description": "探索 SYC 以青年为中心的 AI 议程：能力接入、学习、研究、创业、国际交流与社区创新。",
+   "lang": "zh-CN"
+  },
+  "partnerships": {
+   "title": "国际合作｜新加坡青年联盟",
+   "description": "了解已公开宣布的合作，以及青年组织、机构、企业和地方社区如何与 SYC 合作。",
+   "lang": "zh-CN"
+  },
+  "contact": {
+   "title": "联系我们｜新加坡青年联盟",
+   "description": "联系新加坡青年联盟，咨询青年参与、各国团队及机构合作。",
+   "lang": "zh-CN"
+  }
+ },
+ "fr": {
+  "home": {
+   "title": "Une génération sans frontières | Singapore Youth Community",
+   "description": "Singapore Youth Community relie les jeunes et les institutions au-delà des frontières, autour du développement de la jeunesse, de la coopération internationale et de l’IA.",
+   "lang": "fr"
+  },
+  "about": {
+   "title": "À propos de SYC | Singapore Youth Community",
+   "description": "Découvrez notre mission, notre réseau international, notre approche fondée sur l’IA et nos principales étapes.",
+   "lang": "fr"
+  },
+  "network": {
+   "title": "Réseau mondial | Singapore Youth Community",
+   "description": "Découvrez le réseau international de jeunes, les connexions nationales et les moyens de joindre les équipes locales.",
+   "lang": "fr"
+  },
+  "people": {
+   "title": "Équipes nationales | Singapore Youth Community",
+   "description": "Rencontrez les membres présentés dans l’annuaire et découvrez les connexions locales de jeunesse.",
+   "lang": "fr"
+  },
+  "impact": {
+   "title": "Nos actions | Singapore Youth Community",
+   "description": "Découvrez les initiatives jeunesse, les engagements internationaux et l’écosystème numérique de Singapore Youth Community.",
+   "lang": "fr"
+  },
+  "ai": {
+   "title": "Jeunesse et IA | Singapore Youth Community",
+   "description": "Découvrez l’agenda IA de SYC centré sur les jeunes : accès, apprentissage, recherche, innovation, échanges internationaux et communautés.",
+   "lang": "fr"
+  },
+  "partnerships": {
+   "title": "Partenariats | Singapore Youth Community",
+   "description": "Découvrez les collaborations annoncées et les possibilités de coopération avec SYC pour les organisations de jeunesse, les institutions, les entreprises et les communautés.",
+   "lang": "fr"
+  },
+  "contact": {
+   "title": "Contact | Singapore Youth Community",
+   "description": "Contactez Singapore Youth Community pour vos demandes générales, les équipes nationales et les partenariats institutionnels.",
+   "lang": "fr"
+  }
+ },
+ "de": {
+  "home": {
+   "title": "Eine Generation ohne Grenzen | Singapore Youth Community",
+   "description": "Singapore Youth Community verbindet junge Menschen und Institutionen über Grenzen hinweg. Jugendförderung, internationale Zusammenarbeit und KI bilden unsere gemeinsame Agenda.",
+   "lang": "de"
+  },
+  "about": {
+   "title": "Über SYC | Singapore Youth Community",
+   "description": "Erfahren Sie mehr über unsere Mission, das internationale Jugendnetzwerk, den KI-gestützten Ansatz und ausgewählte Meilensteine.",
+   "lang": "de"
+  },
+  "network": {
+   "title": "Globales Netzwerk | Singapore Youth Community",
+   "description": "Entdecken Sie das internationale Jugendnetzwerk, Länderverbindungen und Wege zu lokalen Teams.",
+   "lang": "de"
+  },
+  "people": {
+   "title": "Länderteams | Singapore Youth Community",
+   "description": "Lernen Sie veröffentlichte Mitglieder der Länderteams und lokale Jugendkontakte kennen.",
+   "lang": "de"
+  },
+  "impact": {
+   "title": "Unsere Arbeit | Singapore Youth Community",
+   "description": "Entdecken Sie ausgewählte Jugendinitiativen, internationale Aktivitäten und das digitale Ökosystem von Singapore Youth Community.",
+   "lang": "de"
+  },
+  "ai": {
+   "title": "Jugend und KI | Singapore Youth Community",
+   "description": "Entdecken Sie die jugendzentrierte KI-Agenda von SYC: Zugang, Lernen, Forschung, Innovation, internationaler Austausch und Gemeinschaften.",
+   "lang": "de"
+  },
+  "partnerships": {
+   "title": "Partnerschaften | Singapore Youth Community",
+   "description": "Entdecken Sie angekündigte Kooperationen und Wege der Zusammenarbeit mit SYC für Jugendorganisationen, Institutionen, Unternehmen und Gemeinschaften.",
+   "lang": "de"
+  },
+  "contact": {
+   "title": "Kontakt | Singapore Youth Community",
+   "description": "Kontaktieren Sie Singapore Youth Community für allgemeine Anfragen, Länderteams und institutionelle Partnerschaften.",
+   "lang": "de"
+  }
+ },
+ "ru": {
+  "home": {
+   "title": "Поколение без границ | Singapore Youth Community",
+   "description": "Singapore Youth Community объединяет молодёжь и организации разных стран вокруг развития молодёжи, международного сотрудничества и ИИ.",
+   "lang": "ru"
+  },
+  "about": {
+   "title": "О SYC | Singapore Youth Community",
+   "description": "Узнайте о нашей миссии, международной молодёжной сети, подходе к ИИ и ключевых этапах развития.",
+   "lang": "ru"
+  },
+  "network": {
+   "title": "Глобальная сеть | Singapore Youth Community",
+   "description": "Узнайте о международной молодёжной сети, связях стран и способах взаимодействия с местными командами.",
+   "lang": "ru"
+  },
+  "people": {
+   "title": "Команды по странам | Singapore Youth Community",
+   "description": "Познакомьтесь с опубликованными составами команд и местными молодёжными связями.",
+   "lang": "ru"
+  },
+  "impact": {
+   "title": "Наша деятельность | Singapore Youth Community",
+   "description": "Узнайте об избранных молодёжных инициативах, международном участии и цифровой экосистеме Singapore Youth Community.",
+   "lang": "ru"
+  },
+  "ai": {
+   "title": "Молодёжь и ИИ | Singapore Youth Community",
+   "description": "Узнайте о молодёжной повестке SYC в области ИИ: доступ, обучение, исследования, инновации, международный обмен и сообщества.",
+   "lang": "ru"
+  },
+  "partnerships": {
+   "title": "Партнёрства | Singapore Youth Community",
+   "description": "Узнайте об объявленном сотрудничестве и о возможностях совместной работы SYC с молодёжными организациями, учреждениями, бизнесом и сообществами.",
+   "lang": "ru"
+  },
+  "contact": {
+   "title": "Контакты | Singapore Youth Community",
+   "description": "Свяжитесь с Singapore Youth Community по общим вопросам, вопросам команд стран и партнёрств организаций.",
+   "lang": "ru"
+  }
+ }
+}
