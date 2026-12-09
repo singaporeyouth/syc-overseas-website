@@ -1,0 +1,46 @@
+---
+import { t, v17Countries, v17href, v17pageHref, v17section, type V17Lang } from '../../../lib/v17';
+import PageHead from '../PageHead.astro';
+import Section from '../Section.astro';
+import Controls from '../Controls.astro';
+import TeamList from '../TeamList.astro';
+
+interface Props {
+  lang: V17Lang;
+}
+const { lang } = Astro.props;
+const hero = v17section(lang, 'teams', 'teams-hero') as any;
+const countries = v17Countries(lang);
+const participation = v17section(lang, 'teams', 'teams-participation') as any;
+const cta = participation?.cta ?? {};
+---
+<PageHead lang={lang} section={hero} index={`02 / ${t(lang, 'v17.team')}`} slim />
+
+<Section cls="white compact">
+  <div class="modenote">
+    <span>{t(lang, 'v17.rosterNotice')}</span>
+    <a class="action" href={v17pageHref(lang, 'contact')}>
+      {t(lang, 'v17.leadContact')}<span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <Controls lang={lang} team />
+  <TeamList lang={lang} countries={countries} pageSize={9} />
+</Section>
+
+<Section cls="pale compact">
+  <div class="sectionhead">
+    <div>
+      <div class="eyebrow">{t(lang, 'v17.pathways')}</div>
+      <h2>{participation?.title}</h2>
+      <p class="lead">{participation?.lead}</p>
+    </div>
+    {
+      cta?.label ? (
+        <a class="action solid" href={v17href(lang, cta.href)}>
+          {cta.label}
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      ) : null
+    }
+  </div>
+</Section>

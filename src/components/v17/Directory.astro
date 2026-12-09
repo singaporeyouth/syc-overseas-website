@@ -1,0 +1,26 @@
+---
+import { v17ui, type V17Lang } from '../../lib/v17';
+import CountryCell from './CountryCell.astro';
+
+interface Props {
+  lang: V17Lang;
+  countries: any[];
+  pageSize?: number;
+  title: string;
+}
+const { lang, countries, pageSize = 12, title } = Astro.props;
+const ui = v17ui(lang) as Record<string, string>;
+const batch = countries.slice(0, pageSize);
+---
+<div class="directory-title">
+  <h2>{title}</h2>
+  <span class="caption" id="count" aria-live="polite">
+    {String(ui.resultRange ?? '').replace('{start}', countries.length ? '1' : '0').replace('{end}', String(Math.min(pageSize, countries.length))).replace('{total}', String(countries.length))}
+  </span>
+</div>
+<div id="directory" class="countrygrid" data-pagesize={pageSize}>
+  {batch.map((country) => (
+    <CountryCell iso2={country.iso2} name={country.name} regionLabel={country.regionLabel} />
+  ))}
+</div>
+<div id="pager" class="pager"></div>

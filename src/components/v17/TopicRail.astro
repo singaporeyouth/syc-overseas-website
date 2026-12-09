@@ -1,0 +1,45 @@
+---
+import { v17href, type V17Lang } from '../../lib/v17';
+
+interface Props {
+  lang: V17Lang;
+  items: any[];
+  id: string;
+}
+const { lang, items, id } = Astro.props;
+const first = items[0];
+const pad = (n: number) => `0${n}`;
+const payload = items.map((item) => ({
+  title: item.title,
+  body: item.body,
+  topics: item.topics ?? [],
+  cta: item.cta ? { label: item.cta.label, href: v17href(lang, item.cta.href) } : null,
+}));
+---
+<div class="topicgrid" data-rail={id}>
+  <div class="topicrail" role="group" aria-label="Topics">
+    {items.map((item, index) => (
+      <button type="button" data-rail-button={index} aria-pressed={index === 0 ? 'true' : 'false'} class={index === 0 ? 'active' : ''}>
+        <span class="num">{pad(index + 1)}</span>
+        <strong>{item.title}</strong>
+        <span class="chev" aria-hidden="true">↗</span>
+      </button>
+    ))}
+  </div>
+  <div class="topicdetail" id={`${id}Detail`} aria-live="polite">
+    <svg class="topicvisual" viewBox="0 0 150 150" aria-hidden="true">
+      <circle cx="75" cy="75" r="55" fill="none" stroke="#0056B3" stroke-width="14"></circle>
+      <path d="M75 0V150M0 75H150" stroke="#0056B3" stroke-width="6"></path>
+    </svg>
+    <span class="tag">{pad(1)} / {pad(items.length)}</span>
+    <h3>{first?.title}</h3>
+    <p class="lead">{first?.body}</p>
+    {first?.topics?.length ? <ul>{first.topics.map((topic: string) => <li>{topic}</li>)}</ul> : null}
+    {first?.cta && (
+      <a class="action" href={v17href(lang, first.cta.href)}>
+        {first.cta.label}<span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    )}
+  </div>
+  <script type="application/json" data-rail-items={id} set:html={JSON.stringify(payload)}></script>
+</div>

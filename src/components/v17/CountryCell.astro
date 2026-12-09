@@ -1,0 +1,14 @@
+---
+interface Props {
+  iso2: string;
+  name: string;
+  regionLabel: string;
+}
+const { iso2, name, regionLabel } = Astro.props;
+---
+<button type="button" class="countrycell" data-code={iso2}>
+  <span class="code">{iso2}</span>
+  <span class="arrow" aria-hidden="true">↗</span>
+  <strong>{name}</strong>
+  <small>{regionLabel}</small>
+</button>

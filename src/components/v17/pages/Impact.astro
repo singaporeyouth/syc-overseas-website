@@ -1,0 +1,46 @@
+---
+import { v17dataset, v17section, v17ui, word, type V17Lang } from '../../../lib/v17';
+import PageHead from '../PageHead.astro';
+import Section from '../Section.astro';
+import SectionHead from '../SectionHead.astro';
+import CaseArticle from '../CaseArticle.astro';
+import PathStrip from '../PathStrip.astro';
+import Closing from '../Closing.astro';
+
+interface Props {
+  lang: V17Lang;
+}
+const { lang } = Astro.props;
+const ui = v17ui(lang) as Record<string, string>;
+const hero = v17section(lang, 'work', 'work-hero') as any;
+const selected = v17section(lang, 'work', 'selected-initiatives') as any;
+const ecosystem = v17section(lang, 'work', 'ecosystem') as any;
+const cases = v17dataset(lang, 'cases');
+const platforms = v17dataset(lang, 'platforms');
+const filters = [
+  ['all', 'caseFilterAll'],
+  ['initiative', 'caseFilterAnnounced'],
+  ['engagement', 'caseFilterEngagement'],
+  ['platform', 'caseFilterPlatform'],
+];
+---
+<PageHead lang={lang} section={hero} index="04" slim />
+
+<Section cls="white compact">
+  <SectionHead eyebrow={word(lang, 'v15', 'selectedStories')} title={selected.title} />
+  <div class="filterbar" id="casefilters">
+    {filters.map(([key, label], index) => (
+      <button type="button" data-case={key} aria-pressed={index === 0 ? 'true' : 'false'}>{ui[label]}</button>
+    ))}
+  </div>
+  <div id="caseResults">
+    {cases.map((item: any) => <CaseArticle lang={lang} item={item} />)}
+  </div>
+</Section>
+
+<Section cls="pale">
+  <SectionHead eyebrow={ecosystem.eyebrow} title={ecosystem.title} />
+  <PathStrip lang={lang} items={platforms} />
+</Section>
+
+<Closing lang={lang} section={v17section(lang, 'work', 'closing')} />

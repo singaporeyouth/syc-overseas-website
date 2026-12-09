@@ -1,0 +1,82 @@
+---
+import {
+  t, v17Countries, v17dataset, v17partTypes, v17section, v17ui, type V17Lang, word,
+} from '../../../lib/v17';
+import PageHead from '../PageHead.astro';
+import Section from '../Section.astro';
+import SectionHead from '../SectionHead.astro';
+import TopicRail from '../TopicRail.astro';
+import Controls from '../Controls.astro';
+import PartnerPathways from '../PartnerPathways.astro';
+import Closing from '../Closing.astro';
+
+interface Props {
+  lang: V17Lang;
+}
+const { lang } = Astro.props;
+const hero = v17section(lang, 'partners', 'partners-hero') as any;
+const confirmed = v17section(lang, 'partners', 'partners-confirmed') as any;
+const typesSection = v17section(lang, 'partners', 'partners-types') as any;
+const process = v17section(lang, 'partners', 'partners-process') as any;
+const partners = v17dataset(lang, 'partners');
+const types = v17partTypes(lang);
+const countries = v17Countries(lang);
+const ui = v17ui(lang) as Record<string, string>;
+const pad = (n: number) => `0${n}`;
+---
+<PageHead lang={lang} section={hero} index="05" art="partner-art.svg" title={t(lang, 'v17.partnerTitle')} />
+
+<Section cls="white">
+  <SectionHead eyebrow={word(lang, 'v16', 'announced')} title={confirmed.title} />
+  <div class="partnerledger">
+    {partners.map((partner: any) => (
+      <article class="partnerrow">
+        <span class="date">{partner.date}</span>
+        <div>
+          <div class="meta">{partner.relationship}</div>
+          <h3>{partner.name}</h3>
+        </div>
+        <div>
+          <p>{partner.summary}</p>
+          <a class="action" href={partner.sourceUrl} target="_blank" rel="noopener noreferrer">
+            {ui.readSource}<span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</Section>
+
+<Section cls="pale">
+  <SectionHead
+    eyebrow={word(lang, 'v16', 'pathwaysHeading')}
+    title={typesSection.title}
+    lead={word(lang, 'v16', 'pathwaysLead')}
+  />
+  <TopicRail lang={lang} items={types} id="partner" />
+</Section>
+
+<Section cls="white">
+  <SectionHead
+    eyebrow={t(lang, 'v17.pathway')}
+    title={word(lang, 'v16', 'countryPathways')}
+    lead={t(lang, 'v17.invitation')}
+  />
+  <Controls lang={lang} />
+  <PartnerPathways lang={lang} countries={countries} types={types} />
+</Section>
+
+<Section cls="pale compact">
+  <SectionHead eyebrow={process.eyebrow} title={process.title} />
+  <div class="method" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    {process.items?.map((item: any, index: number) => (
+      <article>
+        <span class="num">{pad(index + 1)}</span>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+      </article>
+    ))}
+  </div>
+</Section>
+
+<Closing lang={lang} section={v17section(lang, 'partners', 'partners-cta')} />

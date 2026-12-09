@@ -1,0 +1,48 @@
+---
+import { t, v17storyFile, v17ui, v17href, type V17Lang } from '../../lib/v17';
+
+interface Props {
+  lang: V17Lang;
+  cases: any[];
+}
+const { lang, cases } = Astro.props;
+const ui = v17ui(lang) as Record<string, string>;
+const [primary, ...rest] = cases;
+const caption = ui.illustration ?? 'Illustration';
+---
+<div class="storyspread">
+  {primary && (
+    <article class="storyprimary">
+      <figure>
+        <img src={v17storyFile(primary.id)} alt={caption} decoding="async" />
+        <figcaption>{caption}</figcaption>
+      </figure>
+      <div>
+        <div class="meta">{primary.statusLabel} · {primary.location}</div>
+        <h3>{primary.title}</h3>
+        <p>{primary.summary}</p>
+        <a class="action" href={v17href(lang, `/impact/#${primary.id}`)}>
+          {t(lang, 'v17.detail')}<span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+  )}
+  <div>
+    {rest.map((item) => (
+      <article class="storyrow">
+        <figure>
+          <img src={v17storyFile(item.id)} alt={caption} decoding="async" />
+          <figcaption>{caption}</figcaption>
+        </figure>
+        <div>
+          <div class="meta">{item.statusLabel} · {item.location}</div>
+          <h3>{item.title}</h3>
+          <p>{item.summary}</p>
+          <a class="action" href={v17href(lang, `/impact/#${item.id}`)}>
+            {t(lang, 'v17.detail')}<span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>

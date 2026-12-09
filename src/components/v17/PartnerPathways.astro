@@ -1,0 +1,37 @@
+---
+import { v17pageHref, v17ui, type V17Lang } from '../../lib/v17';
+import CountryCell from './CountryCell.astro';
+
+interface Props {
+  lang: V17Lang;
+  countries: any[];
+  types: any[];
+  pageSize?: number;
+}
+const { lang, countries, types, pageSize = 12 } = Astro.props;
+const ui = v17ui(lang) as Record<string, string>;
+const batch = countries.slice(0, pageSize);
+const contact = v17pageHref(lang, 'contact');
+const payload = countries.map((country) => ({
+  iso2: country.iso2,
+  name: country.name,
+  regionId: country.regionId,
+  regionLabel: country.regionLabel,
+  sectors: types.slice(0, 3).map((type) => ({ title: type.title, body: type.body, href: contact })),
+}));
+---
+<div class="partnerpathways">
+  <div>
+    <div class="countrygrid" id="partnerCountries" data-pagesize={pageSize}>
+      {batch.map((country) => (
+        <CountryCell iso2={country.iso2} name={country.name} regionLabel={country.regionLabel} />
+      ))}
+    </div>
+    <div class="pager" id="partnerPager"></div>
+  </div>
+  <div class="mapdetail" id="partnerCountryDetail" aria-live="polite">
+    <div class="eyebrow">{ui.selectedCountry}</div>
+    <p class="caption">{ui.countryPathwaysHint}</p>
+  </div>
+</div>
+<script type="application/json" id="partner-pathways-data" set:html={JSON.stringify({ openLocal: ui.openLocal ?? '', data: payload })}></script>

@@ -1,5 +1,12 @@
 ---
-import V16Layout from '../../layouts/V16Layout.astro';
+import V17Layout from '../../layouts/V17Layout.astro';
+import Page from '../../components/v17/pages/Home.astro';
+import { v17seo } from '../../lib/v17';
+
+const lang = 'zh' as const;
+const seo = v17seo(lang, 'home');
 ---
 
-<V16Layout lang="zh" pageKey="home" pageId="index" />
+<V17Layout lang={lang} page="home" title={seo.title} description={seo.description}>
+  <Page lang={lang} />
+</V17Layout>

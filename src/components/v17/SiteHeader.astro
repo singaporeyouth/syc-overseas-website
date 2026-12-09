@@ -1,0 +1,61 @@
+---
+/**
+ * V17 shared site header — institutional editorial identity.
+ * Real logo (/assets/syc-logo.png), five desktop areas, locale-aware links,
+ * mobile menu. No V15/V16 chrome is reused here.
+ */
+import {
+  v17desktopNav, v17nav, v17brand, v17shared, v17href, v17pageHref, t,
+  V17_LANGS, type V17Lang, type V17PageKey, V17_PAGE_ROUTES,
+} from '../../lib/v17';
+
+interface Props {
+  lang: V17Lang;
+  page: V17PageKey;
+}
+const { lang, page } = Astro.props;
+const nav = v17desktopNav(lang);
+const all = v17nav(lang);
+const brand = v17brand(lang) as Record<string, string>;
+const shared = v17shared(lang) as Record<string, any>;
+const navCta = shared.navCta ?? {};
+const ui = shared.ui ?? {};
+const contactLabel = t(lang, 'v17.contact', 'Contact');
+const LANG_LABEL: Record<string, string> = { en: 'English', zh: '中文', fr: 'Français', de: 'Deutsch', ru: 'Русский' };
+const route = V17_PAGE_ROUTES[page];
+const langHref = (target: string) => (target === 'en' ? route : `/${target}${route}`);
+const ctaHref = v17href(lang, String(navCta.href ?? '/contact/?topic=partnership'));
+---
+
+<a class="skip" href="#maincontent">{ui.skip ?? 'Skip to content'}</a>
+<div class="stripe"></div>
+<header class="siteheader" id="siteheader">
+  <div class="wrap headinner">
+    <a class="brand" href={v17pageHref(lang, 'home')} aria-label={brand.name ?? 'Singapore Youth Community'}>
+      <img src="/assets/syc-logo.png" alt={brand.name ?? 'Singapore Youth Community'} width="52" height="52" />
+      <span class="wordmark">Singapore Youth<br />Community</span>
+    </a>
+    <nav class="navlinks" aria-label={ui.menu ?? 'Main menu'}>
+      {nav.map((item) => (
+        <a href={item.href} aria-current={item.id === page ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <div class="headcontrols">
+      <label class="visually-hidden" for="language">{ui.language ?? 'Language'}</label>
+      <select class="lang" id="language" data-current={lang}>
+        {V17_LANGS.map((code) => (
+          <option value={code} data-href={langHref(code)} selected={code === lang}>
+            {LANG_LABEL[code] ?? code}
+          </option>
+        ))}
+      </select>
+      <a class="action solid" href={ctaHref}>{navCta.label ?? 'Partner with us'}<span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menubtn" id="menu" type="button" aria-label={ui.openMenu ?? 'Open menu'} aria-controls="mobilemenu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <nav class="mobilemenu" id="mobilemenu" aria-label={ui.menu ?? 'Main menu'}>
+    {all.map((item) => <a href={item.href}>{item.label}</a>)}
+    <a href={v17pageHref(lang, 'contact')}>{contactLabel}</a>
+    <a class="action solid" href={ctaHref}>{navCta.label ?? 'Partner with us'}<span class="arrow" aria-hidden="true">↗</span></a>
+  </nav>
+</header>

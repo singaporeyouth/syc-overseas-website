@@ -1,0 +1,74 @@
+---
+import { t, v17dataset, v17section, v17ui, type V17Lang } from '../../../lib/v17';
+import PageHead from '../PageHead.astro';
+import Section from '../Section.astro';
+import SectionHead from '../SectionHead.astro';
+import Closing from '../Closing.astro';
+
+interface Props {
+  lang: V17Lang;
+}
+const { lang } = Astro.props;
+const ui = v17ui(lang) as Record<string, string>;
+const hero = v17section(lang, 'about', 'about-hero') as any;
+const identity = v17section(lang, 'about', 'about-identity') as any;
+const mission = v17section(lang, 'about', 'about-mission') as any;
+const values = v17section(lang, 'about', 'about-values') as any;
+const method = v17section(lang, 'about', 'about-method') as any;
+const journey = v17section(lang, 'about', 'about-journey') as any;
+const chapters = v17dataset(lang, 'journey');
+const pad = (n: number) => `0${n}`;
+---
+<PageHead lang={lang} section={hero} index="01" art="about-art.svg" />
+
+<Section cls="white">
+  <SectionHead eyebrow={t(lang, 'v17.purpose')} title={identity.title} />
+  <div class="introgrid">
+    <div>
+      <div class="statement">{identity.lead}</div>
+      <p>{mission.items?.[0]?.body}</p>
+    </div>
+    <div class="inline-list">
+      {values.items?.map((item: any, index: number) => (
+        <div>
+          <strong>{pad(index + 1)}</strong>
+          <section>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </section>
+        </div>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<Section cls="pale">
+  <SectionHead eyebrow={method.eyebrow} title={method.title} />
+  <div class="method">
+    {method.items?.map((item: any, index: number) => (
+      <article>
+        <div class="num">{pad(index + 1)}</div>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+      </article>
+    ))}
+  </div>
+</Section>
+
+<Section cls="white">
+  <SectionHead eyebrow={journey.eyebrow} title={journey.title} />
+  <div class="journey">
+    {chapters.map((chapter: any) => (
+      <article>
+        <span class="date">{chapter.label}</span>
+        <h3>{chapter.title}</h3>
+        <p>{chapter.body}</p>
+        <a class="action" href={chapter.url} target="_blank" rel="noopener noreferrer">
+          {ui.readSource}<span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </article>
+    ))}
+  </div>
+</Section>
+
+<Closing lang={lang} section={v17section(lang, 'about', 'closing')} />

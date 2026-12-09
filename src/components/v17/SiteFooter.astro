@@ -1,0 +1,42 @@
+---
+/** V17 shared footer — same editorial identity and locale routing as the header. */
+import { v17nav, v17brand, v17shared, v17dataset, v17pageHref, t, type V17Lang } from '../../lib/v17';
+
+interface Props { lang: V17Lang }
+const { lang } = Astro.props;
+const nav = v17nav(lang);
+const brand = v17brand(lang) as Record<string, string>;
+const shared = v17shared(lang) as Record<string, any>;
+const footer = shared.footer ?? {};
+const routes = shared.contactRoutes ?? { general: 'contact@singaporeyouth.com', partnership: 'partner@singaporeyouth.com' };
+const platforms = v17dataset(lang, 'platforms');
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <div class="wordmark">Singapore Youth<br />Community</div>
+      <p>{brand.strapline}</p>
+      <p>{brand.positioning}</p>
+    </div>
+    <div>
+      <h3>{footer.explore ?? 'Explore'}</h3>
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href={v17pageHref(lang, 'contact')}>{t(lang, 'v17.contact', 'Contact')}</a>
+    </div>
+    <div>
+      <h3>{footer.connect ?? 'Connect'}</h3>
+      <a href={`mailto:${routes.general}`}>{routes.general}</a>
+      <a href={`mailto:${routes.partnership}`}>{routes.partnership}</a>
+      <h3 class="footsub">{footer.ecosystem ?? 'Ecosystem'}</h3>
+      {platforms.map((item: any) => (
+        <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a>
+      ))}
+    </div>
+    <div class="footbottom">
+      <span>{brand.copyright ?? brand.name} · {year}</span>
+      <span>{footer.disclaimer}</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,44 @@
+---
+import { v17shared, type V17Lang } from '../../lib/v17';
+
+interface Props {
+  lang: V17Lang;
+}
+const { lang } = Astro.props;
+const shared = v17shared(lang) as any;
+const c = shared.contactForm;
+const routes = shared.contactRoutes;
+---
+<form class="form" id="contactForm" novalidate>
+  <h3>{c.title}</h3>
+  <label for="topic">{c.topic}</label>
+  <select id="topic">
+    <option value="general">{c.general}</option>
+    <option value="partnership">{c.partnership}</option>
+  </select>
+  <p class="note" style="margin-bottom:16px">{c.to}: <b id="recipient">{routes.general}</b></p>
+  <div class="fieldrow">
+    <div>
+      <label for="name">{c.name}</label>
+      <input id="name" type="text" placeholder={c.namePlaceholder} required />
+    </div>
+    <div>
+      <label for="organisation">{c.organisation}</label>
+      <input id="organisation" type="text" placeholder={c.organisationPlaceholder} />
+    </div>
+  </div>
+  <label for="email">{c.email}</label>
+  <input id="email" type="email" placeholder={c.emailPlaceholder} />
+  <label for="subject">{c.subject}</label>
+  <input id="subject" type="text" placeholder={c.subjectPlaceholder} required />
+  <label for="message">{c.message}</label>
+  <textarea id="message" required placeholder={c.messagePlaceholder}></textarea>
+  <p class="note">{c.note}</p>
+  <p class="note" style="margin:8px 0 17px">{c.privacyNote}</p>
+  <div class="actionrow">
+    <button type="submit" class="action solid">{c.openDraft}</button>
+    <button type="button" id="copy" class="action secondary">{c.copyDraft}</button>
+  </div>
+  <output id="formStatus" aria-live="polite"></output>
+  <pre id="plainDraft" class="plaindraft"></pre>
+</form>

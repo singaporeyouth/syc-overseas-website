@@ -1,0 +1,50 @@
+---
+import { t, v17pageHref, v17ui, type V17Lang } from '../../lib/v17';
+
+interface Props {
+  lang: V17Lang;
+  countries: any[];
+  pageSize?: number;
+}
+const { lang, countries, pageSize = 9 } = Astro.props;
+const ui = v17ui(lang) as Record<string, string>;
+const batch = countries.slice(0, pageSize);
+const contactHref = v17pageHref(lang, 'contact');
+---
+<div class="directory-title">
+  <h2>{t(lang, 'v17.team')}</h2>
+  <span class="caption" id="count" aria-live="polite">
+    {String(ui.resultRange ?? '').replace('{start}', countries.length ? '1' : '0').replace('{end}', String(Math.min(pageSize, countries.length))).replace('{total}', String(countries.length))}
+  </span>
+</div>
+<div id="directory" class="teamlist" data-pagesize={pageSize}>
+  {batch.map((country) => (
+    <article class="teamrow" data-code={country.iso2} data-region={country.regionId}>
+      <div class="countryid">
+        <span class="code">{country.iso2}</span>
+        <div>
+          <h3>{country.name}</h3>
+          <p class="caption">{country.regionLabel}</p>
+        </div>
+      </div>
+      {country.memberCount > 0 ? (
+        <div class="rosterlines">
+          {country.members.map((member: any) => (
+            <div class="slot">
+              <p class="name">{member.name}</p>
+              <p class="role">{member.role}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div>
+          <p class="note">{ui.countryTeamPending}</p>
+          <a class="action" href={`${contactHref}?country=${country.iso2}`}>
+            {ui.enquireCountry}<span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      )}
+    </article>
+  ))}
+</div>
+<div id="pager" class="pager"></div>

@@ -1,56 +1,25 @@
 ---
-/**
- * V9 404 page — same V9 shell as the rest of the site so the not-found state matches
- * the live design. Copy is reused verbatim from the existing site i18n strings
- * (notfound.title / notfound.body / notfound.back); no new content is written.
- */
-import '../styles/v9.css';
-import '../styles/v9-additions.css';
-import SEO from '../components/SEO.astro';
-import V9Header from '../components/v9/V9Header.astro';
-import V9Footer from '../components/v9/V9Footer.astro';
-import { t } from '../i18n/ui';
-
+/** V17 not-found page — same shared visual system as the eight main pages. */
+import V17Layout from '../layouts/V17Layout.astro';
+import Section from '../components/v17/Section.astro';
+import '../styles/v17.css';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <link rel="icon" href="/assets/syc-logo.png" type="image/png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <SEO
-      lang="en"
-      title="Page Not Found — SYC"
-      description={t('en', 'notfound.body')}
-      pageId="404"
-    />
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <V9Header lang="en" path={Astro.url.pathname} />
-    <main id="main">
-      <section class="section">
-        <div class="wrap">
-          <p class="eyebrow">404</p>
-          <h1>{t('en', 'notfound.title')}</h1>
-          <p class="lead">{t('en', 'notfound.body')}</p>
-          <div class="actions">
-            <a class="btn primary" href="/">{t('en', 'notfound.back')} <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </section>
-    </main>
-    <V9Footer lang="en" />
-    <script>
-      import '../scripts/v9-client';
-    </script>
-  </body>
-</html>
+<V17Layout
+  lang="en"
+  page="home"
+  title="Page Not Found — Singapore Youth Community"
+  description="This page could not be found. Return to Singapore Youth Community to continue exploring programmes, network and partnerships."
+>
+  <Section>
+    <div class="wrap">
+      <div class="eyebrow">404</div>
+      <h1>This page is not part of the current site.</h1>
+      <p class="lead">The link may be outdated, or the page may have moved during the V17 rebuild. The eight principal sections are all still available.</p>
+      <div class="actionrow">
+        <a class="action solid" href="/">Back to home<span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="action secondary" href="/contact/">Contact the team</a>
+      </div>
+    </div>
+  </Section>
+</V17Layout>

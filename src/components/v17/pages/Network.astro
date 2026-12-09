@@ -1,0 +1,34 @@
+---
+import { t, v17Countries, v17pageHref, v17section, v17ui, type V17Lang } from '../../../lib/v17';
+import PageHead from '../PageHead.astro';
+import Section from '../Section.astro';
+import Controls from '../Controls.astro';
+import MapField from '../MapField.astro';
+import Directory from '../Directory.astro';
+import Closing from '../Closing.astro';
+
+interface Props {
+  lang: V17Lang;
+}
+const { lang } = Astro.props;
+const ui = v17ui(lang) as Record<string, string>;
+const hero = v17section(lang, 'network', 'network-hero') as any;
+const countries = v17Countries(lang);
+---
+<PageHead lang={lang} section={hero} index="02" slim />
+
+<Section cls="white compact">
+  <div class="actionrow">
+    <a class="action" href={v17pageHref(lang, 'teams')}>
+      {t(lang, 'v17.team')}<span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <Controls lang={lang} />
+  <MapField lang={lang} countries={countries} />
+  <p class="note mapnote">{ui.networkNotice}</p>
+  <div style="margin-top:42px">
+    <Directory lang={lang} countries={countries} pageSize={12} title={ui.allCountries} />
+  </div>
+</Section>
+
+<Closing lang={lang} section={v17section(lang, 'network', 'closing')} />

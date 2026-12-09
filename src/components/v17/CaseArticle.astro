@@ -1,0 +1,39 @@
+---
+import { v17storyFile, v17ui, v17href, type V17Lang } from '../../lib/v17';
+
+interface Props {
+  lang: V17Lang;
+  item: any;
+}
+const { lang, item } = Astro.props;
+const ui = v17ui(lang) as Record<string, string>;
+const caption = ui.illustration ?? 'Illustration';
+---
+<article class="casearticle" id={`case-${item.id}`} data-kind={item.kind}>
+  <figure>
+    <img src={v17storyFile(item.id)} alt={caption} decoding="async" />
+    <figcaption>{caption}</figcaption>
+  </figure>
+  <div>
+    <div class="meta">{item.statusLabel} · {item.dateLabel}</div>
+    <h3>{item.title}</h3>
+    <p class="caption" style="margin-bottom:14px">{item.location}</p>
+    <p>{item.summary}</p>
+    <details>
+      <summary>{ui.expand ?? 'Show details'}</summary>
+      <div class="storybody">
+        <h4>{ui.context}</h4>
+        <p>{item.context}</p>
+        <h4>{ui.role}</h4>
+        <p>{item.role}</p>
+        <h4>{ui.next}</h4>
+        <p>{item.next}</p>
+        {item.sourceUrl && (
+          <a class="action" href={v17href(lang, item.sourceUrl)} target="_blank" rel="noopener noreferrer">
+            {item.sourceLabel ?? ui.readSource}<span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    </details>
+  </div>
+</article>

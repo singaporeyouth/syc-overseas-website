@@ -1,0 +1,27 @@
+---
+import { v17href, type V17Lang } from '../../lib/v17';
+
+interface Props {
+  lang: V17Lang;
+  section: any;
+}
+const { lang, section } = Astro.props;
+const cta = (section?.ctas ?? [])[0];
+---
+{section && (
+  <section class="closing">
+    <div class="wrap">
+      <div>
+        {section.eyebrow && <div class="eyebrow">{section.eyebrow}</div>}
+        <h2 set:html={section.title} />
+      </div>
+      <div class="actionrow">
+        {cta && (
+          <a class="action whitebutton" href={v17href(lang, cta.href)}>
+            {cta.label}<span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+)}

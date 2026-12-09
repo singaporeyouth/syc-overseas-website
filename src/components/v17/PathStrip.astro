@@ -1,0 +1,27 @@
+---
+import { v17href, type V17Lang } from '../../lib/v17';
+
+interface Props {
+  lang: V17Lang;
+  items: any[];
+}
+const { lang, items } = Astro.props;
+const pad = (n: number) => `0${n}`;
+---
+<div class="pathstrip">
+  {items.map((item, index) => (
+    <article class="pathrow">
+      <span class="num">{pad(index + 1)}</span>
+      <div>
+        {item.eyebrow && <div class="eyebrow">{item.eyebrow}</div>}
+        <h3>{item.title}</h3>
+      </div>
+      <p>{item.body}</p>
+      {item.cta && (
+        <a class="action" href={v17href(lang, item.cta.href)}>
+          {item.cta.label}<span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      )}
+    </article>
+  ))}
+</div>

@@ -1,0 +1,32 @@
+---
+import { v17ui, type V17Lang } from '../../lib/v17';
+
+interface Props {
+  lang: V17Lang;
+  section: any;
+  index: string;
+  art?: string;
+  slim?: boolean;
+  blue?: boolean;
+  title?: string;
+}
+const { lang, section, index, art = '', slim = false, blue = false, title } = Astro.props;
+const ui = v17ui(lang) as Record<string, string>;
+const heading = title ?? section?.title ?? '';
+---
+<section class:list={['pagehead', { split: Boolean(art), slim, blue }]}>
+  <div class="wrap">
+    <div>
+      <div class="pageindex">SYC / {index}</div>
+      {section?.eyebrow && <div class="eyebrow">{section.eyebrow}</div>}
+      <h1 set:html={heading} />
+      {section?.lead && <p class="lead">{section.lead}</p>}
+    </div>
+    {art && (
+      <figure>
+        <img src={`/assets/v17/${art}`} alt={ui.illustration ?? 'Illustration'} decoding="async" />
+        <figcaption>{ui.illustration ?? 'Illustration'}</figcaption>
+      </figure>
+    )}
+  </div>
+</section>

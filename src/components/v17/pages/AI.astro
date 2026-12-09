@@ -1,0 +1,47 @@
+---
+import { t, v17section, type V17Lang } from '../../../lib/v17';
+import PageHead from '../PageHead.astro';
+import Section from '../Section.astro';
+import SectionHead from '../SectionHead.astro';
+import TopicRail from '../TopicRail.astro';
+import PathStrip from '../PathStrip.astro';
+import Closing from '../Closing.astro';
+
+interface Props {
+  lang: V17Lang;
+}
+const { lang } = Astro.props;
+const hero = v17section(lang, 'ai', 'ai-hero') as any;
+const areas = v17section(lang, 'ai', 'ai-areas') as any;
+const responsible = v17section(lang, 'ai', 'ai-responsible') as any;
+const participate = v17section(lang, 'ai', 'ai-participate') as any;
+const pad = (n: number) => `0${n}`;
+---
+<PageHead lang={lang} section={hero} index="03" art="ai-art.svg" blue />
+
+<Section cls="white">
+  <SectionHead eyebrow={areas.eyebrow} title={areas.title} lead={areas.lead} />
+  <TopicRail lang={lang} items={areas.items} id="ai" />
+</Section>
+
+<Section cls="pale compact">
+  <SectionHead eyebrow={responsible.eyebrow} title={responsible.title} />
+  <div class="inline-list">
+    {responsible.items?.map((item: any, index: number) => (
+      <div>
+        <strong>{pad(index + 1)}</strong>
+        <section>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </section>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<Section cls="white">
+  <SectionHead eyebrow={t(lang, 'v17.pathways')} title={participate.title} />
+  <PathStrip lang={lang} items={participate.items} />
+</Section>
+
+<Closing lang={lang} section={v17section(lang, 'ai', 'closing')} />

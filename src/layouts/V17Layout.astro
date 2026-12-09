@@ -1,0 +1,96 @@
+---
+/**
+ * V17 layout — the only stylesheet loaded is src/styles/v17.css.
+ * No V15 or V16 CSS, components or client scripts are imported anywhere here,
+ * so the new institutional system applies to all eight pages and five locales.
+ */
+import SEO from '../components/SEO.astro';
+import SiteHeader from '../components/v17/SiteHeader.astro';
+import SiteFooter from '../components/v17/SiteFooter.astro';
+import {
+  v17ui, v17shared, v17ClientCountries, v17section, v17pageHref, v17partTypes,
+  type V17Lang, type V17PageKey,
+} from '../lib/v17';
+import type { Lang } from '../i18n/ui';
+import '../styles/v17.css';
+
+interface Props {
+  lang: V17Lang;
+  page: V17PageKey;
+  title: string;
+  description: string;
+  image?: string;
+}
+const { lang, page, title, description, image = '/assets/syc-logo.png' } = Astro.props;
+
+const PAGE_ID: Record<V17PageKey, string> = {
+  home: 'index', about: 'about', network: 'network', teams: 'people',
+  ai: 'ai', work: 'impact', partners: 'partnerships', contact: 'contact',
+};
+
+const shared = v17shared(lang) as any;
+const rails: Record<string, any[]> = {};
+const agenda = v17section(lang, 'home', 'home-agenda');
+if (agenda?.items) rails['agenda'] = agenda.items;
+const areas = v17section(lang, 'ai', 'ai-areas');
+if (areas?.items) rails['areas'] = areas.items;
+const types = v17partTypes(lang);
+if (types?.length) rails['partner'] = types;
+
+const contactForm = shared.contactForm;
+const contact = {
+  routes: shared.contactRoutes,
+  areas: shared.contactAreas,
+  templates: {
+    general: contactForm.subjectGeneral,
+    partnership: contactForm.subjectPartnership,
+    area: contactForm.subjectArea,
+    areaGeneral: contactForm.subjectAreaGeneral,
+    country: contactForm.countrySubject,
+  },
+  labels: {
+    name: contactForm.name,
+    organisation: contactForm.organisation,
+    email: contactForm.email,
+    to: contactForm.to,
+    subject: contactForm.subject,
+  },
+  copy: { success: contactForm.copySuccess, error: contactForm.copyError },
+};
+
+const runtime = {
+  lang,
+  page,
+  ui: v17ui(lang),
+  countries: v17ClientCountries(lang),
+  rails,
+  contact,
+  routes: {
+    network: v17pageHref(lang, 'network'),
+    teams: v17pageHref(lang, 'teams'),
+    partners: v17pageHref(lang, 'partners'),
+    work: v17pageHref(lang, 'work'),
+    contact: v17pageHref(lang, 'contact'),
+    impact: v17pageHref(lang, 'work'),
+  },
+};
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO lang={lang as Lang} title={title} description={description} pageId={PAGE_ID[page]} image={image} />
+    <link rel="alternate icon" href="/assets/syc-logo.png" />
+  </head>
+  <body class:list={[`v17`, `page-${page}`]}>
+    <SiteHeader lang={lang} page={page} />
+    <main id="maincontent"><slot /></main>
+    <SiteFooter lang={lang} />
+    <script type="application/json" id="v17-runtime" set:html={JSON.stringify(runtime)}></script>
+    <script>
+      import '../scripts/v17-client';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+---
+import { v17regions, v17ui, type V17Lang } from '../../lib/v17';
+
+interface Props {
+  lang: V17Lang;
+  team?: boolean;
+}
+const { lang, team = false } = Astro.props;
+const ui = v17ui(lang) as Record<string, string>;
+const regions = v17regions(lang);
+const placeholder = team ? (ui.searchTeam ?? 'Search country, name or role') : (ui.searchCountry ?? 'Search country or region');
+---
+<div class="controls">
+  <label class="sr" for="search">{placeholder}</label>
+  <input id="search" type="search" placeholder={placeholder} autocomplete="off" />
+  <label class="sr" for="region">{ui.allRegions}</label>
+  <select id="region">
+    <option value="">{ui.allRegions}</option>
+    {regions.map((region) => <option value={region.id}>{region.label}</option>)}
+  </select>
+  <button id="clear" type="button" class="quiet">{ui.clear}</button>
+</div>

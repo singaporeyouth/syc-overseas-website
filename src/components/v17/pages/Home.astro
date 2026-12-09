@@ -1,0 +1,132 @@
+---
+import {
+  t, v17Countries, v17href, v17pageHref, v17regions, v17shared, v17ui, v17section,
+  v17dataset, word, type V17Lang,
+} from '../../../lib/v17';
+import Section from '../Section.astro';
+import SectionHead from '../SectionHead.astro';
+import StorySpread from '../StorySpread.astro';
+import TopicRail from '../TopicRail.astro';
+import MapField from '../MapField.astro';
+import PathStrip from '../PathStrip.astro';
+import Closing from '../Closing.astro';
+
+interface Props {
+  lang: V17Lang;
+}
+const { lang } = Astro.props;
+const ui = v17ui(lang) as Record<string, string>;
+const hero = v17section(lang, 'home', 'home-hero') as any;
+const agenda = v17section(lang, 'home', 'home-agenda') as any;
+const ai = v17section(lang, 'home', 'home-ai') as any;
+const paths = v17section(lang, 'home', 'participation-pathways') as any;
+const metrics = v17dataset(lang, 'metrics');
+const cases = v17dataset(lang, 'cases');
+const regions = v17regions(lang);
+const countries = v17Countries(lang);
+const heroTitle = lang === 'en' ? 'A generation<br><em>without borders.</em>' : hero.title;
+---
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">{t(lang, 'v17.brand')}</div>
+      <h1 set:html={heroTitle} />
+      <p class="lead">{t(lang, 'v17.intro')}</p>
+      <div class="actionrow">
+        {hero.ctas?.[0] && (
+          <a class="action solid" href={v17href(lang, hero.ctas[0].href)}>
+            {hero.ctas[0].label}<span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        )}
+        {hero.ctas?.[1] && (
+          <a class="action" href={v17href(lang, hero.ctas[1].href)}>
+            {hero.ctas[1].label}<span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+      <div class="hero-tools">
+        <button type="button" id="motion" class="quiet" aria-pressed="false">{t(lang, 'v17.pause')}</button>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="/assets/v17/global-art.svg" alt={ui.illustration} decoding="async" />
+      <svg class="orbit" viewBox="0 0 800 800" aria-hidden="true">
+        <path d="M50 560Q325 25 735 268" fill="none" stroke="#F5C24F" stroke-width="5"></path>
+        <path d="M42 313Q380 760 753 165" fill="none" stroke="#0056B3" stroke-width="3"></path>
+        <circle class="pulse" cx="641" cy="450" r="11" fill="#FA744B" stroke="white" stroke-width="3"></circle>
+      </svg>
+      <div class="artmarker">
+        <label class="caption" for="heroRegion">{ui.allRegions}</label>
+        <select id="heroRegion" aria-label={ui.allRegions}>
+          {regions.map((region) => <option value={region.id}>{region.label}</option>)}
+        </select>
+        <div id="heroRegionInfo" aria-live="polite"></div>
+        <a class="action" id="heroRegionLink" href={v17pageHref(lang, 'network')}>
+          {t(lang, 'v17.openNetwork')}<span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <span class="caption">{ui.illustration}</span>
+    </div>
+  </div>
+</section>
+
+<section class="metricstrip">
+  <div class="wrap">
+    <div class="metricgrid">
+      {metrics.map((metric: any) => (
+        <div><strong>{metric.value}</strong><span>{metric.label}</span></div>
+      ))}
+    </div>
+    <p class="note">{v17shared(lang).metricNote}</p>
+  </div>
+</section>
+
+<Section cls="white">
+  <SectionHead eyebrow={word(lang, 'v15', 'globalStories')} title={t(lang, 'v17.stories')}>
+    <a slot="right" class="action" href={v17pageHref(lang, 'work')}>
+      {word(lang, 'v15', 'storiesCTA')}<span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </SectionHead>
+  <StorySpread lang={lang} cases={cases} />
+</Section>
+
+<Section cls="">
+  <SectionHead eyebrow={t(lang, 'v17.purpose')} title={agenda.title} />
+  <TopicRail lang={lang} items={agenda.items} id="agenda" />
+</Section>
+
+<section class="thematic blue">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">{ai.eyebrow}</div>
+      <h2>{ai.title}</h2>
+      <p class="lead">{ai.lead}</p>
+      {ai.cta && (
+        <a class="action whitebutton" href={v17href(lang, ai.cta.href)}>
+          {ai.cta.label}<span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
+    <figure>
+      <img src="/assets/v17/ai-art.svg" alt={ui.illustration} decoding="async" />
+      <figcaption>{ui.illustration}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<Section cls="white compact">
+  <SectionHead eyebrow={t(lang, 'v17.network')} title={t(lang, 'v17.networkTitle')}>
+    <a slot="right" class="action" href={v17pageHref(lang, 'network')}>
+      {t(lang, 'v17.openNetwork')}<span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </SectionHead>
+  <MapField lang={lang} countries={countries} />
+  <p class="note mapnote">{ui.networkNotice}</p>
+</Section>
+
+<Section cls="">
+  <SectionHead eyebrow={t(lang, 'v17.pathways')} title={paths.title} />
+  <PathStrip lang={lang} items={paths.items} />
+</Section>
+
+<Closing lang={lang} section={v17section(lang, 'home', 'closing')} />

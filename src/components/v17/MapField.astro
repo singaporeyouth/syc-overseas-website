@@ -1,0 +1,45 @@
+---
+import { v17ui, v17pageHref, type V17Lang } from '../../lib/v17';
+
+interface Props {
+  lang: V17Lang;
+  countries: any[];
+  selected?: string;
+}
+const { lang, countries, selected = 'SG' } = Astro.props;
+const ui = v17ui(lang) as Record<string, string>;
+const current = countries.find((country) => country.iso2 === selected) ?? countries[0];
+const teamsHref = v17pageHref(lang, 'teams');
+---
+<div class="maplayout" id="maplayout">
+  <div class="mapbox">
+    <div class="mapcanvas">
+      <img src="/assets/v17/world.svg" alt={ui.mapAlt ?? 'World map'} decoding="async" />
+      {countries.map((country) => (
+        <button
+          class="pin"
+          data-country={country.iso2}
+          type="button"
+          title={country.name}
+          aria-label={String(ui.selectCountry ?? 'Select {country}').replace('{country}', country.name)}
+          style={`left:${(((country.lon + 180) / 360) * 100).toFixed(3)}%;top:${(((84 - country.lat) / 170) * 100).toFixed(3)}%`}
+        ></button>
+      ))}
+    </div>
+    <p class="caption">{ui.mapLegend ?? ''}</p>
+  </div>
+  <div class="mapdetail" id="mapDetail" aria-live="polite">
+    {current && (
+      <>
+        <div class="eyebrow">{ui.selectedCountry}</div>
+        <span class="code">{current.iso2}</span>
+        <h3>{current.name}</h3>
+        <span class="caption">{current.regionLabel}</span>
+        <p>{ui.countryTeamPending}</p>
+        <a class="action" href={`${teamsHref}?country=${current.iso2}`}>
+          {ui.viewTeam}<span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </>
+    )}
+  </div>
+</div>
