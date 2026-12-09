@@ -1,0 +1,309 @@
+---
+/**
+ * V16 immersive home page.
+ *
+ * Structure follows render-plan.json (immersive-hero, participation-image-paths,
+ * interactive-network, selected-stories, youth-ai-feature, partnership-invitation).
+ * All imagery is concept material from the V16 package and is labelled as such;
+ * the site logo, positioning line, network data and member publishing rules keep
+ * coming from the approved shared data layer.
+ */
+import { asV15Lang, getV15, sect, dataset, ctaLink, v15Href, V15_PAGE_ROUTES } from '../../lib/v15';
+import { getV16, v16 } from '../../lib/v16';
+import MapField from '../v15/MapField.astro';
+import Story from '../v15/Story.astro';
+import OrbitArt from './OrbitArt.astro';
+
+const code = asV15Lang(Astro.props.lang);
+const content = getV15(code);
+const pack = getV16(code);
+
+const hero = sect(content, 'home', 'home-hero');
+const agenda = sect(content, 'home', 'home-agenda');
+const pathways = sect(content, 'home', 'participation-pathways');
+const network = sect(content, 'home', 'home-network');
+const action = sect(content, 'home', 'home-action');
+const ai = sect(content, 'home', 'home-ai');
+const partners = sect(content, 'home', 'home-partners');
+const closing = sect(content, 'home', 'closing');
+
+/** Split a headline so the closing phrase can carry the mint accent. */
+function splitHeadline(line: string): { head: string; tail: string } {
+  const clean = line.trim();
+  const words = clean.split(/\s+/);
+  if (words.length >= 4) {
+    return { head: words.slice(0, words.length - 2).join(' '), tail: words.slice(-2).join(' ') };
+  }
+  if (words.length >= 2) {
+    return { head: words[0], tail: words.slice(1).join(' ') };
+  }
+  const cut = Math.max(1, Math.round(clean.length * 0.55));
+  return { head: clean.slice(0, cut), tail: clean.slice(cut) };
+}
+
+const headline = splitHeadline(v16(pack, 'heroLine') || hero.title);
+
+const sceneImages = [
+  '/assets/v16/hero-concept.webp',
+  '/assets/v16/event-exhibition.webp',
+  '/assets/v16/event-stage.webp',
+];
+
+const agendaItems: any[] = agenda.items ?? [];
+const scenes = agendaItems.slice(0, 3).map((item: any, i: number) => ({
+  id: item.id ?? `scene-${i + 1}`,
+  number: String(i + 1).padStart(2, '0'),
+  title: item.title,
+  body: item.body ?? item.lead ?? '',
+  href: ctaLink(code, item.cta)?.href ?? v15Href(code, V15_PAGE_ROUTES.network),
+  label: ctaLink(code, item.cta)?.label ?? v16(pack, 'openLocal'),
+  image: sceneImages[i % sceneImages.length],
+}));
+
+const metrics: any[] = dataset(content, 'metrics') ?? [];
+const countriesMetric = metrics[0];
+const reachMetric = metrics[1];
+
+const pathImages = [
+  '/assets/v16/community-concept.webp',
+  '/assets/v16/about-concept.webp',
+  '/assets/v16/ai-concept.webp',
+];
+const pathItems = (pathways.items ?? []).slice(0, 3).map((item: any, i: number) => ({
+  title: item.title,
+  body: item.body ?? '',
+  cta: ctaLink(code, item.cta),
+  image: pathImages[i % pathImages.length],
+}));
+
+const cases: any[] = dataset(content, 'cases') ?? [];
+const featured = cases[0];
+const secondary = cases.slice(1, 3);
+
+const heroAction = ctaLink(code, { label: v16(pack, 'heroAction'), href: '/network/' });
+const heroSecondary = ctaLink(code, { label: v16(pack, 'heroSecondary'), href: '/impact/' });
+const networkCta = ctaLink(code, network.cta);
+const aiCta = ctaLink(code, ai.cta);
+const partnerCta = ctaLink(code, partners.cta);
+const teamsCta = { label: v16(pack, 'teamsCTA'), href: v15Href(code, V15_PAGE_ROUTES.teams) };
+const closingCtas = (closing.ctas ?? []).map((c: any) => ctaLink(code, c)).filter(Boolean);
+
+const heroPayload = {
+  reduceMotion: v16(pack, 'reducedMotion'),
+  pause: v16(pack, 'pauseMotion'),
+  resume: v16(pack, 'resumeMotion'),
+  selected: v16(pack, 'selectedTheme'),
+  scenes: scenes.map(({ number, title, body, image, href, label }: any) => ({
+    number,
+    title,
+    body,
+    image,
+    href,
+    label,
+  })),
+};
+---
+
+<section class="immersive-hero" id="hero" data-hero>
+  <div class="hero-stage">
+    <img
+      class="stage-photo"
+      src={scenes[0]?.image ?? '/assets/v16/hero-concept.webp'}
+      alt={v16(pack, 'heroAlt')}
+      width="1600"
+      height="1100"
+      data-stage-photo
+      fetchpriority="high"
+    />
+    <div class="stage-shade"></div>
+    <OrbitArt id="home" />
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-message">
+      <span class="hero-kicker">{hero.eyebrow}</span>
+      <h1>{headline.head} <em>{headline.tail}</em></h1>
+      <p class="hero-lead">{v16(pack, 'heroLead')}</p>
+      <div class="actions">
+        {
+          heroAction && (
+            <a class="button electric" href={heroAction.href}>
+              {heroAction.label}
+            </a>
+          )
+        }
+        {
+          heroSecondary && (
+            <a class="button ghost" href={heroSecondary.href}>
+              {heroSecondary.label}
+            </a>
+          )
+        }
+      </div>
+      <div class="hero-numbers">
+        {
+          countriesMetric && (
+            <div>
+              <strong>{countriesMetric.value}</strong>
+              <span>{countriesMetric.label}</span>
+            </div>
+          )
+        }
+        {
+          reachMetric && (
+            <div>
+              <strong>{reachMetric.value}</strong>
+              <span>{reachMetric.label}</span>
+            </div>
+          )
+        }
+      </div>
+      <div class="theme-tabs" role="group" aria-label={v16(pack, 'heroScene')}>
+        {
+          scenes.map((scene: any, i: number) => (
+            <button
+              class="scene-tab"
+              type="button"
+              data-scene={i}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              aria-controls="hero-message-panel"
+            >
+              <span class="scene-no">{scene.number}</span>
+              <span>{scene.title}</span>
+            </button>
+          ))
+        }
+      </div>
+      <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">
+        {v16(pack, 'pauseMotion')}
+      </button>
+      <p class="hero-disclosure">{v16(pack, 'photoNote')}</p>
+    </div>
+    <aside class="hero-aside">
+      <div class="hero-annotation" id="hero-message-panel" aria-live="polite">
+        <span class="scene-no" data-scene-no>{scenes[0]?.number}</span>
+        <h3 data-scene-title>{scenes[0]?.title}</h3>
+        <p data-scene-body>{scenes[0]?.body}</p>
+        <a class="textlink" href={scenes[0]?.href} data-scene-link>{scenes[0]?.label}</a>
+      </div>
+      <p class="story-note">{v16(pack, 'initiativeNote')}</p>
+    </aside>
+  </div>
+</section>
+
+<section class="band home-intro">
+  <div class="wrap">
+    <div class="mission-head">
+      <div>
+        <span class="overline">{pathways.eyebrow}</span>
+        <h2>{v16(pack, 'themeHeading')}</h2>
+      </div>
+      <p>{v16(pack, 'themeLead')}</p>
+    </div>
+    <div class="paths-editorial">
+      {
+        pathItems.map((item: any, i: number) => (
+          <article class={`picture-path${i === 0 ? ' picture-path-lead' : ''}`}>
+            <img src={item.image} alt={v16(pack, 'photoNote')} width="900" height="1200" loading="lazy" />
+            <div class="picture-shade" />
+            <div class="picture-copy">
+              <span class="overline">{pathways.eyebrow}</span>
+              <h3>{item.title}</h3>
+              {item.cta && (
+                <a class="button electric" href={item.cta.href}>
+                  {item.cta.label}
+                </a>
+              )}
+            </div>
+            <span class="picture-caption">{v16(pack, 'photoNote')}</span>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band network-showcase">
+  <div class="wrap">
+    <div class="mission-head">
+      <div>
+        <span class="overline">{network.eyebrow}</span>
+        <h2>{v16(pack, 'networkHeading')}</h2>
+      </div>
+      <p>{v16(pack, 'networkLead')}</p>
+    </div>
+    <MapField lang={code} />
+    <div class="region-links">
+      <a href={v15Href(code, V15_PAGE_ROUTES.network)}>{networkCta?.label ?? '36+ countries'} <span aria-hidden="true">→</span></a>
+      <a href={teamsCta.href}>{teamsCta.label} <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="story-note">{v16(pack, 'networkNote')}</p>
+  </div>
+</section>
+
+<section class="band story-header">
+  <div class="wrap">
+    <span class="overline">{action.eyebrow}</span>
+    <h2>{v16(pack, 'storyHeading')}</h2>
+    <p>{v16(pack, 'storyLead')}</p>
+    <div class="storygrid v16-stories">
+      {featured && <Story lang={code} item={featured} />}
+      <div class="story-side">
+        {secondary.map((item) => <Story lang={code} item={item} variant="small" />)}
+        {
+          action.cta && (
+            <a class="textlink" href={ctaLink(code, action.cta)?.href ?? '#'}>
+              {ctaLink(code, action.cta)?.label}
+            </a>
+          )
+        }
+      </div>
+    </div>
+    <p class="story-note">{v16(pack, 'initiativeNote')}</p>
+  </div>
+</section>
+
+<section class="band future-band">
+  <div class="wrap ai-feature-v16">
+    <div>
+      <span class="overline">Youth &amp; AI</span>
+      <h2>{v16(pack, 'aiHeading')}</h2>
+      <p>{v16(pack, 'aiLead')}</p>
+      {
+        aiCta && (
+          <div class="actions">
+            <a class="button electric" href={aiCta.href}>
+              {aiCta.label}
+            </a>
+          </div>
+        )
+      }
+    </div>
+    <div class="ai-globe-art">
+      <img src="/assets/v16/ai-concept.webp" alt={v16(pack, 'photoNote')} width="1200" height="900" loading="lazy" />
+      <OrbitArt id="home-ai" className="orbit-art orbit-art-inline" />
+    </div>
+  </div>
+</section>
+
+<section class="band dark-band partner-banner">
+  <div class="wrap">
+    <div>
+      <span class="overline">{partners.eyebrow}</span>
+      <h2>{v16(pack, 'partnerHeading')}</h2>
+      <p>{v16(pack, 'partnerLead')}</p>
+      <p class="story-note">{v16(pack, 'proofNote')}</p>
+    </div>
+    <div class="actions">
+      {
+        partnerCta && (
+          <a class="button electric" href={partnerCta.href}>
+            {partnerCta.label}
+          </a>
+        )
+      }
+      {closingCtas[0] && <a class="button ghost" href={closingCtas[0].href}>{closingCtas[0].label}</a>}
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="v16-hero-data" set:html={JSON.stringify(heroPayload)} />

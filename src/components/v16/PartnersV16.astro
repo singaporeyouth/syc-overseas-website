@@ -1,0 +1,264 @@
+---
+/**
+ * V16 Partnerships page.
+ *
+ * render-plan order: partner-mast → announced-collaborations → six-sector-explorer →
+ * 36-country-proposed-pathways → collaboration-process → contact-cta.
+ *
+ * Publishing rules (03_合作生态与数据发布规则.md):
+ *  - announced collaborations come only from the approved partners dataset (with sourceUrl);
+ *  - the six sectors and the 36-country entries are *proposed pathways* (`status: proposed_pathway`);
+ *  - outreach prospects in data/outreach-prospects.INTERNAL_ONLY.* are never imported here,
+ *    so they cannot reach the public bundle.
+ */
+import { asV15Lang, getV15, sect, dataset, ctaLink, v15Href } from '../../lib/v15';
+import { getV16, v16, v16Sectors } from '../../lib/v16';
+import { networkCountries, countryName, regionLabel } from '../../lib/v9';
+import SectionHead from '../v15/SectionHead.astro';
+import OrbitArt from './OrbitArt.astro';
+
+const code = asV15Lang(Astro.props.lang);
+const content = getV15(code);
+const pack = getV16(code);
+
+const hero = sect(content, 'partners', 'partners-hero');
+const confirmed = sect(content, 'partners', 'partners-confirmed');
+const process = sect(content, 'partners', 'partners-process');
+const closing = sect(content, 'partners', 'partners-cta');
+
+const sectors = v16Sectors(pack).map((item) => ({
+  id: item.id,
+  title: item.title,
+  body: item.body,
+  cta: ctaLink(code, item.cta),
+}));
+const sectorTitle = new Map(sectors.map((s) => [s.id, s.title]));
+
+const byIso = new Map(networkCountries.map((c) => [c.iso2.toUpperCase(), c]));
+
+const pathways = pack.pathways
+  .map((row) => {
+    const country = byIso.get(row.countryId.toUpperCase());
+    if (!country) return null;
+    return {
+      iso2: country.iso2,
+      name: countryName(country, code),
+      regionId: country.regionId,
+      region: regionLabel(content, country.regionId),
+      lat: country.lat,
+      lon: country.lon,
+      sector: row.sector,
+      sectorLabel: sectorTitle.get(row.sector) ?? row.sector,
+      status: 'proposed_pathway',
+      contactHref: v15Href(code, `/contact/?topic=partnership&area=${row.sector}&country=${country.iso2}`),
+      teamHref: v15Href(code, `/people/?country=${country.iso2}`),
+    };
+  })
+  .filter(Boolean) as any[];
+
+const regions = Array.from(new Map(pathways.map((p) => [p.regionId, p.region])).entries()).map(
+  ([id, label]) => ({ id, label }),
+);
+
+const partners: any[] = dataset(content, 'partners') ?? [];
+const SOURCE_LABEL: Record<string, string> = {
+  en: 'Source',
+  zh: '来源',
+  fr: 'Source',
+  de: 'Quelle',
+  ru: 'Источник',
+};
+const heroCta = ctaLink(code, closing.ctas?.[0]);
+const closingSecondary = ctaLink(code, closing.ctas?.[1]);
+
+const payload = {
+  sectors,
+  pathways,
+  labels: {
+    allRegions: v16(pack, 'allTargets'),
+    regionSelect: v16(pack, 'regionSelect'),
+    search: v16(pack, 'partnerSearch'),
+    noMatch: v16(pack, 'noMatch'),
+    pathwayOnly: v16(pack, 'pathwayOnly'),
+    openLocal: v16(pack, 'openLocal'),
+    proposed: v16(pack, 'countryPathways'),
+    selected: v16(pack, 'selectedTheme'),
+    pageOf: `${v16(pack, 'countryPathways')} · 1`,
+  },
+};
+---
+
+<section class="partner-mast">
+  <OrbitArt id="partners" className="orbit-art orbit-art-mast" />
+  <div class="wrap partner-mast-inner">
+    <div>
+      <span class="hero-kicker">{hero.eyebrow}</span>
+      <h1>{v16(pack, 'partnerHeading')}</h1>
+      <p>{v16(pack, 'partnerLead')}</p>
+      <div class="actions">
+        {heroCta && <a class="button electric" href={heroCta.href}>{heroCta.label}</a>}
+        {
+          closingSecondary && (
+            <a class="button ghost" href={v15Href(code, '/network/')}>
+              {v16(pack, 'collabModes')}
+            </a>
+          )
+        }
+      </div>
+    </div>
+    <div class="partner-orbit">
+      <img src="/assets/v16/world.svg" alt={v16(pack, 'partnerMapNote')} width="760" height="420" />
+      <p class="story-note">{v16(pack, 'partnerMapNote')}</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <SectionHead eyebrow={confirmed.eyebrow} title={confirmed.title} />
+    <p>{confirmed.lead}</p>
+    <div class="announced-list">
+      {
+        partners.map((item: any) => (
+          <article class="announced-item">
+            <span class="sector-meta">{item.relationship ?? v16(pack, 'announced')}</span>
+            <h3>{item.name}</h3>
+            <p>{item.summary}</p>
+            <div class="announced-foot">
+              <span>{item.date}</span>
+              {item.sourceUrl && (
+                <a class="textlink" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {SOURCE_LABEL[code] ?? 'Source'}
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <p class="announced-note">{v16(pack, 'proofNote')}</p>
+  </div>
+</section>
+
+<section class="band dark-band sector-band">
+  <div class="wrap">
+    <SectionHead eyebrow={hero.eyebrow} title={v16(pack, 'pathwaysHeading')} />
+    <p>{v16(pack, 'pathwaysLead')}</p>
+    <div class="sector-explorer">
+      <div class="sector-nav" role="group" aria-label={v16(pack, 'pathwaysHeading')}>
+        {
+          sectors.map((sector, i) => (
+            <button
+              class="sector-btn"
+              type="button"
+              data-sector={sector.id}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              aria-controls="sector-detail"
+            >
+              <span>{String(i + 1).padStart(2, '0')}</span>
+              {sector.title}
+            </button>
+          ))
+        }
+      </div>
+      <div class="sector-detail" id="sector-detail" aria-live="polite">
+        <span class="sector-meta">{sectors[0]?.title}</span>
+        <h3>{sectors[0]?.title}</h3>
+        <p>{sectors[0]?.body}</p>
+        {sectors[0]?.cta && <a class="button electric" href={sectors[0].cta.href}>{sectors[0].cta.label}</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <SectionHead eyebrow={v16(pack, 'pathwayOnly')} title={v16(pack, 'countryPathways')} />
+    <p>{v16(pack, 'countryPathwayLead')}</p>
+    <div class="pathway-toolbar">
+      <label>
+        {v16(pack, 'partnerSearch')}
+        <input type="search" id="pathway-search" placeholder={v16(pack, 'partnerSearch')} autocomplete="off" />
+      </label>
+      <label>
+        {v16(pack, 'regionSelect')}
+        <select id="pathway-region">
+          <option value="">{v16(pack, 'allTargets')}</option>
+          {regions.map((region) => <option value={region.id}>{region.label}</option>)}
+        </select>
+      </label>
+    </div>
+    <div class="pathway-browser">
+      <div class="pathway-map">
+        <div class="mapcanvas" data-pathway-map>
+          <img src="/assets/v16/world.svg" alt={v16(pack, 'partnerMapNote')} width="1200" height="600" loading="lazy" />
+          {
+            pathways.map((row) => (
+              <button
+                class="pin"
+                type="button"
+                data-pathway-pin={row.iso2}
+                aria-label={row.name}
+                style={`left:${((row.lon + 180) / 360) * 100}%;top:${((84 - row.lat) / 170) * 100}%`}
+              />
+            ))
+          }
+        </div>
+        <p class="mapnote">{v16(pack, 'partnerMapNote')}</p>
+      </div>
+      <div class="pathway-panel" id="pathway-panel" aria-live="polite">
+        <span class="overline">{pathways[0]?.region}</span>
+        <h3 data-panel-country>{pathways[0]?.name}</h3>
+        <div class="tagline">
+          <span class="chip proposed" data-panel-status>{v16(pack, 'pathwayOnly')}</span>
+          <span class="chip sector" data-panel-sector>{pathways[0]?.sectorLabel}</span>
+        </div>
+        <p data-panel-note>{v16(pack, 'countryPathwayLead')}</p>
+        <a class="button secondary" href={pathways[0]?.contactHref} data-panel-link>
+          {v16(pack, 'openLocal')}
+        </a>
+      </div>
+    </div>
+    <div class="pathway-directory" data-pathway-rows></div>
+    <div class="pager pathway-pager" data-pathway-pager hidden>
+      <button type="button" data-page="prev">←</button>
+      <span data-page-label></span>
+      <button type="button" data-page="next">→</button>
+    </div>
+    <p class="story-note">{v16(pack, 'networkNote')}</p>
+  </div>
+</section>
+
+<section class="band lightarea">
+  <div class="wrap">
+    <SectionHead eyebrow={process.eyebrow} title={process.title} />
+    <div class="process-line">
+      {
+        (process.items ?? []).map((item: any, i: number) => (
+          <article>
+            <span class="sector-meta">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band dark-band">
+  <div class="wrap closing-inner">
+    <div>
+      <span class="overline">{closing.eyebrow}</span>
+      <h2>{closing.title}</h2>
+      <p>{closing.lead}</p>
+      <p class="story-note">{v16(pack, 'proofNote')}</p>
+    </div>
+    <div class="actions">
+      {heroCta && <a class="button electric" href={heroCta.href}>{heroCta.label}</a>}
+      {closingSecondary && <a class="button ghost" href={closingSecondary.href}>{closingSecondary.label}</a>}
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="v16-partners-data" set:html={JSON.stringify(payload)} />

@@ -1,0 +1,267 @@
+{
+ "copy": {
+  "heroLine": "A generation without borders.",
+  "heroLead": "We connect young people, technology and institutions to shape what comes next.",
+  "heroAction": "Explore our network",
+  "heroSecondary": "Discover our work",
+  "heroScene": "Explore three ways to connect",
+  "pulse": "One generation. Many possibilities.",
+  "themeHeading": "The future is something we build together.",
+  "themeLead": "Three connected ways to take part.",
+  "storyHeading": "Ideas in motion.",
+  "storyLead": "Explore selected initiatives and international dialogue.",
+  "networkHeading": "A global network, built locally.",
+  "networkLead": "Explore country connections and local teams.",
+  "teamsCTA": "Meet our country teams",
+  "aiHeading": "Youth at the centre of the AI era.",
+  "aiLead": "Access. Learn. Create. Connect. Six directions for shared progress.",
+  "partnerHeading": "A world of collaboration.",
+  "partnerLead": "Connect with organisations, communities and innovation ecosystems across borders.",
+  "announced": "Announced collaborations",
+  "countryPathways": "Explore collaboration by country",
+  "countryPathwayLead": "Choose a country and explore a proposed area of cooperation. These are invitations, not claims of partnership.",
+  "targetDirectory": "Internal outreach directory",
+  "targetNotice": "Potential organisations for outreach. Inclusion does not imply contact, interest, endorsement or partnership. Not for public release.",
+  "priority": "Priority outreach",
+  "prospect": "Prospective organisation",
+  "noProspect": "No confirmed partnership is implied.",
+  "partnerSearch": "Search country or organisation",
+  "allTargets": "All outreach candidates",
+  "targetAction": "Open institutional website",
+  "pathwaysHeading": "Six ways to collaborate",
+  "pathwaysLead": "Explore proposed areas of cooperation; specific activities require agreement.",
+  "openLocal": "Discuss local collaboration",
+  "selectTheme": "Choose a theme",
+  "prevTheme": "Previous theme",
+  "nextTheme": "Next theme",
+  "initiativeNote": "Announcements and published initiatives; not a claim of completed outcomes.",
+  "photoNote": "Concept imagery · not an SYC event photograph",
+  "heroAlt": "Concept image of young people connecting across cultures",
+  "partnerMapNote": "Country markers show geographic references, not offices or partner locations.",
+  "collabModes": "Explore the ecosystem",
+  "proofNote": "Collaboration status follows its source and approval record.",
+  "pathwayOnly": "Proposed collaboration pathway",
+  "reducedMotion": "Reduced motion supported",
+  "selectedTheme": "Selected theme",
+  "internalOnly": "Internal design preview only",
+  "sectorAI": "AI & digital infrastructure",
+  "sectorVenture": "Entrepreneurship & incubation",
+  "sectorAIBody": "Explore access to models, tools, compute and responsible experimentation.",
+  "sectorVentureBody": "Explore youth-led ventures, mentors, incubation and practical challenges.",
+  "noMatch": "No matching countries or organisations.",
+  "regionSelect": "Filter by region",
+  "partnerMode": "Internal outreach preview",
+  "publicMode": "Public-safe preview",
+  "networkNote": "The country directory is based on the existing network list; verify before publication.",
+  "pauseMotion": "Pause motion",
+  "resumeMotion": "Resume motion"
+ },
+ "types": [
+  {
+   "id": "university",
+   "title": "Universities & research institutions",
+   "body": "Explore shared learning, research exchange and youth-led co-creation.",
+   "cta": {
+    "label": "Discuss a partnership",
+    "href": "/contact/?topic=partnership&area=university",
+    "style": "text"
+   }
+  },
+  {
+   "id": "community",
+   "title": "Youth organisations & communities",
+   "body": "Connect local networks and explore meaningful opportunities for youth participation.",
+   "cta": {
+    "label": "Discuss a partnership",
+    "href": "/contact/?topic=partnership&area=community",
+    "style": "text"
+   }
+  },
+  {
+   "id": "industry",
+   "title": "Technology & industry",
+   "body": "Explore access to capabilities, knowledge and practical innovation challenges.",
+   "cta": {
+    "label": "Discuss a partnership",
+    "href": "/contact/?topic=partnership&area=industry",
+    "style": "text"
+   }
+  },
+  {
+   "id": "city",
+   "title": "Cities & local institutions",
+   "body": "Explore locally relevant pilots, cultural exchange and community-oriented innovation.",
+   "cta": {
+    "label": "Discuss a partnership",
+    "href": "/contact/?topic=partnership&area=city",
+    "style": "text"
+   }
+  },
+  {
+   "id": "digital",
+   "title": "AI & digital infrastructure",
+   "body": "Explore access to models, tools, compute and responsible experimentation.",
+   "cta": {
+    "label": "Discuss local collaboration",
+    "href": "/contact/?topic=partnership&area=digital",
+    "style": "text"
+   }
+  },
+  {
+   "id": "venture",
+   "title": "Entrepreneurship & incubation",
+   "body": "Explore youth-led ventures, mentors, incubation and practical challenges.",
+   "cta": {
+    "label": "Discuss local collaboration",
+    "href": "/contact/?topic=partnership&area=venture",
+    "style": "text"
+   }
+  }
+ ],
+ "pathways": [
+  {
+   "countryId": "SG",
+   "sector": "community"
+  },
+  {
+   "countryId": "JP",
+   "sector": "community"
+  },
+  {
+   "countryId": "CN",
+   "sector": "venture"
+  },
+  {
+   "countryId": "KR",
+   "sector": "university"
+  },
+  {
+   "countryId": "IN",
+   "sector": "venture"
+  },
+  {
+   "countryId": "ID",
+   "sector": "university"
+  },
+  {
+   "countryId": "MY",
+   "sector": "university"
+  },
+  {
+   "countryId": "TH",
+   "sector": "university"
+  },
+  {
+   "countryId": "VN",
+   "sector": "university"
+  },
+  {
+   "countryId": "PH",
+   "sector": "university"
+  },
+  {
+   "countryId": "GB",
+   "sector": "community"
+  },
+  {
+   "countryId": "DE",
+   "sector": "university"
+  },
+  {
+   "countryId": "FR",
+   "sector": "university"
+  },
+  {
+   "countryId": "IT",
+   "sector": "university"
+  },
+  {
+   "countryId": "ES",
+   "sector": "venture"
+  },
+  {
+   "countryId": "NL",
+   "sector": "university"
+  },
+  {
+   "countryId": "SE",
+   "sector": "community"
+  },
+  {
+   "countryId": "CH",
+   "sector": "university"
+  },
+  {
+   "countryId": "PL",
+   "sector": "university"
+  },
+  {
+   "countryId": "US",
+   "sector": "venture"
+  },
+  {
+   "countryId": "CA",
+   "sector": "university"
+  },
+  {
+   "countryId": "BR",
+   "sector": "industry"
+  },
+  {
+   "countryId": "MX",
+   "sector": "venture"
+  },
+  {
+   "countryId": "AR",
+   "sector": "university"
+  },
+  {
+   "countryId": "CL",
+   "sector": "university"
+  },
+  {
+   "countryId": "CO",
+   "sector": "university"
+  },
+  {
+   "countryId": "KE",
+   "sector": "university"
+  },
+  {
+   "countryId": "NG",
+   "sector": "venture"
+  },
+  {
+   "countryId": "ZA",
+   "sector": "university"
+  },
+  {
+   "countryId": "EG",
+   "sector": "digital"
+  },
+  {
+   "countryId": "GH",
+   "sector": "venture"
+  },
+  {
+   "countryId": "AU",
+   "sector": "community"
+  },
+  {
+   "countryId": "NZ",
+   "sector": "community"
+  },
+  {
+   "countryId": "AE",
+   "sector": "venture"
+  },
+  {
+   "countryId": "SA",
+   "sector": "community"
+  },
+  {
+   "countryId": "IL",
+   "sector": "university"
+  }
+ ]
+}

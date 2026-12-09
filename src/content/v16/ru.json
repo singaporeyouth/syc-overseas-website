@@ -1,0 +1,267 @@
+{
+ "copy": {
+  "heroLine": "Поколение без границ.",
+  "heroLead": "Мы объединяем молодёжь, технологии и организации, чтобы вместе создавать будущее.",
+  "heroAction": "Открыть нашу сеть",
+  "heroSecondary": "Узнать о нашей работе",
+  "heroScene": "Три способа наладить связи",
+  "pulse": "Одно поколение. Много возможностей.",
+  "themeHeading": "Создаём будущее вместе.",
+  "themeLead": "Три взаимосвязанных способа участия.",
+  "storyHeading": "Идеи в движении.",
+  "storyLead": "Узнайте об инициативах и международном диалоге.",
+  "networkHeading": "Глобальная сеть с местными корнями.",
+  "networkLead": "Изучите связи со странами и местные команды.",
+  "teamsCTA": "Познакомиться с командами стран",
+  "aiHeading": "Молодёжь в центре эпохи ИИ.",
+  "aiLead": "Доступ, обучение, созидание и связи: шесть направлений общего развития.",
+  "partnerHeading": "Мир сотрудничества.",
+  "partnerLead": "Объединяем организации, сообщества и инновационные экосистемы разных стран.",
+  "announced": "Объявленное сотрудничество",
+  "countryPathways": "Сотрудничество по странам",
+  "countryPathwayLead": "Выберите страну и возможное направление сотрудничества. Это приглашения, а не подтверждённые партнёрства.",
+  "targetDirectory": "Внутренний список для установления контактов",
+  "targetNotice": "Потенциальные организации для обращения. Упоминание не означает контакт, интерес, поддержку или партнёрство. Не публиковать.",
+  "priority": "Приоритетное обращение",
+  "prospect": "Потенциальная организация",
+  "noProspect": "Подтверждённое партнёрство не подразумевается.",
+  "partnerSearch": "Поиск страны или организации",
+  "allTargets": "Все потенциальные контакты",
+  "targetAction": "Открыть сайт организации",
+  "pathwaysHeading": "Шесть способов сотрудничества",
+  "pathwaysLead": "Изучите предлагаемые направления; конкретная деятельность требует согласования.",
+  "openLocal": "Обсудить местное сотрудничество",
+  "selectTheme": "Выбрать тему",
+  "prevTheme": "Предыдущая тема",
+  "nextTheme": "Следующая тема",
+  "initiativeNote": "Объявления и опубликованные инициативы, без утверждений о достигнутых результатах.",
+  "photoNote": "Концептуальное изображение · не фото мероприятия SYC",
+  "heroAlt": "Концептуальное изображение межкультурного общения молодёжи",
+  "partnerMapNote": "Точки стран — географические ориентиры, а не офисы или адреса партнёров.",
+  "collabModes": "Изучить экосистему",
+  "proofNote": "Статус сотрудничества определяется источниками и подтверждениями.",
+  "pathwayOnly": "Предлагаемое направление сотрудничества",
+  "reducedMotion": "Поддерживается режим уменьшенного движения",
+  "selectedTheme": "Выбранная тема",
+  "internalOnly": "Только для внутреннего предпросмотра",
+  "sectorAI": "ИИ и цифровая инфраструктура",
+  "sectorVenture": "Предпринимательство и инкубация",
+  "sectorAIBody": "Изучать доступ к моделям, инструментам, вычислительным ресурсам и ответственным экспериментам.",
+  "sectorVentureBody": "Изучать молодёжные проекты, наставничество, инкубацию и практические задачи.",
+  "noMatch": "Подходящих стран или организаций нет.",
+  "regionSelect": "Фильтр по региону",
+  "partnerMode": "Внутренний предпросмотр контактов",
+  "publicMode": "Публичный безопасный предпросмотр",
+  "networkNote": "Список основан на существующей сети; проверить перед публикацией.",
+  "pauseMotion": "Приостановить анимацию",
+  "resumeMotion": "Возобновить анимацию"
+ },
+ "types": [
+  {
+   "id": "university",
+   "title": "Университеты и исследовательские организации",
+   "body": "Изучать возможности совместного обучения, научного обмена и молодёжного творчества.",
+   "cta": {
+    "label": "Обсудить партнёрство",
+    "href": "/contact/?topic=partnership&area=university",
+    "style": "text"
+   }
+  },
+  {
+   "id": "community",
+   "title": "Молодёжные организации и сообщества",
+   "body": "Объединять местные сети и изучать возможности содержательного участия молодёжи.",
+   "cta": {
+    "label": "Обсудить партнёрство",
+    "href": "/contact/?topic=partnership&area=community",
+    "style": "text"
+   }
+  },
+  {
+   "id": "industry",
+   "title": "Технологии и промышленность",
+   "body": "Изучать доступ к компетенциям, знаниям и практическим инновационным задачам.",
+   "cta": {
+    "label": "Обсудить партнёрство",
+    "href": "/contact/?topic=partnership&area=industry",
+    "style": "text"
+   }
+  },
+  {
+   "id": "city",
+   "title": "Города и местные организации",
+   "body": "Изучать местные пилотные проекты, культурный обмен и инновации для сообществ.",
+   "cta": {
+    "label": "Обсудить партнёрство",
+    "href": "/contact/?topic=partnership&area=city",
+    "style": "text"
+   }
+  },
+  {
+   "id": "digital",
+   "title": "ИИ и цифровая инфраструктура",
+   "body": "Изучать доступ к моделям, инструментам, вычислительным ресурсам и ответственным экспериментам.",
+   "cta": {
+    "label": "Обсудить местное сотрудничество",
+    "href": "/contact/?topic=partnership&area=digital",
+    "style": "text"
+   }
+  },
+  {
+   "id": "venture",
+   "title": "Предпринимательство и инкубация",
+   "body": "Изучать молодёжные проекты, наставничество, инкубацию и практические задачи.",
+   "cta": {
+    "label": "Обсудить местное сотрудничество",
+    "href": "/contact/?topic=partnership&area=venture",
+    "style": "text"
+   }
+  }
+ ],
+ "pathways": [
+  {
+   "countryId": "SG",
+   "sector": "community"
+  },
+  {
+   "countryId": "JP",
+   "sector": "community"
+  },
+  {
+   "countryId": "CN",
+   "sector": "venture"
+  },
+  {
+   "countryId": "KR",
+   "sector": "university"
+  },
+  {
+   "countryId": "IN",
+   "sector": "venture"
+  },
+  {
+   "countryId": "ID",
+   "sector": "university"
+  },
+  {
+   "countryId": "MY",
+   "sector": "university"
+  },
+  {
+   "countryId": "TH",
+   "sector": "university"
+  },
+  {
+   "countryId": "VN",
+   "sector": "university"
+  },
+  {
+   "countryId": "PH",
+   "sector": "university"
+  },
+  {
+   "countryId": "GB",
+   "sector": "community"
+  },
+  {
+   "countryId": "DE",
+   "sector": "university"
+  },
+  {
+   "countryId": "FR",
+   "sector": "university"
+  },
+  {
+   "countryId": "IT",
+   "sector": "university"
+  },
+  {
+   "countryId": "ES",
+   "sector": "venture"
+  },
+  {
+   "countryId": "NL",
+   "sector": "university"
+  },
+  {
+   "countryId": "SE",
+   "sector": "community"
+  },
+  {
+   "countryId": "CH",
+   "sector": "university"
+  },
+  {
+   "countryId": "PL",
+   "sector": "university"
+  },
+  {
+   "countryId": "US",
+   "sector": "venture"
+  },
+  {
+   "countryId": "CA",
+   "sector": "university"
+  },
+  {
+   "countryId": "BR",
+   "sector": "industry"
+  },
+  {
+   "countryId": "MX",
+   "sector": "venture"
+  },
+  {
+   "countryId": "AR",
+   "sector": "university"
+  },
+  {
+   "countryId": "CL",
+   "sector": "university"
+  },
+  {
+   "countryId": "CO",
+   "sector": "university"
+  },
+  {
+   "countryId": "KE",
+   "sector": "university"
+  },
+  {
+   "countryId": "NG",
+   "sector": "venture"
+  },
+  {
+   "countryId": "ZA",
+   "sector": "university"
+  },
+  {
+   "countryId": "EG",
+   "sector": "digital"
+  },
+  {
+   "countryId": "GH",
+   "sector": "venture"
+  },
+  {
+   "countryId": "AU",
+   "sector": "community"
+  },
+  {
+   "countryId": "NZ",
+   "sector": "community"
+  },
+  {
+   "countryId": "AE",
+   "sector": "venture"
+  },
+  {
+   "countryId": "SA",
+   "sector": "community"
+  },
+  {
+   "countryId": "IL",
+   "sector": "university"
+  }
+ ]
+}

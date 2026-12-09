@@ -1,0 +1,267 @@
+{
+ "copy": {
+  "heroLine": "无国界的一代。",
+  "heroLead": "连接全球青年、技术与机构，共同塑造未来。",
+  "heroAction": "探索全球网络",
+  "heroSecondary": "了解我们的行动",
+  "heroScene": "探索三种连接方式",
+  "pulse": "一代青年，无限可能。",
+  "themeHeading": "未来，由我们共同创造。",
+  "themeLead": "三种相互连接的参与方式。",
+  "storyHeading": "让想法行动起来。",
+  "storyLead": "探索代表性项目与国际交流。",
+  "networkHeading": "全球网络，扎根本地。",
+  "networkLead": "探索各国连接与青年团队。",
+  "teamsCTA": "认识各国团队",
+  "aiHeading": "让青年站在 AI 时代的中心。",
+  "aiLead": "接入、学习、创造、连接：共同发展的六大方向。",
+  "partnerHeading": "连接全球合作生态。",
+  "partnerLead": "跨越国界，连接机构、社区与创新生态。",
+  "announced": "已宣布的合作",
+  "countryPathways": "按国家探索合作",
+  "countryPathwayLead": "选择国家并探索拟合作方向。这些是合作邀请，不代表已建立合作关系。",
+  "targetDirectory": "内部合作拓展名录",
+  "targetNotice": "拟接洽机构名单。列入不代表已联系、对方有意向、认可或合作；不得直接公开发布。",
+  "priority": "优先拓展",
+  "prospect": "拟拓展机构",
+  "noProspect": "不代表已经建立合作。",
+  "partnerSearch": "搜索国家或机构",
+  "allTargets": "全部拓展对象",
+  "targetAction": "访问机构官网",
+  "pathwaysHeading": "六种合作方式",
+  "pathwaysLead": "探索拟合作方向，具体活动须由各方达成一致。",
+  "openLocal": "探讨本地合作",
+  "selectTheme": "选择议题",
+  "prevTheme": "上一个议题",
+  "nextTheme": "下一个议题",
+  "initiativeNote": "已宣布合作与已发布实践，不代表已实现成果。",
+  "photoNote": "概念视觉 · 非 SYC 活动实拍",
+  "heroAlt": "不同文化背景青年交流的概念视觉",
+  "partnerMapNote": "国家点位为地理参考，并非办公室或合作伙伴所在地。",
+  "collabModes": "探索组织生态",
+  "proofNote": "合作状态以来源和审批记录为准。",
+  "pathwayOnly": "拟合作方向",
+  "reducedMotion": "支持减少动态效果",
+  "selectedTheme": "当前议题",
+  "internalOnly": "仅供内部设计预览",
+  "sectorAI": "AI 与数字基础设施",
+  "sectorVenture": "青年创业与孵化",
+  "sectorAIBody": "探索模型、工具、算力及负责任的实验资源。",
+  "sectorVentureBody": "探索青年创业、导师支持、孵化及实际创新议题。",
+  "noMatch": "没有匹配的国家或机构。",
+  "regionSelect": "按地区筛选",
+  "partnerMode": "内部拓展预览",
+  "publicMode": "公开安全预览",
+  "networkNote": "国家目录沿用已有网络名单，发布前核对。",
+  "pauseMotion": "暂停动效",
+  "resumeMotion": "恢复动效"
+ },
+ "types": [
+  {
+   "id": "university",
+   "title": "高校与研究机构",
+   "body": "探索共同学习、研究交流与青年共创。",
+   "cta": {
+    "label": "探讨合作",
+    "href": "/contact/?topic=partnership&area=university",
+    "style": "text"
+   }
+  },
+  {
+   "id": "community",
+   "title": "青年组织与社区",
+   "body": "连接本地青年网络，探索有意义的参与机会。",
+   "cta": {
+    "label": "探讨合作",
+    "href": "/contact/?topic=partnership&area=community",
+    "style": "text"
+   }
+  },
+  {
+   "id": "industry",
+   "title": "科技与产业伙伴",
+   "body": "探索技术能力、知识资源与实践创新议题的连接。",
+   "cta": {
+    "label": "探讨合作",
+    "href": "/contact/?topic=partnership&area=industry",
+    "style": "text"
+   }
+  },
+  {
+   "id": "city",
+   "title": "城市与地方机构",
+   "body": "探索贴合地方需求的试点、文化交流与社区创新。",
+   "cta": {
+    "label": "探讨合作",
+    "href": "/contact/?topic=partnership&area=city",
+    "style": "text"
+   }
+  },
+  {
+   "id": "digital",
+   "title": "AI 与数字基础设施",
+   "body": "探索模型、工具、算力及负责任的实验资源。",
+   "cta": {
+    "label": "探讨本地合作",
+    "href": "/contact/?topic=partnership&area=digital",
+    "style": "text"
+   }
+  },
+  {
+   "id": "venture",
+   "title": "青年创业与孵化",
+   "body": "探索青年创业、导师支持、孵化及实际创新议题。",
+   "cta": {
+    "label": "探讨本地合作",
+    "href": "/contact/?topic=partnership&area=venture",
+    "style": "text"
+   }
+  }
+ ],
+ "pathways": [
+  {
+   "countryId": "SG",
+   "sector": "community"
+  },
+  {
+   "countryId": "JP",
+   "sector": "community"
+  },
+  {
+   "countryId": "CN",
+   "sector": "venture"
+  },
+  {
+   "countryId": "KR",
+   "sector": "university"
+  },
+  {
+   "countryId": "IN",
+   "sector": "venture"
+  },
+  {
+   "countryId": "ID",
+   "sector": "university"
+  },
+  {
+   "countryId": "MY",
+   "sector": "university"
+  },
+  {
+   "countryId": "TH",
+   "sector": "university"
+  },
+  {
+   "countryId": "VN",
+   "sector": "university"
+  },
+  {
+   "countryId": "PH",
+   "sector": "university"
+  },
+  {
+   "countryId": "GB",
+   "sector": "community"
+  },
+  {
+   "countryId": "DE",
+   "sector": "university"
+  },
+  {
+   "countryId": "FR",
+   "sector": "university"
+  },
+  {
+   "countryId": "IT",
+   "sector": "university"
+  },
+  {
+   "countryId": "ES",
+   "sector": "venture"
+  },
+  {
+   "countryId": "NL",
+   "sector": "university"
+  },
+  {
+   "countryId": "SE",
+   "sector": "community"
+  },
+  {
+   "countryId": "CH",
+   "sector": "university"
+  },
+  {
+   "countryId": "PL",
+   "sector": "university"
+  },
+  {
+   "countryId": "US",
+   "sector": "venture"
+  },
+  {
+   "countryId": "CA",
+   "sector": "university"
+  },
+  {
+   "countryId": "BR",
+   "sector": "industry"
+  },
+  {
+   "countryId": "MX",
+   "sector": "venture"
+  },
+  {
+   "countryId": "AR",
+   "sector": "university"
+  },
+  {
+   "countryId": "CL",
+   "sector": "university"
+  },
+  {
+   "countryId": "CO",
+   "sector": "university"
+  },
+  {
+   "countryId": "KE",
+   "sector": "university"
+  },
+  {
+   "countryId": "NG",
+   "sector": "venture"
+  },
+  {
+   "countryId": "ZA",
+   "sector": "university"
+  },
+  {
+   "countryId": "EG",
+   "sector": "digital"
+  },
+  {
+   "countryId": "GH",
+   "sector": "venture"
+  },
+  {
+   "countryId": "AU",
+   "sector": "community"
+  },
+  {
+   "countryId": "NZ",
+   "sector": "community"
+  },
+  {
+   "countryId": "AE",
+   "sector": "venture"
+  },
+  {
+   "countryId": "SA",
+   "sector": "community"
+  },
+  {
+   "countryId": "IL",
+   "sector": "university"
+  }
+ ]
+}
