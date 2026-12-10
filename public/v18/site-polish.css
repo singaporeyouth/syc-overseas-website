@@ -1,0 +1,27 @@
+/* Optional, narrow V18.4 polish. Add data-syc-polish="18.4" to <html> only after matching selectors to the current Astro project. Do not re-import older layout files. */
+html[data-syc-polish="18.4"]{--syc-polish-ease:cubic-bezier(.22,.75,.22,1);--syc-polish-line:#d8e4ef;--syc-polish-shadow:0 8px 26px #09265712;scroll-padding-top:110px}
+html[data-syc-polish="18.4"] .header{transition:box-shadow .2s ease,border-color .2s ease;background:#fffffffa}
+html[data-syc-polish="18.4"] .header[data-scrolled="true"]{box-shadow:0 6px 22px #0926570c;border-bottom-color:#cbd9e8}
+html[data-syc-polish="18.4"] .brand img{object-fit:contain;flex-shrink:0}
+html[data-syc-polish="18.4"] .nav-item>a{transition:color .18s ease}
+html[data-syc-polish="18.4"] :is(.button,.icon-link,.plain-button,.textlink){transition:color .18s,background-color .18s,border-color .18s,box-shadow .18s,transform .22s var(--syc-polish-ease);}
+html[data-syc-polish="18.4"] :is(.button,.icon-link,.plain-button,.textlink,.nav-pop a,.team-country a,.story-card a,.home-story,.country-cell,button,select,input,textarea):focus-visible{outline:3px solid #c44a00;outline-offset:4px}
+html[data-syc-polish="18.4"] :is(.story-image,.page-hero-photo,.home-story,.photo){isolation:isolate;overflow:hidden}
+html[data-syc-polish="18.4"] :is(.story-image,.home-story,.page-hero-photo,.photo) img{transition:transform .42s var(--syc-polish-ease);image-rendering:auto;}
+html[data-syc-polish="18.4"] .story-card{transition:border-color .2s ease}
+html[data-syc-polish="18.4"] .team-country{border-top-width:2px;border-bottom-color:var(--syc-polish-line);transition:border-color .18s}
+html[data-syc-polish="18.4"] .member-line{padding-block:10px;gap:12px}
+html[data-syc-polish="18.4"] .member-line>div,html[data-syc-polish="18.4"] .member-line b{min-width:0;overflow-wrap:anywhere}
+html[data-syc-polish="18.4"] :is(.topic-menu button,.country-cell){transition:background-color .2s,color .2s,border-color .2s;min-width:0}
+html[data-syc-polish="18.4"] :is(.topic-menu button,.country-cell)[aria-pressed=true]{border-color:#0755b0}
+html[data-syc-polish="18.4"] .map-pin span{transition:background .18s,width .18s,height .18s,box-shadow .18s}
+html[data-syc-polish="18.4"] .map-detail{min-width:0}
+html[data-syc-polish="18.4"] .nav-pop{box-shadow:0 10px 28px #09265715}
+@media(hover:hover) and (pointer:fine){
+ html[data-syc-polish="18.4"] .story-image:hover img,html[data-syc-polish="18.4"] .home-story:hover>img{transform:scale(1.025)}
+ html[data-syc-polish="18.4"] .story-card:hover{border-bottom-color:#0755b0}
+ html[data-syc-polish="18.4"] .team-country:hover{border-top-color:#f87922}
+ html[data-syc-polish="18.4"] .button.primary:hover{box-shadow:0 7px 17px #09265720;transform:translateY(-1px)}
+}
+@media(max-width:700px){html[data-syc-polish="18.4"] :is(.button,.icon-link,.plain-button,.nav-pop a,.sca-link){min-height:44px}html[data-syc-polish="18.4"] .hero-copy p{max-width:100%}html[data-syc-polish="18.4"] .wordmark{overflow-wrap:normal}}
+@media(prefers-reduced-motion:reduce){html[data-syc-polish="18.4"]{scroll-behavior:auto!important}html[data-syc-polish="18.4"] :is(.hero-globe,.hero-trails i,.arrow,.map-pin span,.button,.story-image img,.home-story img,.header,.topic-detail,.country-cell){animation:none!important;transition:none!important;transform:none!important}}
