@@ -59,7 +59,10 @@ const htmlLang = lang === 'zh' ? 'zh-CN' : contentLang === 'zh' ? 'zh-CN' : lang
     <link rel="stylesheet" href="/v18/style.css" />
     <link rel="stylesheet" href="/v18/v18-guards.css" />
     <link rel="icon" type="image/png" href="/assets/v18/syc-logo.png" />
-    <link rel="preload" as="image" href="/assets/v18/hero-community.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="/v18/v18-1.css" />
+    {page === 'home' && (
+      <link rel="preload" as="image" href="/assets/v18/v181/home-hero-hd.webp" fetchpriority="high" />
+    )}
     <link rel="preload" as="image" href="/assets/v18/syc-logo.png" />
   </head>
   <body>

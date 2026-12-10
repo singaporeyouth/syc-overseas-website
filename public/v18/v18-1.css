@@ -1,0 +1,32 @@
+/* V18.1 增量精修层
+   仅在 V18 已确认设计之上做技术性修正：主视觉裁切、故事封面比例、国家团队名录信息结构。
+   不改动 V18 色彩、字体、栅格与品牌语气。 */
+
+/* 1. 首页高清主视觉：桌面沿右侧人物主体裁切，移动端保持面部落于视觉中心 */
+.hero-photo img{object-position:58% 42%;background:#eef4fa}
+@media(min-width:1600px){.hero-photo img{object-position:56% 40%}}
+@media(max-width:900px){.hero-photo img{object-position:center 38%}}
+@media(max-width:600px){.hero-photo img{object-position:center 34%}}
+
+/* 2. Global Stories 封面：统一 4:3 比例（与 1448×1086 素材原生比例一致，零二次裁切） */
+.story-image{aspect-ratio:4/3;background:#eaf3ff}
+.story-image img{object-position:50% 45%}
+.big-story .story-image{aspect-ratio:auto;min-height:260px}
+.big-story .story-image img{object-position:50% 42%}
+@media(max-width:760px){
+  .story-image{aspect-ratio:4/3}
+  .big-story .story-image{min-height:0}
+}
+
+/* 3. Country Teams：国家＋成员结构＋当地联系入口 */
+.team-members{display:flex;flex-direction:column;gap:2px}
+.team-members>p.roster-status{font:600 13.5px/1.45 var(--sans);color:#1f4c7f;padding:16px 0 4px;letter-spacing:.01em}
+.team-members>p.roster-count{font:12px/1.45 var(--sans);color:#5f7791;padding:0 0 11px;letter-spacing:.02em}
+.team-members>p.roster-count b{font-size:15px;color:var(--blue);padding-right:2px}
+.roster-mail{align-self:flex-start;font:600 12.5px/1.45 var(--sans);color:var(--blue);text-decoration:none;
+  border-bottom:1px solid #bed3ea;padding-bottom:1px;overflow-wrap:anywhere}
+.roster-mail:hover{border-bottom-color:var(--blue)}
+.team-footer span{white-space:normal}
+
+/* 4. 图片清晰度兜底：避免浏览器二次放大造成发虚 */
+.hero-photo img,.story-image img{image-rendering:auto}
