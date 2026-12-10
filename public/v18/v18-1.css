@@ -11,7 +11,7 @@
 /* 2. Global Stories 封面：统一 4:3 比例（与 1448×1086 素材原生比例一致，零二次裁切） */
 .story-image{aspect-ratio:4/3;background:#eaf3ff}
 .story-image img{object-position:50% 45%}
-.big-story .story-image{aspect-ratio:auto;min-height:260px}
+.big-story .story-image{aspect-ratio:4/3;min-height:260px}
 .big-story .story-image img{object-position:50% 42%}
 @media(max-width:760px){
   .story-image{aspect-ratio:4/3}
