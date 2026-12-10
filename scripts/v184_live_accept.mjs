@@ -117,18 +117,26 @@ const headerAfter = await page.evaluate(() => {
 await page.screenshot({ path: `${OUT}/polish-header-scrolled.png` });
 await page.evaluate(() => window.scrollTo(0, 0));
 await page.waitForTimeout(400);
+await page.goto(BASE + '/impact/', { waitUntil: 'load' });
+await page.waitForTimeout(700);
 const card = page.locator('.story-card').first();
 let hoverStyle = null;
 if (await card.count()) {
   await card.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(300);
-  await card.hover();
-  await page.waitForTimeout(450);
-  hoverStyle = await card.evaluate((el) => ({
+  await page.waitForTimeout(400);
+  const idle = await card.evaluate((el) => ({
     transform: getComputedStyle(el).transform,
     shadow: getComputedStyle(el).boxShadow,
     imgTransform: getComputedStyle(el.querySelector('img') || el).transform,
   }));
+  await card.hover();
+  await page.waitForTimeout(600);
+  const hov = await card.evaluate((el) => ({
+    transform: getComputedStyle(el).transform,
+    shadow: getComputedStyle(el).boxShadow,
+    imgTransform: getComputedStyle(el.querySelector('img') || el).transform,
+  }));
+  hoverStyle = { idle, hover: hov, changed: JSON.stringify(idle) !== JSON.stringify(hov) };
   await page.screenshot({ path: `${OUT}/polish-card-hover.png` });
 }
 out.polish = { dataAttr: await page.evaluate(() => document.documentElement.dataset.sycPolish || ''), headerBefore, headerAfter, hoverStyle };
