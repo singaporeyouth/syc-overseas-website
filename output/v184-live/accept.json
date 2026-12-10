@@ -1,0 +1,634 @@
+{
+ "routes": [
+  {
+   "url": "/",
+   "status": 200,
+   "h1": "A generationwithout borders.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/about/",
+   "status": 200,
+   "h1": "Rooted in Singapore. Connected across borders.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/network/",
+   "status": 200,
+   "h1": "Global reach. Local connections.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/people/",
+   "status": 200,
+   "h1": "Country Teams",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/impact/",
+   "status": 200,
+   "h1": "Our work in action",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/ai/",
+   "status": 200,
+   "h1": "AI for a shared future.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/partnerships/",
+   "status": 200,
+   "h1": "Common goals. Shared action.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/contact/",
+   "status": 200,
+   "h1": "Let’s start a conversation.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/zh/",
+   "status": 200,
+   "h1": "无国界的一代。",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/zh/about/",
+   "status": 200,
+   "h1": "立足新加坡，连接世界。",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/zh/network/",
+   "status": 200,
+   "h1": "连接世界，扎根本地。",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/zh/people/",
+   "status": 200,
+   "h1": "各国团队",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/zh/impact/",
+   "status": 200,
+   "h1": "我们的行动",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/zh/ai/",
+   "status": 200,
+   "h1": "让 AI 服务于共同未来。",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/zh/partnerships/",
+   "status": 200,
+   "h1": "共同目标，共同行动。",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/zh/contact/",
+   "status": 200,
+   "h1": "让合作从一次对话开始。",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/fr/",
+   "status": 200,
+   "h1": "Une génération sans frontières.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/fr/about/",
+   "status": 200,
+   "h1": "Ancrés à Singapour, ouverts sur le monde.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/fr/network/",
+   "status": 200,
+   "h1": "Une portée mondiale. Des liens locaux.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/fr/people/",
+   "status": 200,
+   "h1": "Équipes nationales",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/fr/impact/",
+   "status": 200,
+   "h1": "Nos actions concrètes",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/fr/ai/",
+   "status": 200,
+   "h1": "L’IA au service d’un avenir commun.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/fr/partnerships/",
+   "status": 200,
+   "h1": "Des objectifs communs. Des actions partagées.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/fr/contact/",
+   "status": 200,
+   "h1": "Entamons une conversation.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/de/",
+   "status": 200,
+   "h1": "Eine Generation ohne Grenzen.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/de/about/",
+   "status": 200,
+   "h1": "In Singapur verwurzelt. Über Grenzen hinweg verbunden.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/de/network/",
+   "status": 200,
+   "h1": "Globale Reichweite. Lokale Verbindungen.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/de/people/",
+   "status": 200,
+   "h1": "Länderteams",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/de/impact/",
+   "status": 200,
+   "h1": "Unsere Arbeit in der Praxis",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/de/ai/",
+   "status": 200,
+   "h1": "KI für eine gemeinsame Zukunft.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/de/partnerships/",
+   "status": 200,
+   "h1": "Gemeinsame Ziele. Gemeinsames Handeln.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/de/contact/",
+   "status": 200,
+   "h1": "Kommen wir ins Gespräch.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/ru/",
+   "status": 200,
+   "h1": "Поколение без границ.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/ru/about/",
+   "status": 200,
+   "h1": "Наши корни в Сингапуре. Наши связи по всему миру.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/ru/network/",
+   "status": 200,
+   "h1": "Глобальный охват. Местные связи.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/ru/people/",
+   "status": 200,
+   "h1": "Команды по странам",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/ru/impact/",
+   "status": 200,
+   "h1": "Наша работа в действии",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/ru/ai/",
+   "status": 200,
+   "h1": "ИИ для общего будущего.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/ru/partnerships/",
+   "status": 200,
+   "h1": "Общие цели. Совместные действия.",
+   "broken": 0,
+   "overflow": 0
+  },
+  {
+   "url": "/ru/contact/",
+   "status": 200,
+   "h1": "Начнём диалог.",
+   "broken": 0,
+   "overflow": 0
+  }
+ ],
+ "langs": [
+  {
+   "lang": "/en",
+   "page": "/",
+   "title": "A generation without borders | Singapore Youth Community",
+   "htmlLang": "en"
+  },
+  {
+   "lang": "/en",
+   "page": "/about/",
+   "title": "About SYC | Singapore Youth Community",
+   "htmlLang": "en"
+  },
+  {
+   "lang": "/en",
+   "page": "/network/",
+   "title": "Global Network | Singapore Youth Community",
+   "htmlLang": "en"
+  },
+  {
+   "lang": "/en",
+   "page": "/people/",
+   "title": "Country Teams | Singapore Youth Community",
+   "htmlLang": "en"
+  },
+  {
+   "lang": "/en",
+   "page": "/impact/",
+   "title": "Our Work | Singapore Youth Community",
+   "htmlLang": "en"
+  },
+  {
+   "lang": "/en",
+   "page": "/ai/",
+   "title": "Youth & AI | Singapore Youth Community",
+   "htmlLang": "en"
+  },
+  {
+   "lang": "/en",
+   "page": "/partnerships/",
+   "title": "Partnerships | Singapore Youth Community",
+   "htmlLang": "en"
+  },
+  {
+   "lang": "/en",
+   "page": "/contact/",
+   "title": "Contact | Singapore Youth Community",
+   "htmlLang": "en"
+  },
+  {
+   "lang": "/zh",
+   "page": "/",
+   "title": "无国界的一代｜新加坡青年联盟",
+   "htmlLang": "zh-CN"
+  },
+  {
+   "lang": "/zh",
+   "page": "/about/",
+   "title": "关于 SYC｜新加坡青年联盟",
+   "htmlLang": "zh-CN"
+  },
+  {
+   "lang": "/zh",
+   "page": "/network/",
+   "title": "全球网络｜新加坡青年联盟",
+   "htmlLang": "zh-CN"
+  },
+  {
+   "lang": "/zh",
+   "page": "/people/",
+   "title": "各国团队｜新加坡青年联盟",
+   "htmlLang": "zh-CN"
+  },
+  {
+   "lang": "/zh",
+   "page": "/impact/",
+   "title": "我们的行动｜新加坡青年联盟",
+   "htmlLang": "zh-CN"
+  },
+  {
+   "lang": "/zh",
+   "page": "/ai/",
+   "title": "青年与 AI｜新加坡青年联盟",
+   "htmlLang": "zh-CN"
+  },
+  {
+   "lang": "/zh",
+   "page": "/partnerships/",
+   "title": "国际合作｜新加坡青年联盟",
+   "htmlLang": "zh-CN"
+  },
+  {
+   "lang": "/zh",
+   "page": "/contact/",
+   "title": "联系我们｜新加坡青年联盟",
+   "htmlLang": "zh-CN"
+  },
+  {
+   "lang": "/fr",
+   "page": "/",
+   "title": "Une génération sans frontières | Singapore Youth Community",
+   "htmlLang": "fr"
+  },
+  {
+   "lang": "/fr",
+   "page": "/about/",
+   "title": "À propos de SYC | Singapore Youth Community",
+   "htmlLang": "fr"
+  },
+  {
+   "lang": "/fr",
+   "page": "/network/",
+   "title": "Réseau mondial | Singapore Youth Community",
+   "htmlLang": "fr"
+  },
+  {
+   "lang": "/fr",
+   "page": "/people/",
+   "title": "Équipes nationales | Singapore Youth Community",
+   "htmlLang": "fr"
+  },
+  {
+   "lang": "/fr",
+   "page": "/impact/",
+   "title": "Nos actions | Singapore Youth Community",
+   "htmlLang": "fr"
+  },
+  {
+   "lang": "/fr",
+   "page": "/ai/",
+   "title": "Jeunesse et IA | Singapore Youth Community",
+   "htmlLang": "fr"
+  },
+  {
+   "lang": "/fr",
+   "page": "/partnerships/",
+   "title": "Partenariats | Singapore Youth Community",
+   "htmlLang": "fr"
+  },
+  {
+   "lang": "/fr",
+   "page": "/contact/",
+   "title": "Contact | Singapore Youth Community",
+   "htmlLang": "fr"
+  },
+  {
+   "lang": "/de",
+   "page": "/",
+   "title": "Eine Generation ohne Grenzen | Singapore Youth Community",
+   "htmlLang": "de"
+  },
+  {
+   "lang": "/de",
+   "page": "/about/",
+   "title": "Über SYC | Singapore Youth Community",
+   "htmlLang": "de"
+  },
+  {
+   "lang": "/de",
+   "page": "/network/",
+   "title": "Globales Netzwerk | Singapore Youth Community",
+   "htmlLang": "de"
+  },
+  {
+   "lang": "/de",
+   "page": "/people/",
+   "title": "Länderteams | Singapore Youth Community",
+   "htmlLang": "de"
+  },
+  {
+   "lang": "/de",
+   "page": "/impact/",
+   "title": "Unsere Arbeit | Singapore Youth Community",
+   "htmlLang": "de"
+  },
+  {
+   "lang": "/de",
+   "page": "/ai/",
+   "title": "Jugend und KI | Singapore Youth Community",
+   "htmlLang": "de"
+  },
+  {
+   "lang": "/de",
+   "page": "/partnerships/",
+   "title": "Partnerschaften | Singapore Youth Community",
+   "htmlLang": "de"
+  },
+  {
+   "lang": "/de",
+   "page": "/contact/",
+   "title": "Kontakt | Singapore Youth Community",
+   "htmlLang": "de"
+  },
+  {
+   "lang": "/ru",
+   "page": "/",
+   "title": "Поколение без границ | Singapore Youth Community",
+   "htmlLang": "ru"
+  },
+  {
+   "lang": "/ru",
+   "page": "/about/",
+   "title": "О SYC | Singapore Youth Community",
+   "htmlLang": "ru"
+  },
+  {
+   "lang": "/ru",
+   "page": "/network/",
+   "title": "Глобальная сеть | Singapore Youth Community",
+   "htmlLang": "ru"
+  },
+  {
+   "lang": "/ru",
+   "page": "/people/",
+   "title": "Команды по странам | Singapore Youth Community",
+   "htmlLang": "ru"
+  },
+  {
+   "lang": "/ru",
+   "page": "/impact/",
+   "title": "Наша деятельность | Singapore Youth Community",
+   "htmlLang": "ru"
+  },
+  {
+   "lang": "/ru",
+   "page": "/ai/",
+   "title": "Молодёжь и ИИ | Singapore Youth Community",
+   "htmlLang": "ru"
+  },
+  {
+   "lang": "/ru",
+   "page": "/partnerships/",
+   "title": "Партнёрства | Singapore Youth Community",
+   "htmlLang": "ru"
+  },
+  {
+   "lang": "/ru",
+   "page": "/contact/",
+   "title": "Контакты | Singapore Youth Community",
+   "htmlLang": "ru"
+  }
+ ],
+ "roster": {
+  "countries": 36,
+  "groups_rendered": 156,
+  "members_total": 144,
+  "sample": [
+   {
+    "country": "Singapore",
+    "members": 4,
+    "first": "01Amelia TanCountry Director"
+   },
+   {
+    "country": "Japan",
+    "members": 4,
+    "first": "01Yuna TakahashiCountry Director"
+   },
+   {
+    "country": "China",
+    "members": 4,
+    "first": "01Liu YichenCountry Director"
+   }
+  ]
+ },
+ "stories": {
+  "cards": [
+   {
+    "title": "International Youth AI + Tourism",
+    "href": "/impact/?story=qiandao"
+   },
+   {
+    "title": "Youth perspectives on global AI cooperation",
+    "href": "/impact/?story=brussels"
+   },
+   {
+    "title": "Opening access to global opportunities",
+    "href": "/impact/?story=opportunities"
+   },
+   {
+    "title": "China–Singapore youth AI ecosystem",
+    "href": "/impact/?story=joint-ai"
+   },
+   {
+    "title": "Doha Forum Youth Edition: trust across borders",
+    "href": "/impact/?story=doha-agenda"
+   }
+  ],
+  "qiandao": {
+   "h1": "International Youth AI + Tourism",
+   "mentionsQiandao": true,
+   "mentionsZhejiang": true,
+   "paragraphs": 5
+  },
+  "joint-ai": {
+   "h1": "China–Singapore youth AI ecosystem",
+   "mentionsQiandao": false,
+   "mentionsZhejiang": true,
+   "paragraphs": 5
+  }
+ },
+ "polish": {
+  "dataAttr": "18.4",
+  "headerBefore": {
+   "boxShadow": "none",
+   "scrollState": "false",
+   "transition": "color 0.18s"
+  },
+  "headerAfter": {
+   "boxShadow": "rgba(9, 38, 87, 0.047) 0px 6px 22px 0px",
+   "scrollState": "true",
+   "borderBottom": "rgb(203, 217, 232)"
+  },
+  "hoverStyle": null
+ },
+ "contact": {
+  "prefill": {
+   "topic": "partnership",
+   "recipient": "partner@singaporeyouth.com",
+   "subject": "Partnership enquiry — Germany · AI & digital infrastructure",
+   "emails": [
+    "contact@singaporeyouth.com",
+    "partner@singaporeyouth.com"
+   ],
+   "copyDraft": true,
+   "requiredFields": [
+    "person",
+    "subject",
+    "message"
+   ]
+  },
+  "general": {
+   "recipient": "contact@singaporeyouth.com",
+   "subject": "Partnership enquiry — Germany · AI & digital infrastructure"
+  }
+ },
+ "domains": {
+  "https://www.singaporeyouth.com": {
+   "status": 200,
+   "finalUrl": "https://www.singaporeyouth.com/partnerships/?country=SG&area=community",
+   "agenda": 1,
+   "title": "Partnerships | Singapore Youth Community"
+  },
+  "https://singaporeyouth.com": {
+   "status": 200,
+   "finalUrl": "https://www.singaporeyouth.com/partnerships/?country=SG&area=community",
+   "agenda": 1,
+   "title": "Partnerships | Singapore Youth Community"
+  }
+ },
+ "errors": []
+}

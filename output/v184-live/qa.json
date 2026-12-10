@@ -1,0 +1,283 @@
+{
+ "pages": [
+  {
+   "path": "/",
+   "h1": "A generationwithout borders.",
+   "broken": 0,
+   "agenda": 0,
+   "relOld": 0,
+   "relRecords": 0,
+   "partnerPicker": 0,
+   "partnerTopics": 0,
+   "teams": 0,
+   "stories": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/about/",
+   "h1": "Rooted in Singapore. Connected across borders.",
+   "broken": 0,
+   "agenda": 0,
+   "relOld": 0,
+   "relRecords": 0,
+   "partnerPicker": 0,
+   "partnerTopics": 0,
+   "teams": 0,
+   "stories": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/network/",
+   "h1": "Global reach. Local connections.",
+   "broken": 0,
+   "agenda": 0,
+   "relOld": 0,
+   "relRecords": 0,
+   "partnerPicker": 0,
+   "partnerTopics": 0,
+   "teams": 0,
+   "stories": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/people/",
+   "h1": "Country Teams",
+   "broken": 0,
+   "agenda": 0,
+   "relOld": 0,
+   "relRecords": 0,
+   "partnerPicker": 0,
+   "partnerTopics": 0,
+   "teams": 48,
+   "stories": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/impact/",
+   "h1": "Our work in action",
+   "broken": 0,
+   "agenda": 0,
+   "relOld": 0,
+   "relRecords": 0,
+   "partnerPicker": 0,
+   "partnerTopics": 0,
+   "teams": 0,
+   "stories": 5,
+   "overflow": 0
+  },
+  {
+   "path": "/ai/",
+   "h1": "AI for a shared future.",
+   "broken": 0,
+   "agenda": 0,
+   "relOld": 0,
+   "relRecords": 0,
+   "partnerPicker": 0,
+   "partnerTopics": 0,
+   "teams": 0,
+   "stories": 3,
+   "overflow": 0
+  },
+  {
+   "path": "/partnerships/",
+   "h1": "Common goals. Shared action.",
+   "broken": 0,
+   "agenda": 1,
+   "relOld": 0,
+   "relRecords": 0,
+   "partnerPicker": 0,
+   "partnerTopics": 0,
+   "teams": 0,
+   "stories": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/contact/",
+   "h1": "Let’s start a conversation.",
+   "broken": 0,
+   "agenda": 0,
+   "relOld": 0,
+   "relRecords": 0,
+   "partnerPicker": 0,
+   "partnerTopics": 0,
+   "teams": 0,
+   "stories": 0,
+   "overflow": 0
+  }
+ ],
+ "agenda": [
+  {
+   "step": "initial",
+   "regions": [
+    "Asia",
+    "Europe",
+    "Africa",
+    "North America",
+    "South America",
+    "Oceania",
+    "Middle East"
+   ],
+   "themes": [
+    "01Learning & research",
+    "02Youth communities",
+    "03Technology & industry",
+    "04Cities & communities",
+    "05AI infrastructure",
+    "06Entrepreneurship"
+   ],
+   "points": 36,
+   "options": 10,
+   "title": "A global agenda for collaboration.",
+   "regionName": "Asia",
+   "count": "10 · Countries to explore",
+   "areaTitle": "Youth organisations & communities",
+   "selected": "Asia · Singapore",
+   "cta": "/contact/?topic=partnership&country=SG&area=community",
+   "workLink": "/impact/",
+   "note": "Geographic references only. Points do not represent offices or confirmed partnerships.",
+   "mapSrc": "/images/partnerships/world-blue.svg",
+   "mapLoaded": 300
+  },
+  {
+   "step": "region-europe",
+   "regionName": "Europe",
+   "count": "12 · Countries to explore",
+   "options": 12,
+   "selected": "Europe · United Kingdom",
+   "pressed": "Europe"
+  },
+  {
+   "step": "country-DE",
+   "selected": "Europe · Germany",
+   "cta": "/contact/?topic=partnership&country=DE&area=community",
+   "url": "?country=DE&area=community"
+  },
+  {
+   "step": "area-digital",
+   "areaTitle": "AI & digital infrastructure",
+   "cta": "/contact/?topic=partnership&country=DE&area=digital",
+   "url": "?country=DE&area=digital"
+  },
+  {
+   "step": "map-FR",
+   "selected": "Europe · Spain",
+   "cta": "/contact/?topic=partnership&country=ES&area=digital"
+  },
+  {
+   "step": "keyboard-asia",
+   "regionName": "Asia",
+   "focusedVisible": true
+  }
+ ],
+ "langs": [
+  {
+   "lang": "/en",
+   "agenda": 1,
+   "regions": 7,
+   "themes": 6,
+   "points": 36,
+   "title": "A global agenda for collaboration.",
+   "cta": "/contact/?topic=partnership&country=SG&area=community",
+   "workLink": "/impact/",
+   "h1": "Common goals. Shared action.",
+   "overflow": 0
+  },
+  {
+   "lang": "/zh",
+   "agenda": 1,
+   "regions": 7,
+   "themes": 6,
+   "points": 36,
+   "title": "面向世界的青年合作议程。",
+   "cta": "/zh/contact/?topic=partnership&country=SG&area=community",
+   "workLink": "/zh/impact/",
+   "h1": "共同目标，共同行动。",
+   "overflow": 0
+  },
+  {
+   "lang": "/fr",
+   "agenda": 1,
+   "regions": 7,
+   "themes": 6,
+   "points": 36,
+   "title": "Un programme de collaboration mondiale.",
+   "cta": "/fr/contact/?topic=partnership&country=SG&area=community",
+   "workLink": "/fr/impact/",
+   "h1": "Des objectifs communs. Des actions partagées.",
+   "overflow": 0
+  },
+  {
+   "lang": "/de",
+   "agenda": 1,
+   "regions": 7,
+   "themes": 6,
+   "points": 36,
+   "title": "Eine globale Agenda für Zusammenarbeit.",
+   "cta": "/de/contact/?topic=partnership&country=SG&area=community",
+   "workLink": "/de/impact/",
+   "h1": "Gemeinsame Ziele. Gemeinsames Handeln.",
+   "overflow": 0
+  },
+  {
+   "lang": "/ru",
+   "agenda": 1,
+   "regions": 7,
+   "themes": 6,
+   "points": 36,
+   "title": "Глобальная повестка сотрудничества.",
+   "cta": "/ru/contact/?topic=partnership&country=SG&area=community",
+   "workLink": "/ru/impact/",
+   "h1": "Общие цели. Совместные действия.",
+   "overflow": 0
+  }
+ ],
+ "widths": [
+  {
+   "w": 360,
+   "overflow": 0,
+   "cols": 2,
+   "scrollable": 0
+  },
+  {
+   "w": 390,
+   "overflow": 0,
+   "cols": 2,
+   "scrollable": 0
+  },
+  {
+   "w": 768,
+   "overflow": 0,
+   "cols": 3,
+   "scrollable": 0
+  },
+  {
+   "w": 1024,
+   "overflow": 0,
+   "cols": 6,
+   "scrollable": 0
+  },
+  {
+   "w": 1280,
+   "overflow": 0,
+   "cols": 6,
+   "scrollable": 0
+  },
+  {
+   "w": 1440,
+   "overflow": 0,
+   "cols": 6,
+   "scrollable": 0
+  }
+ ],
+ "contact": [
+  {
+   "step": "from-agenda",
+   "href": "/contact/?topic=partnership&country=SG&area=digital",
+   "topic": "partnership",
+   "recipient": "partner@singaporeyouth.com",
+   "subject": "Partnership enquiry — Singapore · AI & digital infrastructure",
+   "copyBtn": true
+  }
+ ],
+ "errors": []
+}

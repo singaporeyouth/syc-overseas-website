@@ -1,0 +1,134 @@
+{
+ "desktop_sheet": "output/v184-compare/V18.4_desktop_before_after.png",
+ "mobile_sheet": "output/v184-compare/V18.4_mobile_before_after.png",
+ "pages": [
+  {
+   "page": "Home",
+   "route": "/",
+   "before": "output/v184-before/desktop-home.png",
+   "after": "output/v184-after/desktop-home.png",
+   "before_size": [
+    1440,
+    2934
+   ],
+   "after_size": [
+    1440,
+    2934
+   ],
+   "height_delta": 0,
+   "changed_ratio": 0.0
+  },
+  {
+   "page": "About",
+   "route": "/about/",
+   "before": "output/v184-before/desktop-about.png",
+   "after": "output/v184-after/desktop-about.png",
+   "before_size": [
+    1440,
+    3433
+   ],
+   "after_size": [
+    1440,
+    3433
+   ],
+   "height_delta": 0,
+   "changed_ratio": 0.0
+  },
+  {
+   "page": "Network",
+   "route": "/network/",
+   "before": "output/v184-before/desktop-network.png",
+   "after": "output/v184-after/desktop-network.png",
+   "before_size": [
+    1440,
+    2598
+   ],
+   "after_size": [
+    1440,
+    2598
+   ],
+   "height_delta": 0,
+   "changed_ratio": 0.0
+  },
+  {
+   "page": "Country Teams",
+   "route": "/people/",
+   "before": "output/v184-before/desktop-people.png",
+   "after": "output/v184-after/desktop-people.png",
+   "before_size": [
+    1440,
+    2850
+   ],
+   "after_size": [
+    1440,
+    2846
+   ],
+   "height_delta": -4,
+   "changed_ratio": 0.0432
+  },
+  {
+   "page": "Our Work",
+   "route": "/impact/",
+   "before": "output/v184-before/desktop-impact.png",
+   "after": "output/v184-after/desktop-impact.png",
+   "before_size": [
+    1440,
+    3822
+   ],
+   "after_size": [
+    1440,
+    3822
+   ],
+   "height_delta": 0,
+   "changed_ratio": 0.0
+  },
+  {
+   "page": "Youth & AI",
+   "route": "/ai/",
+   "before": "output/v184-before/desktop-ai.png",
+   "after": "output/v184-after/desktop-ai.png",
+   "before_size": [
+    1440,
+    4063
+   ],
+   "after_size": [
+    1440,
+    4063
+   ],
+   "height_delta": 0,
+   "changed_ratio": 0.0005
+  },
+  {
+   "page": "Partnerships",
+   "route": "/partnerships/",
+   "before": "output/v184-before/desktop-partnerships.png",
+   "after": "output/v184-after/desktop-partnerships.png",
+   "before_size": [
+    1440,
+    4975
+   ],
+   "after_size": [
+    1440,
+    2582
+   ],
+   "height_delta": -2393,
+   "changed_ratio": 0.4045
+  },
+  {
+   "page": "Contact",
+   "route": "/contact/",
+   "before": "output/v184-before/desktop-contact.png",
+   "after": "output/v184-after/desktop-contact.png",
+   "before_size": [
+    1440,
+    2065
+   ],
+   "after_size": [
+    1440,
+    2065
+   ],
+   "height_delta": 0,
+   "changed_ratio": 0.0
+  }
+ ]
+}
