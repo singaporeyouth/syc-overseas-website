@@ -59,7 +59,7 @@ const htmlLang = lang === 'zh' ? 'zh-CN' : contentLang === 'zh' ? 'zh-CN' : lang
     <link rel="stylesheet" href="/v18/style.css" />
     <link rel="stylesheet" href="/v18/v18-guards.css" />
     <link rel="icon" type="image/png" href="/assets/v18/syc-logo.png" />
-    <link rel="stylesheet" href="/v18/v18-1.css" />
+    <link rel="stylesheet" href="/v18/v18-1.css?v=183" />
     {page === 'home' && (
       <link rel="preload" as="image" href="/assets/v18/v181/home-hero-hd.webp" fetchpriority="high" />
     )}
@@ -67,7 +67,7 @@ const htmlLang = lang === 'zh' ? 'zh-CN' : contentLang === 'zh' ? 'zh-CN' : lang
   </head>
   <body>
     <div id="app" set:html={html}></div>
-    <script is:inline src={`/v18/data-${contentLang}.js`}></script>
-    <script is:inline src="/v18/app.js"></script>
+    <script is:inline src={`/v18/data-${contentLang}.js?v=183`}></script>
+    <script is:inline src="/v18/app.js?v=183"></script>
   </body>
 </html>
